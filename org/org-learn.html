@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-03 Thu 23:05 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>我的orgmode入门笔记</title>
@@ -289,7 +289,7 @@
 或者只是在单个文件中设置：
 </p>
 
-<pre class="example" id="org1da5388">
+<pre class="example" id="org7a75b3f">
 #+OPTIONS: H:4
 </pre>
 </div>
@@ -300,7 +300,7 @@
 <p>
 目录表通常会直接插入在文档第一个标题之前。
 </p>
-<pre class="example" id="org2936389">
+<pre class="example" id="orgecbed8d">
 #+OPTIONS: toc:2 (目录中只显示二级标题)
 #+OPTIONS: toc:nil (无目录)
 </pre>
@@ -408,8 +408,8 @@ M-x emacs-version
 当然你也可以单独为一个文件设置默认的tag列表.
 </p>
 <div class="org-src-container">
-<pre class="src src-org">#+TAGS: @work @home @tennisclub
-#+TAGS: laptop car pc sailboat
+<pre class="src src-org"><span style="color: #70627f;">#+TAGS: @work @home @tennisclub</span>
+<span style="color: #70627f;">#+TAGS: laptop car pc sailboat</span>
 </pre>
 </div></li>
 
@@ -419,7 +419,7 @@ M-x emacs-version
 只需要在文件中加入一个空白的TAG选项即刻
 </p>
 <div class="org-src-container">
-<pre class="src src-org">#+TAGS:
+<pre class="src src-org"><span style="color: #70627f;">#+TAGS:</span>
 </pre>
 </div></li>
 
@@ -429,7 +429,7 @@ M-x emacs-version
 如果某个文件不想包含该变量所定义的tag,只需要在STARTUP选项行中添加:
 </p>
 <div class="org-src-container">
-<pre class="src src-org">#+STARTUP: noptag
+<pre class="src src-org"><span style="color: #70627f;">#+STARTUP: noptag</span>
 </pre>
 </div></li>
 </ul>
@@ -458,7 +458,7 @@ M-x emacs-version
 如果tag只是在当前文件中有效,你可以在文件中设置TAGS选项行像这样:
 </p>
 <div class="org-src-container">
-<pre class="src src-org">#+TAGS: @work(w)  @home(h)  @tennisclub(t)  laptop(l)  pc(p)
+<pre class="src src-org"><span style="color: #70627f;">#+TAGS: @work(w)  @home(h)  @tennisclub(t)  laptop(l)  pc(p)</span>
 </pre>
 </div></li>
 
@@ -466,15 +466,15 @@ M-x emacs-version
 插入tag时会在一个新窗口中显示可用的tag供你选择. 若你想在某个tag之后换行显示,你只需要在它之后插入`\n`即刻:
 </p>
 <div class="org-src-container">
-<pre class="src src-org">#+TAGS: @work(w)  @home(h)  @tennisclub(t) \n laptop(l)  pc(p)    
+<pre class="src src-org"><span style="color: #70627f;">#+TAGS: @work(w)  @home(h)  @tennisclub(t) \n laptop(l)  pc(p)    </span>
 </pre>
 </div>
 <p>
 或者你也可用写成两行
 </p>
 <div class="org-src-container">
-<pre class="src src-org">#+TAGS: @work(w)  @home(h)  @tennisclub(t)
-#+TAGS: laptop(l)  pc(p)
+<pre class="src src-org"><span style="color: #70627f;">#+TAGS: @work(w)  @home(h)  @tennisclub(t)</span>
+<span style="color: #70627f;">#+TAGS: laptop(l)  pc(p)</span>
 </pre>
 </div></li>
 
@@ -482,7 +482,7 @@ M-x emacs-version
 用大括号括起来的tag,相互之间只能选择一个标识,例如
 </p>
 <div class="org-src-container">
-<pre class="src src-org">#+TAGS: { @work(w)  @home(h)  @tennisclub(t) }  laptop(l)  pc(p)
+<pre class="src src-org"><span style="color: #70627f;">#+TAGS: { @work(w)  @home(h)  @tennisclub(t) }  laptop(l)  pc(p)</span>
 </pre>
 </div></li>
 
@@ -554,12 +554,12 @@ M-x emacs-version
 变量'org-tag-faces'设置方法和'org-todo-keyword-faces'的设置方法应该一样
 </p>
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr">1: </span>;;'org-tag-faces'
-<span class="linenr">2: </span>(setf org-tag-faces '(
-<span class="linenr">3: </span>                      ("上班" . (:foreground "black" :background "#95A5A6"   :weight bold))
-<span class="linenr">4: </span>                      ("休班" . (:foreground "red" :background "#2E8B57"  :weight bold))
-<span class="linenr">5: </span>                      ;("DONE" . (:foreground "white" :background "#3498DB" :weight bold))
-<span class="linenr">6: </span>                      )
+<pre class="src src-lisp"><span class="linenr">1: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">'org-tag-faces'
+<span class="linenr">2: </span></span>(setf org-tag-faces '(
+<span class="linenr">3: </span>                      (<span style="color: #965000;">"&#19978;&#29677;"</span> . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"black"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#95A5A6"</span>   <span style="color: #1f6fbf;">:weight</span> bold))
+<span class="linenr">4: </span>                      (<span style="color: #965000;">"&#20241;&#29677;"</span> . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"red"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#2E8B57"</span>  <span style="color: #1f6fbf;">:weight</span> bold))
+<span class="linenr">5: </span>                      <span style="color: #77604a;">;("DONE" . (:foreground "white" :background "#3498DB" :weight bold))
+<span class="linenr">6: </span></span>                      )
 <span class="linenr">7: </span>      )
 <span class="linenr">8: </span>
 </pre>
@@ -623,7 +623,7 @@ org-clock-out &#x2013; 添加结束时间</li>
 <li><p>
 效果
 </p>
-<pre class="example" id="orgb825885">
+<pre class="example" id="orgb1a14ac">
 :LOGBOOK:
 CLOCK: [2020-03-12 Fri 22:34]--[2020-03-20 Fri 22:34] =&gt; 192:00
 :END:
@@ -702,74 +702,74 @@ CLOCK: [2020-03-12 Fri 22:34]--[2020-03-20 Fri 22:34] =&gt; 192:00
 </ol></li>
 </ol>
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr"> 1: </span>;; -*- coding: utf-8; lexical-binding: t -*-
-<span class="linenr"> 2: </span>;; pengshao-insert-date.el --- 交互式活时间戳插入与日历联动配置
-<span class="linenr"> 3: </span>;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-<span class="linenr"> 4: </span>
-<span class="linenr"> 5: </span>(require 'org)
+<pre class="src src-lisp"><span class="linenr"> 1: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">-*- coding: utf-8; lexical-binding: t -*-
+<span class="linenr"> 2: </span></span><span style="color: #77604a;">;; </span><span style="color: #77604a;">pengshao-insert-date.el --- &#20132;&#20114;&#24335;&#27963;&#26102;&#38388;&#25139;&#25554;&#20837;&#19982;&#26085;&#21382;&#32852;&#21160;&#37197;&#32622;
+<span class="linenr"> 3: </span></span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+<span class="linenr"> 4: </span></span>
+<span class="linenr"> 5: </span>(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">org</span>)
 <span class="linenr"> 6: </span>
-<span class="linenr"> 7: </span>;; 确保调用日期选择时，自动在下方弹出日历窗口供可视化点选
-<span class="linenr"> 8: </span>(setq org-popup-calendar-for-date-prompt t)
+<span class="linenr"> 7: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#30830;&#20445;&#35843;&#29992;&#26085;&#26399;&#36873;&#25321;&#26102;&#65292;&#33258;&#21160;&#22312;&#19979;&#26041;&#24377;&#20986;&#26085;&#21382;&#31383;&#21475;&#20379;&#21487;&#35270;&#21270;&#28857;&#36873;
+<span class="linenr"> 8: </span></span>(setq org-popup-calendar-for-date-prompt t)
 <span class="linenr"> 9: </span>
-<span class="linenr">10: </span>;; 1. 快捷键 C-c m t：插入带 24 小时制时间的【活时间戳】
-<span class="linenr">11: </span>;;    格式示例：&lt;2026-11-14 Saturday 14:30:00&gt;
-<span class="linenr">12: </span>(defun my-insert-time ()
+<span class="linenr">10: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">1. &#24555;&#25463;&#38190; C-c m t&#65306;&#25554;&#20837;&#24102; 24 &#23567;&#26102;&#21046;&#26102;&#38388;&#30340;&#12304;&#27963;&#26102;&#38388;&#25139;&#12305;
+<span class="linenr">11: </span></span><span style="color: #77604a;">;;    </span><span style="color: #77604a;">&#26684;&#24335;&#31034;&#20363;&#65306;&lt;2026-11-14 Saturday 14:30:00&gt;
+<span class="linenr">12: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">my-insert-time</span> ()
 <span class="linenr">13: </span>  (interactive)
-<span class="linenr">14: </span>  (let* ((time (org-read-date t t nil "选择日期和时间 (可用鼠标点选下方日历，或直接回车): "))
-<span class="linenr">15: </span>         (system-time-locale "en_US.UTF-8"))
-<span class="linenr">16: </span>    (insert (format-time-string "&lt;%Y-%m-%d %A %H:%M:%S&gt;" time))))
+<span class="linenr">14: </span>  (<span style="color: #4250ef;">let*</span> ((time (org-read-date t t nil <span style="color: #965000;">"&#36873;&#25321;&#26085;&#26399;&#21644;&#26102;&#38388; (&#21487;&#29992;&#40736;&#26631;&#28857;&#36873;&#19979;&#26041;&#26085;&#21382;&#65292;&#25110;&#30452;&#25509;&#22238;&#36710;): "</span>))
+<span class="linenr">15: </span>         (system-time-locale <span style="color: #965000;">"en_US.UTF-8"</span>))
+<span class="linenr">16: </span>    (insert (format-time-string <span style="color: #965000;">"&lt;%Y-%m-%d %A %H:%M:%S&gt;"</span> time))))
 <span class="linenr">17: </span>
-<span class="linenr">18: </span>(global-set-key (kbd "C-c m t") 'my-insert-time)
+<span class="linenr">18: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m t"</span>) 'my-insert-time)
 <span class="linenr">19: </span>
 <span class="linenr">20: </span>
-<span class="linenr">21: </span>;; 2. 快捷键 C-c m d：核心修复
-<span class="linenr">22: </span>;;    尖括号内为标准的【活时间戳】（可点击、可联动日历、可Shift调整），
-<span class="linenr">23: </span>;;    后面紧跟 `-%j` 显示当年的第几天，星期用英文。
-<span class="linenr">24: </span>;;    插入效果示例：&lt;2026-11-14 Saturday&gt;-318
-<span class="linenr">25: </span>(defun my-insert-date ()
+<span class="linenr">21: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">2. &#24555;&#25463;&#38190; C-c m d&#65306;&#26680;&#24515;&#20462;&#22797;
+<span class="linenr">22: </span></span><span style="color: #77604a;">;;    </span><span style="color: #77604a;">&#23574;&#25324;&#21495;&#20869;&#20026;&#26631;&#20934;&#30340;&#12304;&#27963;&#26102;&#38388;&#25139;&#12305;&#65288;&#21487;&#28857;&#20987;&#12289;&#21487;&#32852;&#21160;&#26085;&#21382;&#12289;&#21487;Shift&#35843;&#25972;&#65289;&#65292;
+<span class="linenr">23: </span></span><span style="color: #77604a;">;;    </span><span style="color: #77604a;">&#21518;&#38754;&#32039;&#36319; `-%j` &#26174;&#31034;&#24403;&#24180;&#30340;&#31532;&#20960;&#22825;&#65292;&#26143;&#26399;&#29992;&#33521;&#25991;&#12290;
+<span class="linenr">24: </span></span><span style="color: #77604a;">;;    </span><span style="color: #77604a;">&#25554;&#20837;&#25928;&#26524;&#31034;&#20363;&#65306;&lt;2026-11-14 Saturday&gt;-318
+<span class="linenr">25: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">my-insert-date</span> ()
 <span class="linenr">26: </span>  (interactive)
-<span class="linenr">27: </span>  (let* ((time (org-read-date nil t nil "选择日期 (直接点选日历，或按 Shift+方向键 移动): "))
-<span class="linenr">28: </span>         (system-time-locale "en_US.UTF-8"))
-<span class="linenr">29: </span>    (insert (format-time-string "&lt;%Y-%m-%d %A&gt;-%j" time))))
+<span class="linenr">27: </span>  (<span style="color: #4250ef;">let*</span> ((time (org-read-date nil t nil <span style="color: #965000;">"&#36873;&#25321;&#26085;&#26399; (&#30452;&#25509;&#28857;&#36873;&#26085;&#21382;&#65292;&#25110;&#25353; Shift+&#26041;&#21521;&#38190; &#31227;&#21160;): "</span>))
+<span class="linenr">28: </span>         (system-time-locale <span style="color: #965000;">"en_US.UTF-8"</span>))
+<span class="linenr">29: </span>    (insert (format-time-string <span style="color: #965000;">"&lt;%Y-%m-%d %A&gt;-%j"</span> time))))
 <span class="linenr">30: </span>
-<span class="linenr">31: </span>(global-set-key (kbd "C-c m d") 'my-insert-date)
+<span class="linenr">31: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m d"</span>) 'my-insert-date)
 <span class="linenr">32: </span>
 <span class="linenr">33: </span>
-<span class="linenr">34: </span>;; 3. 快捷键 C-c m m：插入年月（英文月份全称）
-<span class="linenr">35: </span>(defun my-insert-month ()
+<span class="linenr">34: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">3. &#24555;&#25463;&#38190; C-c m m&#65306;&#25554;&#20837;&#24180;&#26376;&#65288;&#33521;&#25991;&#26376;&#20221;&#20840;&#31216;&#65289;
+<span class="linenr">35: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">my-insert-month</span> ()
 <span class="linenr">36: </span>  (interactive)
-<span class="linenr">37: </span>  (let* ((time (org-read-date nil t nil "选择某年某月的一天: "))
-<span class="linenr">38: </span>         (system-time-locale "en_US.UTF-8"))
-<span class="linenr">39: </span>    (insert (format-time-string "&lt;%Y-%B&gt;" time))))
+<span class="linenr">37: </span>  (<span style="color: #4250ef;">let*</span> ((time (org-read-date nil t nil <span style="color: #965000;">"&#36873;&#25321;&#26576;&#24180;&#26576;&#26376;&#30340;&#19968;&#22825;: "</span>))
+<span class="linenr">38: </span>         (system-time-locale <span style="color: #965000;">"en_US.UTF-8"</span>))
+<span class="linenr">39: </span>    (insert (format-time-string <span style="color: #965000;">"&lt;%Y-%B&gt;"</span> time))))
 <span class="linenr">40: </span>
-<span class="linenr">41: </span>(global-set-key (kbd "C-c m m") 'my-insert-month)
+<span class="linenr">41: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m m"</span>) 'my-insert-month)
 <span class="linenr">42: </span>
 <span class="linenr">43: </span>
-<span class="linenr">44: </span>;; 4. 插入今年的时间进度条（保持原样不变）
-<span class="linenr">45: </span>(defun make-progress (width percent has-number?)
-<span class="linenr">46: </span>  (let* ((done (/ percent 100.0))
+<span class="linenr">44: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">4. &#25554;&#20837;&#20170;&#24180;&#30340;&#26102;&#38388;&#36827;&#24230;&#26465;&#65288;&#20445;&#25345;&#21407;&#26679;&#19981;&#21464;&#65289;
+<span class="linenr">45: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">make-progress</span> (width percent has-number?)
+<span class="linenr">46: </span>  (<span style="color: #4250ef;">let*</span> ((done (/ percent 100.0))
 <span class="linenr">47: </span>         (done-width (floor (* width done))))
 <span class="linenr">48: </span>    (concat
-<span class="linenr">49: </span>     "["
+<span class="linenr">49: </span>     <span style="color: #965000;">"["</span>
 <span class="linenr">50: </span>     (make-string done-width ?/)
 <span class="linenr">51: </span>     (make-string (- width done-width) ? )
-<span class="linenr">52: </span>     "]"
-<span class="linenr">53: </span>     (if has-number? (concat " " (number-to-string percent) "%"))
+<span class="linenr">52: </span>     <span style="color: #965000;">"]"</span>
+<span class="linenr">53: </span>     (<span style="color: #4250ef;">if</span> has-number? (concat <span style="color: #965000;">" "</span> (number-to-string percent) <span style="color: #965000;">"%"</span>))
 <span class="linenr">54: </span>     )))
 <span class="linenr">55: </span>
-<span class="linenr">56: </span>(defun insert-day-progress ()
+<span class="linenr">56: </span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-day-progress</span> ()
 <span class="linenr">57: </span>  (interactive)
-<span class="linenr">58: </span>  (let* ((today (time-to-day-in-year (current-time)))
+<span class="linenr">58: </span>  (<span style="color: #4250ef;">let*</span> ((today (time-to-day-in-year (current-time)))
 <span class="linenr">59: </span>         (percent (floor (* 100 (/ today 365.0)))))
 <span class="linenr">60: </span>    (insert (make-progress 30 percent t))
 <span class="linenr">61: </span>    ))
 <span class="linenr">62: </span>
-<span class="linenr">63: </span>(global-set-key (kbd "C-c m y") 'insert-day-progress)
+<span class="linenr">63: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m y"</span>) 'insert-day-progress)
 <span class="linenr">64: </span>
-<span class="linenr">65: </span>;; 保留原有的 plantuml 语言配置
-<span class="linenr">66: </span>(add-to-list 'org-src-lang-modes '("plantuml" . plantuml))
+<span class="linenr">65: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#20445;&#30041;&#21407;&#26377;&#30340; plantuml &#35821;&#35328;&#37197;&#32622;
+<span class="linenr">66: </span></span>(add-to-list 'org-src-lang-modes '(<span style="color: #965000;">"plantuml"</span> . plantuml))
 <span class="linenr">67: </span>
-<span class="linenr">68: </span>(provide 'pengshao-insert-date)
+<span class="linenr">68: </span>(<span style="color: #4250ef;">provide</span> '<span style="color: #765040;">pengshao-insert-date</span>)
 </pre>
 </div>
 </div>
@@ -798,7 +798,7 @@ S-上,S-下,来设置优先级</dd>
 可以定义多系列的TODO关键词
 可以使用中文关键词。
 </p>
-<pre class="example" id="org97f6af9">
+<pre class="example" id="org05fbd05">
 #+TYP_TODO: 工作(w!) 学习(s!) 休闲(l!) |
 #+SEQ_TODO: PENDING(p!) TODO(t!) | DONE(d!) ABORT(a@/!)
 </pre></li>
@@ -836,8 +836,8 @@ emacs配置文件中中设置如下的代码就行了
 </p>
 <div class="org-src-container">
 <pre class="src src-lisp">(setq org-todo-keywords
-'((sequence "TODO(T!)" "|" "DONE(D!)" "CANCELED(C@/!)")
-  (typ "工作(w)" "|" "休息(r)")
+'((sequence <span style="color: #965000;">"TODO(T!)"</span> <span style="color: #965000;">"|"</span> <span style="color: #965000;">"DONE(D!)"</span> <span style="color: #965000;">"CANCELED(C@/!)"</span>)
+  (typ <span style="color: #965000;">"&#24037;&#20316;(w)"</span> <span style="color: #965000;">"|"</span> <span style="color: #965000;">"&#20241;&#24687;(r)"</span>)
 ))    
 </pre>
 </div></li>
@@ -848,19 +848,19 @@ emacs配置文件中中设置如下的代码就行了
 </p>
 
 <div class="org-src-container">
-<pre class="src src-lisp">;定义多组状态序列，每个“#+SEQ_TODO”行定义一组
-(setq org-todo-keywords
-      '((sequence "TODO(T!)" "DOING(H!)"  "|" "DONE(D!)" "CANCELED(C@/!)")
+<pre class="src src-lisp"><span style="color: #77604a;">;</span><span style="color: #77604a;">&#23450;&#20041;&#22810;&#32452;&#29366;&#24577;&#24207;&#21015;&#65292;&#27599;&#20010;&#8220;#+SEQ_TODO&#8221;&#34892;&#23450;&#20041;&#19968;&#32452;
+</span>(setq org-todo-keywords
+      '((sequence <span style="color: #965000;">"TODO(T!)"</span> <span style="color: #965000;">"DOING(H!)"</span>  <span style="color: #965000;">"|"</span> <span style="color: #965000;">"DONE(D!)"</span> <span style="color: #965000;">"CANCELED(C@/!)"</span>)
 
       ))
 
 
-;; org-todo-keyword-faces
-(setq org-todo-keyword-faces
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">org-todo-keyword-faces
+</span>(setq org-todo-keyword-faces
      '(
-           ("TODO"      . (:foreground "#FF0033" :background "#FFFF33"  :weight bold))
-           ("CANCELED"  . (:foreground "yellow" :background "#2E8B57"  :weight bold))
-           ("DOING"     . (:foreground "#990066" :background "#00FF00"  :weight bold))
+           (<span style="color: #965000;">"TODO"</span>      . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"#FF0033"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#FFFF33"</span>  <span style="color: #1f6fbf;">:weight</span> bold))
+           (<span style="color: #965000;">"CANCELED"</span>  . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"yellow"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#2E8B57"</span>  <span style="color: #1f6fbf;">:weight</span> bold))
+           (<span style="color: #965000;">"DOING"</span>     . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"#990066"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#00FF00"</span>  <span style="color: #1f6fbf;">:weight</span> bold))
         ))
 
 </pre>
@@ -876,7 +876,7 @@ emacs配置文件中中设置如下的代码就行了
 C-c C-l (org-insert-link)
 </p>
 
-<pre class="example" id="orgc48dc7a">
+<pre class="example" id="org73e7f5b">
 [[链接地址][描述]]  或者 [[链接]]
 </pre>
 </div>
@@ -892,7 +892,7 @@ Org-mode支持内部链接,也就是锚点
 定义锚点 #<a id="org6fa242d"></a>
 </p>
 
-<pre class="example" id="org523bf78">
+<pre class="example" id="orgada4052">
 [[my-anchor][内部链接]]
 </pre>
 
@@ -920,7 +920,7 @@ Org-mode支持内部链接,也就是锚点
 <li><p>
 使用的是双括考套住的显示方式,前面是url后面是distable
 </p>
-<pre class="example" id="org3cfc92c">
+<pre class="example" id="org0a190df">
 [[file:emacs.help.org][emacs-help.org]]
 </pre>
 
@@ -934,7 +934,7 @@ Org-mode支持内部链接,也就是锚点
 在输入文件url的时候后面加上双冒号::就能够实现文件内部操作
 这个经常出错,抛弃了.
 </p>
-<pre class="example" id="org357cd6e">
+<pre class="example" id="org97325f3">
 [[file:org-tutorial.org::2]] 就能现实这个文件的第2行
 [[file:org-tutorial.org::emacs]] 这样就是搜索其中的emacs
 </pre></li>
@@ -948,7 +948,7 @@ Org-mode支持内部链接,也就是锚点
 <li><p>
 C-c C-l 就能添加链接了
 </p>
-<pre class="example" id="orgf0c4209">
+<pre class="example" id="orga7418a8">
 链接地址 [[https:www.google.com][google]]
 </pre>
 <p>
@@ -961,7 +961,7 @@ C-c C-l 就能添加链接了
 <div id="outline-container-org7021ded" class="outline-3">
 <h3 id="org7021ded"><span class="section-number-3">9.4.</span> 脚注使用</h3>
 <div class="outline-text-3" id="text-9-4">
-<pre class="example" id="org3d02a5d">
+<pre class="example" id="org0c0619f">
 [[链接地址][描述]]  或者 [[链接]]
 </pre>
 <p>
@@ -1086,7 +1086,7 @@ C-c C-c,可以对齐表格
 <div id="outline-container-org3167b60" class="outline-3">
 <h3 id="org3167b60"><span class="section-number-3">13.1.</span> likethis</h3>
 <div class="outline-text-3" id="text-13-1">
-<pre class="example" id="org1c68728">
+<pre class="example" id="org3d5e26a">
 #+STARTUP: overview
 #+STARTUP: content
 #+STARTUP: showall
@@ -1098,10 +1098,10 @@ C-c C-c,可以对齐表格
 <h3 id="org696b0f7"><span class="section-number-3">13.2.</span> 也可以通过改变setq org-startup-folded 函数来解决问题</h3>
 <div class="outline-text-3" id="text-13-2">
 <div class="org-src-container">
-<pre class="src src-lisp">;;设置org-mode的启动显示选项,有#+STARTUP: overview : content : showall : showeverything :等值
-(setq org-startup-folded 'showall)
-;; prevent editing an invisible part of the buffer防止编辑缓冲区不可见部分
-(setq org-catch-invisible-edits nil) 
+<pre class="src src-lisp"><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#35774;&#32622;org-mode&#30340;&#21551;&#21160;&#26174;&#31034;&#36873;&#39033;,&#26377;#+STARTUP: overview : content : showall : showeverything :&#31561;&#20540;
+</span>(setq org-startup-folded 'showall)
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">prevent editing an invisible part of the buffer&#38450;&#27490;&#32534;&#36753;&#32531;&#20914;&#21306;&#19981;&#21487;&#35265;&#37096;&#20998;
+</span>(setq org-catch-invisible-edits nil) 
 </pre>
 </div>
 </div>
@@ -1163,7 +1163,7 @@ MY PROJECTS    -<b>- mode: org; -</b>-
 <p>
 以 &lt; 开头，然后再以下面一个字母来表示想输入的模板，然后再按一下 TAB 即可。
 </p>
-<pre class="example" id="org268da92">
+<pre class="example" id="org72afb8f">
 s	#+BEGIN_SRC ... #+END_SRC 
 e	#+BEGIN_EXAMPLE ... #+END_EXAMPLE
 q	#+BEGIN_QUOTE ... #+END_QUOTE 
@@ -1180,7 +1180,7 @@ I	#+INCLUDE: line
 
 </pre>
 
-<pre class="example" id="orgce95e30">
+<pre class="example" id="org8cc0395">
 #+TITLE:       the title to be shown (default is the buffer name)
 #+AUTHOR:      the author (default taken from user-full-name)
 #+DATE:        a date, an Org timestamp1, or a format string for format-time-string
@@ -1205,7 +1205,7 @@ I	#+INCLUDE: line
 其中#+OPTIONS是复合的选项，包括：
 </p>
 
-<pre class="example" id="org220b284">
+<pre class="example" id="org0f3f4d4">
 
 H:         set the number of headline levels for export
 num:       turn on/off section-numbers
@@ -1240,7 +1240,7 @@ d:         turn on/off inclusion of drawers
 这些元数据可以根据需要设置。建议放在文档的开头部分。如，本文采用的元数据如下：
 </p>
 
-<pre class="example" id="org7c11d7d">
+<pre class="example" id="orgb8994a4">
 #+TITLE: org-learn-我的orgmode学习笔记
 #+AUTHOR:pengshao58
 #+EMAIL: pengshao58@gmail.com
@@ -1297,9 +1297,9 @@ but not any simpler
 </p>
 
 <div class="org-src-container">
-<pre class="src src-ruby">require 'redcarpet'
-md = Redcarpet.new("Hello, world.")
-puts md.to_html
+<pre class="src src-ruby"><span style="color: #1f6fbf;">require</span> <span style="color: #965000;">'redcarpet'</span>
+md = <span style="color: #805d00;">Redcarpet</span>.new(<span style="color: #965000;">"Hello, world."</span>)
+<span style="color: #1f6fbf;">puts</span> md.to_html
 </pre>
 </div></li>
 
@@ -1312,7 +1312,7 @@ puts md.to_html
 </pre>
 
 
-<pre class="example" id="org4809dcc">
+<pre class="example" id="orgdbc11f9">
 多行的例子
 使用区块
 </pre></li>
@@ -1361,7 +1361,7 @@ puts md.to_html
 对于导出html以及发布，嵌入html代码就很有用。比如下面的例子适用于格式化为cnblogs的代码块：
 </p>
 
-<div class="HTML" id="orgd3e40d2">
+<div class="HTML" id="org41a63ba">
 <p>
 &lt;div class="cnblogs_Highlighter"&gt;
 &lt;pre class="brush:cpp"&gt;
@@ -1389,119 +1389,119 @@ return 0;
 </ol>
 
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr">  1: </span>;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-<span class="linenr">  2: </span>;; -*- coding: utf-8; lexical-binding: t -*-
-<span class="linenr">  3: </span>;;pengshao-org-mode.el---orgmode相关的配置
-<span class="linenr">  4: </span>;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-<span class="linenr">  5: </span>
-<span class="linenr">  6: </span>;;我的编码设置
-<span class="linenr">  7: </span>(prefer-coding-system 'utf-8)
+<pre class="src src-lisp"><span class="linenr">  1: </span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+<span class="linenr">  2: </span></span><span style="color: #77604a;">;; </span><span style="color: #77604a;">-*- coding: utf-8; lexical-binding: t -*-
+<span class="linenr">  3: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">pengshao-org-mode.el---orgmode&#30456;&#20851;&#30340;&#37197;&#32622;
+<span class="linenr">  4: </span></span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+<span class="linenr">  5: </span></span>
+<span class="linenr">  6: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#25105;&#30340;&#32534;&#30721;&#35774;&#32622;
+<span class="linenr">  7: </span></span>(prefer-coding-system 'utf-8)
 <span class="linenr">  8: </span>(set-default-coding-systems 'utf-8)
 <span class="linenr">  9: </span>(set-terminal-coding-system 'utf-8)
 <span class="linenr"> 10: </span>(set-keyboard-coding-system 'utf-8)
 <span class="linenr"> 11: </span>(setq default-buffer-file-coding-system 'utf-8)
 <span class="linenr"> 12: </span>
 <span class="linenr"> 13: </span>
-<span class="linenr"> 14: </span>;;org-mode语法高亮
-<span class="linenr"> 15: </span>(setq org-src-fontify-natively t)
+<span class="linenr"> 14: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">org-mode&#35821;&#27861;&#39640;&#20142;
+<span class="linenr"> 15: </span></span>(setq org-src-fontify-natively t)
 <span class="linenr"> 16: </span>
 <span class="linenr"> 17: </span>
-<span class="linenr"> 18: </span>;;保证后缀为'.org'的文件会使用Org mode
-<span class="linenr"> 19: </span>(add-to-list 'auto-mode-alist '("\\.org\\'" . org-mode))
+<span class="linenr"> 18: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#20445;&#35777;&#21518;&#32512;&#20026;'.org'&#30340;&#25991;&#20214;&#20250;&#20351;&#29992;Org mode
+<span class="linenr"> 19: </span></span>(add-to-list 'auto-mode-alist '(<span style="color: #965000;">"\\.org\\'"</span> . org-mode))
 <span class="linenr"> 20: </span>
 <span class="linenr"> 21: </span>
-<span class="linenr"> 22: </span>;;(global-set-key "\C-cl" 'org-store-link)
-<span class="linenr"> 23: </span>;;orgmode的链接
-<span class="linenr"> 24: </span>
+<span class="linenr"> 22: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">(global-set-key "\C-cl" 'org-store-link)
+<span class="linenr"> 23: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">orgmode&#30340;&#38142;&#25509;
+<span class="linenr"> 24: </span></span>
 <span class="linenr"> 25: </span>
-<span class="linenr"> 26: </span>;;设置默认的agenda文件,的todo的全局文件可以添加在这里
-<span class="linenr"> 27: </span>;;(global-set-key "\C-ca" 'org-agenda)
-<span class="linenr"> 28: </span>(setq org-agenda-files
-<span class="linenr"> 29: </span>      (list "~/public_note/idear/list-list.org"
+<span class="linenr"> 26: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#35774;&#32622;&#40664;&#35748;&#30340;agenda&#25991;&#20214;,&#30340;todo&#30340;&#20840;&#23616;&#25991;&#20214;&#21487;&#20197;&#28155;&#21152;&#22312;&#36825;&#37324;
+<span class="linenr"> 27: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">(global-set-key "\C-ca" 'org-agenda)
+<span class="linenr"> 28: </span></span>(setq org-agenda-files
+<span class="linenr"> 29: </span>      (list <span style="color: #965000;">"~/public_note/idear/list-list.org"</span>
 <span class="linenr"> 30: </span>        ))
 <span class="linenr"> 31: </span>
 <span class="linenr"> 32: </span>
-<span class="linenr"> 33: </span>;;(global-set-key "\C-cc" 'org-capture)
-<span class="linenr"> 34: </span>;;这个设置在init.el文件中.
-<span class="linenr"> 35: </span>;;默认的org-notesfile,这里就是org-capture的默认文件
-<span class="linenr"> 36: </span>(setq org-default-notes-file "~/personal_note/todo-list.org")
+<span class="linenr"> 33: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">(global-set-key "\C-cc" 'org-capture)
+<span class="linenr"> 34: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#36825;&#20010;&#35774;&#32622;&#22312;init.el&#25991;&#20214;&#20013;.
+<span class="linenr"> 35: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#40664;&#35748;&#30340;org-notesfile,&#36825;&#37324;&#23601;&#26159;org-capture&#30340;&#40664;&#35748;&#25991;&#20214;
+<span class="linenr"> 36: </span></span>(setq org-default-notes-file <span style="color: #965000;">"~/personal_note/todo-list.org"</span>)
 <span class="linenr"> 37: </span>(setq org-capture-templates
-<span class="linenr"> 38: </span>      '(("t" "Todo item" entry
-<span class="linenr"> 39: </span>         (file+headline "~/personal_note/todo-list.org" "Tasks")
-<span class="linenr"> 40: </span>         "* TODO %?\n  SCHEDULED: %T\n  %i\n %a\n Created: %U")
+<span class="linenr"> 38: </span>      '((<span style="color: #965000;">"t"</span> <span style="color: #965000;">"Todo item"</span> entry
+<span class="linenr"> 39: </span>         (file+headline <span style="color: #965000;">"~/personal_note/todo-list.org"</span> <span style="color: #965000;">"Tasks"</span>)
+<span class="linenr"> 40: </span>         <span style="color: #965000;">"* TODO %?\n  SCHEDULED: %T\n  %i\n %a\n Created: %U"</span>)
 <span class="linenr"> 41: </span>
-<span class="linenr"> 42: </span>        ("w" "Web link" entry
-<span class="linenr"> 43: </span>         (file+headline "~/public_note/share/mybookmarks.org" "bookmarks-temp")
-<span class="linenr"> 44: </span>         "* %?  :WEB:\n [[https://%^{URL}][%^{Description}]]\n:PROPERTIES:\n:Description: %^{Description}\n:END:")
+<span class="linenr"> 42: </span>        (<span style="color: #965000;">"w"</span> <span style="color: #965000;">"Web link"</span> entry
+<span class="linenr"> 43: </span>         (file+headline <span style="color: #965000;">"~/public_note/share/mybookmarks.org"</span> <span style="color: #965000;">"bookmarks-temp"</span>)
+<span class="linenr"> 44: </span>         <span style="color: #965000;">"* %?  :WEB:\n [[https://%^{URL}][%^{Description}]]\n:PROPERTIES:\n:Description: %^{Description}\n:END:"</span>)
 <span class="linenr"> 45: </span>
-<span class="linenr"> 46: </span>        ("a" "Article excerpt" entry
-<span class="linenr"> 47: </span>         (file "~/personal_note/article-excerpt.org") ; 直接插入文件根层级
-<span class="linenr"> 48: </span>         "* %^{输入标题} :ARTICLE:\n:PROPERTIES:\n:描述: %^{描述}\n:来源: %^{来源}\n:插入时间: %U\n:END:"
-<span class="linenr"> 49: </span>         :empty-lines 1)
+<span class="linenr"> 46: </span>        (<span style="color: #965000;">"a"</span> <span style="color: #965000;">"Article excerpt"</span> entry
+<span class="linenr"> 47: </span>         (file <span style="color: #965000;">"~/personal_note/article-excerpt.org"</span>) <span style="color: #77604a;">; &#30452;&#25509;&#25554;&#20837;&#25991;&#20214;&#26681;&#23618;&#32423;
+<span class="linenr"> 48: </span></span>         <span style="color: #965000;">"* %^{&#36755;&#20837;&#26631;&#39064;} :ARTICLE:\n:PROPERTIES:\n:&#25551;&#36848;: %^{&#25551;&#36848;}\n:&#26469;&#28304;: %^{&#26469;&#28304;}\n:&#25554;&#20837;&#26102;&#38388;: %U\n:END:"</span>
+<span class="linenr"> 49: </span>         <span style="color: #1f6fbf;">:empty-lines</span> 1)
 <span class="linenr"> 50: </span>
-<span class="linenr"> 51: </span>        ("s" "Personal statement" entry
-<span class="linenr"> 52: </span>         (file+headline "~/personal_note/personal-statement.org" "think-temp")
-<span class="linenr"> 53: </span>         "* %? :STATEMENT:\n:PROPERTIES:\n:Thought: %^{Thought}\n:END:"))
+<span class="linenr"> 51: </span>        (<span style="color: #965000;">"s"</span> <span style="color: #965000;">"Personal statement"</span> entry
+<span class="linenr"> 52: </span>         (file+headline <span style="color: #965000;">"~/personal_note/personal-statement.org"</span> <span style="color: #965000;">"think-temp"</span>)
+<span class="linenr"> 53: </span>         <span style="color: #965000;">"* %? :STATEMENT:\n:PROPERTIES:\n:Thought: %^{Thought}\n:END:"</span>))
 <span class="linenr"> 54: </span>      )
 <span class="linenr"> 55: </span>
-<span class="linenr"> 56: </span>;;每次新建todo和做完都要添加时间
-<span class="linenr"> 57: </span>;(setq org-log-todo 'time)
-<span class="linenr"> 58: </span>;(setq org-log-done 'time)
-<span class="linenr"> 59: </span>
+<span class="linenr"> 56: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#27599;&#27425;&#26032;&#24314;todo&#21644;&#20570;&#23436;&#37117;&#35201;&#28155;&#21152;&#26102;&#38388;
+<span class="linenr"> 57: </span></span><span style="color: #77604a;">;</span><span style="color: #77604a;">(setq org-log-todo 'time)
+<span class="linenr"> 58: </span></span><span style="color: #77604a;">;</span><span style="color: #77604a;">(setq org-log-done 'time)
+<span class="linenr"> 59: </span></span>
 <span class="linenr"> 60: </span>
-<span class="linenr"> 61: </span>;;如果不想在全局范围使用font-lock,可以用下面一句配置来只在Org-mode下打开font-lock选项
-<span class="linenr"> 62: </span>;;(add-hook 'org-mode-hook 'turn-on-font-lock) 
-<span class="linenr"> 63: </span>
+<span class="linenr"> 61: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#22914;&#26524;&#19981;&#24819;&#22312;&#20840;&#23616;&#33539;&#22260;&#20351;&#29992;font-lock,&#21487;&#20197;&#29992;&#19979;&#38754;&#19968;&#21477;&#37197;&#32622;&#26469;&#21482;&#22312;Org-mode&#19979;&#25171;&#24320;font-lock&#36873;&#39033;
+<span class="linenr"> 62: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">(add-hook 'org-mode-hook 'turn-on-font-lock) 
+<span class="linenr"> 63: </span></span>
 <span class="linenr"> 64: </span>
 <span class="linenr"> 65: </span>
-<span class="linenr"> 66: </span>;;设置org-mode的启动显示选项,#+STARTUP: overview : content : showall : showeverything :
-<span class="linenr"> 67: </span>(setq org-startup-folded 'content)
+<span class="linenr"> 66: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#35774;&#32622;org-mode&#30340;&#21551;&#21160;&#26174;&#31034;&#36873;&#39033;,#+STARTUP: overview : content : showall : showeverything :
+<span class="linenr"> 67: </span></span>(setq org-startup-folded 'content)
 <span class="linenr"> 68: </span>
-<span class="linenr"> 69: </span>;; prevent editing an invisible part of the buffer防止编辑缓冲区不可见部分
-<span class="linenr"> 70: </span>(setq org-catch-invisible-edits nil) 
+<span class="linenr"> 69: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">prevent editing an invisible part of the buffer&#38450;&#27490;&#32534;&#36753;&#32531;&#20914;&#21306;&#19981;&#21487;&#35265;&#37096;&#20998;
+<span class="linenr"> 70: </span></span>(setq org-catch-invisible-edits nil) 
 <span class="linenr"> 71: </span>
 <span class="linenr"> 72: </span>
-<span class="linenr"> 73: </span>;;为org-mode添加自动换行功能
-<span class="linenr"> 74: </span>(add-hook 'org-mode-hook (lambda () (setq truncate-lines nil)))
+<span class="linenr"> 73: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#20026;org-mode&#28155;&#21152;&#33258;&#21160;&#25442;&#34892;&#21151;&#33021;
+<span class="linenr"> 74: </span></span>(add-hook 'org-mode-hook (<span style="color: #4250ef;">lambda</span> () (setq truncate-lines nil)))
 <span class="linenr"> 75: </span>
-<span class="linenr"> 76: </span>;;为org-mode的(setq org-startup-indented t)缩进星号
-<span class="linenr"> 77: </span>(setq org-startup-indented t)
+<span class="linenr"> 76: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#20026;org-mode&#30340;(setq org-startup-indented t)&#32553;&#36827;&#26143;&#21495;
+<span class="linenr"> 77: </span></span>(setq org-startup-indented t)
 <span class="linenr"> 78: </span>
-<span class="linenr"> 79: </span>;; 设置 bullet list
-<span class="linenr"> 80: </span>;;(setq org-bullets-bullet-list '("☰" "☷" "☯" "☭"))
-<span class="linenr"> 81: </span>
-<span class="linenr"> 82: </span>;定义多组状态序列，每个“#+SEQ_TODO”行定义一组
-<span class="linenr"> 83: </span>(setq org-todo-keywords
-<span class="linenr"> 84: </span> '((sequence "TODO(T!)" "DOING(H!)"  "|" "DONE(D!)" "CANCELED(C@/!)")
+<span class="linenr"> 79: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#35774;&#32622; bullet list
+<span class="linenr"> 80: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">(setq org-bullets-bullet-list '("&#9776;" "&#9783;" "&#9775;" "&#9773;"))
+<span class="linenr"> 81: </span></span>
+<span class="linenr"> 82: </span><span style="color: #77604a;">;</span><span style="color: #77604a;">&#23450;&#20041;&#22810;&#32452;&#29366;&#24577;&#24207;&#21015;&#65292;&#27599;&#20010;&#8220;#+SEQ_TODO&#8221;&#34892;&#23450;&#20041;&#19968;&#32452;
+<span class="linenr"> 83: </span></span>(setq org-todo-keywords
+<span class="linenr"> 84: </span> '((sequence <span style="color: #965000;">"TODO(T!)"</span> <span style="color: #965000;">"DOING(H!)"</span>  <span style="color: #965000;">"|"</span> <span style="color: #965000;">"DONE(D!)"</span> <span style="color: #965000;">"CANCELED(C@/!)"</span>)
 <span class="linenr"> 85: </span>
 <span class="linenr"> 86: </span>   ))
 <span class="linenr"> 87: </span>
 <span class="linenr"> 88: </span>
-<span class="linenr"> 89: </span>;; org-todo-keyword-faces
-<span class="linenr"> 90: </span>(setq org-todo-keyword-faces
+<span class="linenr"> 89: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">org-todo-keyword-faces
+<span class="linenr"> 90: </span></span>(setq org-todo-keyword-faces
 <span class="linenr"> 91: </span>      '(
-<span class="linenr"> 92: </span>        ("TODO"      . (:foreground "#FF0033" :background "#FFFF33"  :weight bold))
-<span class="linenr"> 93: </span>        ("CANCELED"  . (:foreground "yellow" :background "#2E8B57"  :weight bold))
-<span class="linenr"> 94: </span>        ("DOING"     . (:foreground "#990066" :background "#00FF00"  :weight bold))
+<span class="linenr"> 92: </span>        (<span style="color: #965000;">"TODO"</span>      . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"#FF0033"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#FFFF33"</span>  <span style="color: #1f6fbf;">:weight</span> bold))
+<span class="linenr"> 93: </span>        (<span style="color: #965000;">"CANCELED"</span>  . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"yellow"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#2E8B57"</span>  <span style="color: #1f6fbf;">:weight</span> bold))
+<span class="linenr"> 94: </span>        (<span style="color: #965000;">"DOING"</span>     . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"#990066"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#00FF00"</span>  <span style="color: #1f6fbf;">:weight</span> bold))
 <span class="linenr"> 95: </span>        ))
 <span class="linenr"> 96: </span>
 <span class="linenr"> 97: </span>
-<span class="linenr"> 98: </span>;;'org-tag-faces'
-<span class="linenr"> 99: </span>(setf org-tag-faces
+<span class="linenr"> 98: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">'org-tag-faces'
+<span class="linenr"> 99: </span></span>(setf org-tag-faces
 <span class="linenr">100: </span>      '(
-<span class="linenr">101: </span>        ("上班" . (:foreground "black" :background "#95A5A6"   :weight bold))
-<span class="linenr">102: </span>        ("休班" . (:foreground "red" :background "#2E8B57"  :weight bold))
-<span class="linenr">103: </span>        ("加班" . (:foreground "white" :background "#3498DB" :weight bold))
+<span class="linenr">101: </span>        (<span style="color: #965000;">"&#19978;&#29677;"</span> . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"black"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#95A5A6"</span>   <span style="color: #1f6fbf;">:weight</span> bold))
+<span class="linenr">102: </span>        (<span style="color: #965000;">"&#20241;&#29677;"</span> . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"red"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#2E8B57"</span>  <span style="color: #1f6fbf;">:weight</span> bold))
+<span class="linenr">103: </span>        (<span style="color: #965000;">"&#21152;&#29677;"</span> . (<span style="color: #1f6fbf;">:foreground</span> <span style="color: #965000;">"white"</span> <span style="color: #1f6fbf;">:background</span> <span style="color: #965000;">"#3498DB"</span> <span style="color: #1f6fbf;">:weight</span> bold))
 <span class="linenr">104: </span>        ))
 <span class="linenr">105: </span>
 <span class="linenr">106: </span>
 <span class="linenr">107: </span>
-<span class="linenr">108: </span>;; 折叠时不再显示「...」, 换个你喜欢的符号
-<span class="linenr">109: </span>(setq org-ellipsis "▼")
+<span class="linenr">108: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#25240;&#21472;&#26102;&#19981;&#20877;&#26174;&#31034;&#12300;...&#12301;, &#25442;&#20010;&#20320;&#21916;&#27426;&#30340;&#31526;&#21495;
+<span class="linenr">109: </span></span>(setq org-ellipsis <span style="color: #965000;">"&#9660;"</span>)
 <span class="linenr">110: </span>
 <span class="linenr">111: </span>
 <span class="linenr">112: </span>
-<span class="linenr">113: </span>(provide 'pengshao-org-mode)
+<span class="linenr">113: </span>(<span style="color: #4250ef;">provide</span> '<span style="color: #765040;">pengshao-org-mode</span>)
 </pre>
 </div>
 
@@ -1547,9 +1547,9 @@ x=\sqrt{b}
 添加以下的配置到你的 init 文件
 </p>
 <div class="org-src-container">
-<pre class="src src-lisp">(require 'org-crypt)
+<pre class="src src-lisp">(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">org-crypt</span>)
 (org-crypt-use-before-save-magic)
-(setq org-tags-exclude-from-inheritance (quote("crypt")))
+(setq org-tags-exclude-from-inheritance (quote(<span style="color: #965000;">"crypt"</span>)))
 (setq org-crypt-key nil)
 </pre>
 </div>
@@ -1618,7 +1618,7 @@ Org 中画树形图
 <p>
 用LaTeX的包 synttree。下面是示例：
 </p>
-<pre class="example" id="orgaa2e1d7">
+<pre class="example" id="org5683d3a">
 \documentclass{article}
 \usepackage{synttree}
 \begin{document}
@@ -1644,7 +1644,7 @@ Org 中画树形图
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-11/Tuesday 18:52:11&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-03 Thu 23:05</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

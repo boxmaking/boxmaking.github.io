@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-03 Thu 23:05 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>au-mode,矩形mark,剪切,黏贴操作</title>
@@ -209,8 +209,8 @@ cua-mode和cua-rect是有区别的
 这里我设置了直接在任何模式下启动的快捷键
 </p>
 <div class="org-src-container">
-<pre class="src src-lisp">;;cua-rectangle-mark-mode的快捷键
-(global-set-key (kbd "C-c n") 'cua-rectangle-mark-mode)
+<pre class="src src-lisp"><span style="color: #77604a;">;;</span><span style="color: #77604a;">cua-rectangle-mark-mode&#30340;&#24555;&#25463;&#38190;
+</span>(global-set-key (kbd <span style="color: #965000;">"C-c n"</span>) 'cua-rectangle-mark-mode)
 </pre>
 </div></li>
 </ul></li>
@@ -282,35 +282,35 @@ cua-mode和cua-rect是有区别的
 <h2 id="orgd51a760"><span class="section-number-2">4.</span> 配置文件</h2>
 <div class="outline-text-2" id="text-4">
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr"> 1: </span>;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-<span class="linenr"> 2: </span>;; -*- coding: utf-8; lexical-binding: t -*-
-<span class="linenr"> 3: </span>;;pengshao-copy-cut-paste-killring.el---复制粘帖相关配置
-<span class="linenr"> 4: </span>;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-<span class="linenr"> 5: </span>
-<span class="linenr"> 6: </span>;不向kill-ring中加入重复内容
-<span class="linenr"> 7: </span>(setq kill-do-not-save-duplicates t)
+<pre class="src src-lisp"><span class="linenr"> 1: </span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+<span class="linenr"> 2: </span></span><span style="color: #77604a;">;; </span><span style="color: #77604a;">-*- coding: utf-8; lexical-binding: t -*-
+<span class="linenr"> 3: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">pengshao-copy-cut-paste-killring.el---&#22797;&#21046;&#31896;&#24086;&#30456;&#20851;&#37197;&#32622;
+<span class="linenr"> 4: </span></span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+<span class="linenr"> 5: </span></span>
+<span class="linenr"> 6: </span><span style="color: #77604a;">;</span><span style="color: #77604a;">&#19981;&#21521;kill-ring&#20013;&#21152;&#20837;&#37325;&#22797;&#20869;&#23481;
+<span class="linenr"> 7: </span></span>(setq kill-do-not-save-duplicates t)
 <span class="linenr"> 8: </span>
-<span class="linenr"> 9: </span>;支持中键粘贴
-<span class="linenr">10: </span>(setq mouse-yank-at-point t)
+<span class="linenr"> 9: </span><span style="color: #77604a;">;</span><span style="color: #77604a;">&#25903;&#25345;&#20013;&#38190;&#31896;&#36148;
+<span class="linenr">10: </span></span>(setq mouse-yank-at-point t)
 <span class="linenr">11: </span>
-<span class="linenr">12: </span>;;增大kill-ring-max
-<span class="linenr">13: </span>(setq kill-ring-max 200)
+<span class="linenr">12: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#22686;&#22823;kill-ring-max
+<span class="linenr">13: </span></span>(setq kill-ring-max 200)
 <span class="linenr">14: </span>
 <span class="linenr">15: </span>
-<span class="linenr">16: </span>;;; 关于没有选中区域,则默认为选中整行的advice
-<span class="linenr">17: </span>;;;;默认情况下M-w复制一个区域，但是如果没有区域被选中，则复制当前行
-<span class="linenr">18: </span>(defadvice kill-ring-save (before slickcopy activate compile)
-<span class="linenr">19: </span>  "When called interactively with no active region, copy a single line instead."
+<span class="linenr">16: </span><span style="color: #77604a;">;;; </span><span style="color: #77604a;">&#20851;&#20110;&#27809;&#26377;&#36873;&#20013;&#21306;&#22495;,&#21017;&#40664;&#35748;&#20026;&#36873;&#20013;&#25972;&#34892;&#30340;advice
+<span class="linenr">17: </span></span><span style="color: #77604a;">;;;;</span><span style="color: #77604a;">&#40664;&#35748;&#24773;&#20917;&#19979;M-w&#22797;&#21046;&#19968;&#20010;&#21306;&#22495;&#65292;&#20294;&#26159;&#22914;&#26524;&#27809;&#26377;&#21306;&#22495;&#34987;&#36873;&#20013;&#65292;&#21017;&#22797;&#21046;&#24403;&#21069;&#34892;
+<span class="linenr">18: </span></span>(defadvice kill-ring-save (before slickcopy activate compile)
+<span class="linenr">19: </span>  <span style="color: #506fa0;">"When called interactively with no active region, copy a single line instead."</span>
 <span class="linenr">20: </span>  (interactive
-<span class="linenr">21: </span>   (if mark-active (list (region-beginning) (region-end))
-<span class="linenr">22: </span>     (message "Execution successful. Next sequence initiated!")
+<span class="linenr">21: </span>   (<span style="color: #4250ef;">if</span> mark-active (list (region-beginning) (region-end))
+<span class="linenr">22: </span>     (message <span style="color: #965000;">"Execution successful. Next sequence initiated!"</span>)
 <span class="linenr">23: </span>     (list (line-beginning-position)
 <span class="linenr">24: </span>           (line-beginning-position 2)))))
 <span class="linenr">25: </span>
 <span class="linenr">26: </span>
 <span class="linenr">27: </span>
 <span class="linenr">28: </span>
-<span class="linenr">29: </span>(provide 'pengshao-copy-cut-paste-killring)
+<span class="linenr">29: </span>(<span style="color: #4250ef;">provide</span> '<span style="color: #765040;">pengshao-copy-cut-paste-killring</span>)
 </pre>
 </div>
 </div>
@@ -319,7 +319,7 @@ cua-mode和cua-rect是有区别的
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2020-04-21-112/Tuesday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-03 Thu 23:05</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

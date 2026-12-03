@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-03 Thu 23:05 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>emacs一键插入-日期,农历,月相,万年历</title>
@@ -53,12 +53,12 @@ wttr.in的地址 <a href="https://github.com/chubin/wttr.in">https://github.com/
 </p>
 
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr">1: </span>;;添加济南天气的操作
-<span class="linenr">2: </span>(defun insert-weather ()
+<pre class="src src-lisp"><span class="linenr">1: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#28155;&#21152;&#27982;&#21335;&#22825;&#27668;&#30340;&#25805;&#20316;
+<span class="linenr">2: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-weather</span> ()
 <span class="linenr">3: </span>  (interactive)
-<span class="linenr">4: </span>  (insert (shell-command-to-string "curl wttr.in/jinan?format=4 2&gt; /dev/null")))
+<span class="linenr">4: </span>  (insert (shell-command-to-string <span style="color: #965000;">"curl wttr.in/jinan?format=4 2&gt; /dev/null"</span>)))
 <span class="linenr">5: </span>
-<span class="linenr">6: </span>(global-set-key (kbd "C-c m w") #'insert-weather)
+<span class="linenr">6: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m w"</span>) #'insert-weather)
 </pre>
 </div>
 </div>
@@ -70,12 +70,12 @@ wttr.in的地址 <a href="https://github.com/chubin/wttr.in">https://github.com/
 pyphoon的地址 <a href="https://github.com/chubin/pyphoon">https://github.com/chubin/pyphoon</a>
 </p>
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr">1: </span>;;添加月相的操作
-<span class="linenr">2: </span>(defun insert-pyphoon ()
+<pre class="src src-lisp"><span class="linenr">1: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#28155;&#21152;&#26376;&#30456;&#30340;&#25805;&#20316;
+<span class="linenr">2: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-pyphoon</span> ()
 <span class="linenr">3: </span>  (interactive)
-<span class="linenr">4: </span>  (insert (shell-command-to-string "source ~/mypython/bin/activate &amp;&amp; pyphoon")))
+<span class="linenr">4: </span>  (insert (shell-command-to-string <span style="color: #965000;">"source ~/mypython/bin/activate &amp;&amp; pyphoon"</span>)))
 <span class="linenr">5: </span>
-<span class="linenr">6: </span>(global-set-key (kbd "C-c m o") #'insert-pyphoon)
+<span class="linenr">6: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m o"</span>) #'insert-pyphoon)
 </pre>
 </div>
 </div>
@@ -95,41 +95,41 @@ pyphoon的地址 <a href="https://github.com/chubin/pyphoon">https://github.com/
 配置文件如下:
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><span class="linenr"> 1: </span>#!/bin/bash
-<span class="linenr"> 2: </span>
-<span class="linenr"> 3: </span># 获取当前日期
-<span class="linenr"> 4: </span>current_date=$(date +"%Y-%m-%d")
+<pre class="src src-sh"><span class="linenr"> 1: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">!/bin/</span><span style="color: #4250ef;">bash</span><span style="color: #77604a;">
+<span class="linenr"> 2: </span></span>
+<span class="linenr"> 3: </span><span style="color: #77604a;"># </span><span style="color: #77604a;">&#33719;&#21462;&#24403;&#21069;&#26085;&#26399;
+<span class="linenr"> 4: </span></span><span style="color: #1477b2;">current_date</span>=$(<span style="color: #1f6fbf;">date +"%Y-%m-%d"</span>)
 <span class="linenr"> 5: </span>
-<span class="linenr"> 6: </span># 使用 wget 命令获取当天的农历日期，并且静默过程
-<span class="linenr"> 7: </span>#response=$(wget -qO- "https://www.36jxs.com/api/Commonweal/almanac?sun=${current_date}")#20250926原网址不用了崩溃了.修改
-<span class="linenr"> 8: </span>response=$(wget -qO- "https://cn.apihz.cn/api/time/getday.php?id=10008463&amp;key=08727f4803a7dc3714463a897a3a1989")
+<span class="linenr"> 6: </span><span style="color: #77604a;"># </span><span style="color: #77604a;">&#20351;&#29992; wget &#21629;&#20196;&#33719;&#21462;&#24403;&#22825;&#30340;&#20892;&#21382;&#26085;&#26399;&#65292;&#24182;&#19988;&#38745;&#40664;&#36807;&#31243;
+<span class="linenr"> 7: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">response=$(</span><span style="color: #1f6fbf;">wget -qO- "https://www.36jxs.com/api/Commonweal/almanac?sun=${current_date}"</span><span style="color: #77604a;">)#20250926&#21407;&#32593;&#22336;&#19981;&#29992;&#20102;&#23849;&#28291;&#20102;.&#20462;&#25913;
+<span class="linenr"> 8: </span></span><span style="color: #1477b2;">response</span>=$(<span style="color: #1f6fbf;">wget -qO- "https://cn.apihz.cn/api/time/getday.php?id=10008463&amp;key=08727f4803a7dc3714463a897a3a1989"</span>)
 <span class="linenr"> 9: </span>
-<span class="linenr">10: </span># 解析农历日期
-<span class="linenr">11: </span>#lunar_GregorianDateTime=$(echo $response | grep -o '"GregorianDateTime":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">12: </span>#lunar_month=$(echo $response | grep -o '"LMonth":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">13: </span>#lunar_day=$(echo $response | grep -o '"LDay":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">14: </span>#lunar_year=$(echo $response | grep -o '"LYear":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">15: </span>#lunar_tiangany=$(echo $response | grep -o '"TianGanDiZhiYear":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">16: </span>#lunar_tianganm=$(echo $response | grep -o '"TianGanDiZhiMonth":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">17: </span>#lunar_tiangand=$(echo $response | grep -o '"TianGanDiZhiDay":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">18: </span>#lunar_shenwei=$(echo $response | grep -o '"ShenWei":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">19: </span>#lunar_monthname=$(echo $response | grep -o '"LMonthName":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">20: </span>
-<span class="linenr">21: </span>#echo " $lunar_GregorianDateTime $lunar_monthname $lunar_month $lunar_day $lunar_year $lunar_tiangany $lunar_tianganm $lunar_tiangand $lunar_shenwei"
-<span class="linenr">22: </span>
+<span class="linenr">10: </span><span style="color: #77604a;"># </span><span style="color: #77604a;">&#35299;&#26512;&#20892;&#21382;&#26085;&#26399;
+<span class="linenr">11: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_GregorianDateTime=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"GregorianDateTime":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">12: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_month=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"LMonth":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">13: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_day=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"LDay":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">14: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_year=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"LYear":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">15: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_tiangany=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"TianGanDiZhiYear":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">16: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_tianganm=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"TianGanDiZhiMonth":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">17: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_tiangand=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"TianGanDiZhiDay":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">18: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_shenwei=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"ShenWei":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">19: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_monthname=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"LMonthName":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">20: </span></span>
+<span class="linenr">21: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">echo " $lunar_GregorianDateTime $lunar_monthname $lunar_month $lunar_day $lunar_year $lunar_tiangany $lunar_tianganm $lunar_tiangand $lunar_shenwei"
+<span class="linenr">22: </span></span>
 <span class="linenr">23: </span>
-<span class="linenr">24: </span>lunar_nnian=$(echo $response | grep -o '"nnian":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">25: </span>lunar_nyue=$(echo $response | grep -o '"nyue":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">26: </span>lunar_nri=$(echo $response | grep -o '"nri":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">27: </span>lunar_shengxiao=$(echo $response | grep -o '"shengxiao":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">28: </span>lunar_ganzhinian=$(echo $response | grep -o '"ganzhinian":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">29: </span>lunar_ganzhiyue=$(echo $response | grep -o '"ganzhiyue":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">30: </span>lunar_ganzhiri=$(echo $response | grep -o '"ganzhiri":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">31: </span>lunar_yuexiang=$(echo $response | grep -o '"YUEXIANG":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">32: </span>lunar_jieqimsg=$(echo $response | grep -o '"jieqimsg":"[^"]*' | grep -o '[^"]*$')
+<span class="linenr">24: </span><span style="color: #1477b2;">lunar_nnian</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"nnian":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">25: </span><span style="color: #1477b2;">lunar_nyue</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"nyue":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">26: </span><span style="color: #1477b2;">lunar_nri</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"nri":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">27: </span><span style="color: #1477b2;">lunar_shengxiao</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"shengxiao":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">28: </span><span style="color: #1477b2;">lunar_ganzhinian</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"ganzhinian":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">29: </span><span style="color: #1477b2;">lunar_ganzhiyue</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"ganzhiyue":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">30: </span><span style="color: #1477b2;">lunar_ganzhiri</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"ganzhiri":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">31: </span><span style="color: #1477b2;">lunar_yuexiang</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"YUEXIANG":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">32: </span><span style="color: #1477b2;">lunar_jieqimsg</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"jieqimsg":"[^"]*' | grep -o '[^"]*$'</span>)
 <span class="linenr">33: </span>
 <span class="linenr">34: </span>
-<span class="linenr">35: </span>echo "&lt;$lunar_nnian-$lunar_nyue-$lunar_nri  $lunar_shengxiao&gt; &lt;$lunar_ganzhinian-$lunar_ganzhiyue-$lunar_ganzhiri&gt; $lunar_yuexiang $lunar_jieqimsg "
+<span class="linenr">35: </span><span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">"&lt;$lunar_nnian-$lunar_nyue-$lunar_nri  $lunar_shengxiao&gt; &lt;$lunar_ganzhinian-$lunar_ganzhiyue-$lunar_ganzhiri&gt; $lunar_yuexiang $lunar_jieqimsg "</span>
 </pre>
 </div>
 </div>
@@ -141,40 +141,40 @@ pyphoon的地址 <a href="https://github.com/chubin/pyphoon">https://github.com/
 配置文件如下:
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><span class="linenr"> 1: </span>#!/bin/bash
-<span class="linenr"> 2: </span>
-<span class="linenr"> 3: </span># 获取当前日期
-<span class="linenr"> 4: </span>current_date=$(date +"%Y-%m-%d")
+<pre class="src src-sh"><span class="linenr"> 1: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">!/bin/</span><span style="color: #4250ef;">bash</span><span style="color: #77604a;">
+<span class="linenr"> 2: </span></span>
+<span class="linenr"> 3: </span><span style="color: #77604a;"># </span><span style="color: #77604a;">&#33719;&#21462;&#24403;&#21069;&#26085;&#26399;
+<span class="linenr"> 4: </span></span><span style="color: #1477b2;">current_date</span>=$(<span style="color: #1f6fbf;">date +"%Y-%m-%d"</span>)
 <span class="linenr"> 5: </span>
-<span class="linenr"> 6: </span># 使用 wget 命令获取当天的农历日期，并且静默过程
-<span class="linenr"> 7: </span>#response=$(wget -qO- "https://www.36jxs.com/api/Commonweal/almanac?sun=${current_date}")#20250926原网址不用了崩溃了.修改
-<span class="linenr"> 8: </span>response=$(wget -qO- "https://cn.apihz.cn/api/time/getday.php?id=10008463&amp;key=08727f4803a7dc3714463a897a3a1989")
+<span class="linenr"> 6: </span><span style="color: #77604a;"># </span><span style="color: #77604a;">&#20351;&#29992; wget &#21629;&#20196;&#33719;&#21462;&#24403;&#22825;&#30340;&#20892;&#21382;&#26085;&#26399;&#65292;&#24182;&#19988;&#38745;&#40664;&#36807;&#31243;
+<span class="linenr"> 7: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">response=$(</span><span style="color: #1f6fbf;">wget -qO- "https://www.36jxs.com/api/Commonweal/almanac?sun=${current_date}"</span><span style="color: #77604a;">)#20250926&#21407;&#32593;&#22336;&#19981;&#29992;&#20102;&#23849;&#28291;&#20102;.&#20462;&#25913;
+<span class="linenr"> 8: </span></span><span style="color: #1477b2;">response</span>=$(<span style="color: #1f6fbf;">wget -qO- "https://cn.apihz.cn/api/time/getday.php?id=10008463&amp;key=08727f4803a7dc3714463a897a3a1989"</span>)
 <span class="linenr"> 9: </span>
-<span class="linenr">10: </span># 解析农历日期,原网址不能用了还是不错的.
-<span class="linenr">11: </span>#lunar_GregorianDateTime=$(echo $response | grep -o '"GregorianDateTime":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">12: </span>#lunar_month=$(echo $response | grep -o '"LMonth":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">13: </span>#lunar_day=$(echo $response | grep -o '"LDay":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">14: </span>#lunar_year=$(echo $response | grep -o '"LYear":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">15: </span>#lunar_tiangany=$(echo $response | grep -o '"TianGanDiZhiYear":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">16: </span>#lunar_tianganm=$(echo $response | grep -o '"TianGanDiZhiMonth":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">17: </span>#lunar_tiangand=$(echo $response | grep -o '"TianGanDiZhiDay":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">18: </span>#lunar_shenwei=$(echo $response | grep -o '"ShenWei":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">19: </span>#lunar_monthname=$(echo $response | grep -o '"LMonthName":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">20: </span>
-<span class="linenr">21: </span>#echo " $lunar_GregorianDateTime $lunar_monthname $lunar_month $lunar_day $lunar_year $lunar_tiangany $lunar_tianganm $lunar_tiangand $lunar_shenwei"
-<span class="linenr">22: </span>
+<span class="linenr">10: </span><span style="color: #77604a;"># </span><span style="color: #77604a;">&#35299;&#26512;&#20892;&#21382;&#26085;&#26399;,&#21407;&#32593;&#22336;&#19981;&#33021;&#29992;&#20102;&#36824;&#26159;&#19981;&#38169;&#30340;.
+<span class="linenr">11: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_GregorianDateTime=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"GregorianDateTime":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">12: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_month=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"LMonth":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">13: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_day=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"LDay":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">14: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_year=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"LYear":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">15: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_tiangany=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"TianGanDiZhiYear":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">16: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_tianganm=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"TianGanDiZhiMonth":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">17: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_tiangand=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"TianGanDiZhiDay":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">18: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_shenwei=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"ShenWei":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">19: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">lunar_monthname=$(</span><span style="color: #1f6fbf;">echo $response | grep -o '"LMonthName":"[^"]*' | grep -o '[^"]*$'</span><span style="color: #77604a;">)
+<span class="linenr">20: </span></span>
+<span class="linenr">21: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">echo " $lunar_GregorianDateTime $lunar_monthname $lunar_month $lunar_day $lunar_year $lunar_tiangany $lunar_tianganm $lunar_tiangand $lunar_shenwei"
+<span class="linenr">22: </span></span>
 <span class="linenr">23: </span>
-<span class="linenr">24: </span>lunar_jieqi=$(echo $response | grep -o '"jieqi":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">25: </span>lunar_nyue=$(echo $response | grep -o '"nyue":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">26: </span>lunar_nri=$(echo $response | grep -o '"nri":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">27: </span>lunar_shengxiao=$(echo $response | grep -o '"shengxiao":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">28: </span>lunar_tiangannian=$(echo $response | grep -o '"ganzhinian":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">29: </span>lunar_tianganyue=$(echo $response | grep -o '"ganzhiyue":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">30: </span>lunar_tianganri=$(echo $response | grep -o '"ganzhiri":"[^"]*' | grep -o '[^"]*$')
-<span class="linenr">31: </span>lunar_yuexiang=$(echo $response | grep -o '"YUEXIANG":"[^"]*' | grep -o '[^"]*$')
+<span class="linenr">24: </span><span style="color: #1477b2;">lunar_jieqi</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"jieqi":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">25: </span><span style="color: #1477b2;">lunar_nyue</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"nyue":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">26: </span><span style="color: #1477b2;">lunar_nri</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"nri":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">27: </span><span style="color: #1477b2;">lunar_shengxiao</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"shengxiao":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">28: </span><span style="color: #1477b2;">lunar_tiangannian</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"ganzhinian":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">29: </span><span style="color: #1477b2;">lunar_tianganyue</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"ganzhiyue":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">30: </span><span style="color: #1477b2;">lunar_tianganri</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"ganzhiri":"[^"]*' | grep -o '[^"]*$'</span>)
+<span class="linenr">31: </span><span style="color: #1477b2;">lunar_yuexiang</span>=$(<span style="color: #1f6fbf;">echo $response | grep -o '"YUEXIANG":"[^"]*' | grep -o '[^"]*$'</span>)
 <span class="linenr">32: </span>
 <span class="linenr">33: </span>
-<span class="linenr">34: </span>echo " &lt;$lunar_jieqi $lunar_nyue-$lunar_nri $lunar_shengxiao $lunar_tiangannian-$lunar_tianganyue-$lunar_tianganri $lunar_yuexiang&gt;"
+<span class="linenr">34: </span><span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">" &lt;$lunar_jieqi $lunar_nyue-$lunar_nri $lunar_shengxiao $lunar_tiangannian-$lunar_tianganyue-$lunar_tianganri $lunar_yuexiang&gt;"</span>
 </pre>
 </div>
 </div>
@@ -183,17 +183,17 @@ pyphoon的地址 <a href="https://github.com/chubin/pyphoon">https://github.com/
 <h3 id="orgf9467d8"><span class="section-number-3">3.3.</span> 然后就能用elisp调用这两个文件</h3>
 <div class="outline-text-3" id="text-3-3">
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr"> 1: </span>  (defun insert-nongli ()
+<pre class="src src-lisp"><span class="linenr"> 1: </span>  (<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-nongli</span> ()
 <span class="linenr"> 2: </span>  (interactive)
-<span class="linenr"> 3: </span>  (insert (shell-command-to-string "~/.emacs.d/loadfile/nongli.sh")))
+<span class="linenr"> 3: </span>  (insert (shell-command-to-string <span style="color: #965000;">"~/.emacs.d/loadfile/nongli.sh"</span>)))
 <span class="linenr"> 4: </span>
-<span class="linenr"> 5: </span>(global-set-key (kbd "C-c m n") #'insert-nongli)
+<span class="linenr"> 5: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m n"</span>) #'insert-nongli)
 <span class="linenr"> 6: </span>
-<span class="linenr"> 7: </span>(defun insert-nonglijian ()
+<span class="linenr"> 7: </span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-nonglijian</span> ()
 <span class="linenr"> 8: </span>  (interactive)
-<span class="linenr"> 9: </span>  (insert (shell-command-to-string "~/.emacs.d/loadfile/nonglijian.sh")))
+<span class="linenr"> 9: </span>  (insert (shell-command-to-string <span style="color: #965000;">"~/.emacs.d/loadfile/nonglijian.sh"</span>)))
 <span class="linenr">10: </span>
-<span class="linenr">11: </span>(global-set-key (kbd "C-c m j") #'insert-nonglijian)
+<span class="linenr">11: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m j"</span>) #'insert-nonglijian)
 <span class="linenr">12: </span>
 </pre>
 </div>
@@ -207,12 +207,12 @@ pyphoon的地址 <a href="https://github.com/chubin/pyphoon">https://github.com/
 将以下代码添加到你的 Emacs 配置文件中：
 </p>
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr">1: </span>;; 在 Emacs 启动时清空 *scratch* 缓冲区并插入特定函数代码
-<span class="linenr">2: </span>  (setq initial-scratch-message "") ; 清空初始的 *scratch* 消息
-<span class="linenr">3: </span>  (with-current-buffer "*scratch*"
-<span class="linenr">4: </span>  ;(let ((result1 (insert-weather)))
-<span class="linenr">5: </span>  ;(insert (format " %s\n" result1)))
-<span class="linenr">6: </span>    (call-interactively 'insert-nongli)
+<pre class="src src-lisp"><span class="linenr">1: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#22312; Emacs &#21551;&#21160;&#26102;&#28165;&#31354; *scratch* &#32531;&#20914;&#21306;&#24182;&#25554;&#20837;&#29305;&#23450;&#20989;&#25968;&#20195;&#30721;
+<span class="linenr">2: </span></span>  (setq initial-scratch-message <span style="color: #965000;">""</span>) <span style="color: #77604a;">; &#28165;&#31354;&#21021;&#22987;&#30340; *scratch* &#28040;&#24687;
+<span class="linenr">3: </span></span>  (<span style="color: #4250ef;">with-current-buffer</span> <span style="color: #965000;">"*scratch*"</span>
+<span class="linenr">4: </span>  <span style="color: #77604a;">;(let ((result1 (insert-weather)))
+<span class="linenr">5: </span></span>  <span style="color: #77604a;">;(insert (format " %s\n" result1)))
+<span class="linenr">6: </span></span>    (call-interactively 'insert-nongli)
 <span class="linenr">7: </span>    (call-interactively 'insert-weather)
 <span class="linenr">8: </span>    (call-interactively 'insert-pyphoon)
 <span class="linenr">9: </span>     )
@@ -223,7 +223,7 @@ pyphoon的地址 <a href="https://github.com/chubin/pyphoon">https://github.com/
 <h3 id="orge955ba0"><span class="section-number-3">4.1.</span> 效果</h3>
 <div class="outline-text-3" id="text-4-1">
 
-<figure id="org87ac902">
+<figure id="orgc4d42e7">
 <img src="emacs-init1.png" alt="emacs-init1.png">
 
 </figure>
@@ -236,7 +236,7 @@ pyphoon的地址 <a href="https://github.com/chubin/pyphoon">https://github.com/
 <li><p>
 C-c m o 插入月相(刚好是满月)
 </p>
-<pre class="example" id="orgdbd97a9">
+<pre class="example" id="orgf10a6fb">
                   .------------.	 
             .--'  o     . .   `--.	 
          .-'   .    O   .       . `-.	 
@@ -265,25 +265,25 @@ C-c m o 插入月相(刚好是满月)
 <li><p>
 C-c m w 插入济南的天气
 </p>
-<pre class="example" id="org0f89e9b">
+<pre class="example" id="org565d71f">
 jinan: 🌦   🌡️+7°C 🌬️↗8km/h
 </pre></li>
 <li><p>
 C-c m n 插入农历
 </p>
-<pre class="example" id="orge6fd1e5">
+<pre class="example" id="orgc3d3ef6">
 2025-02-11 孟春 正月 十四 蛇 乙巳 戊寅 辛亥 喜神：西南 福神：西北 财神：正东阳贵：东北 阴贵：正南 
 </pre></li>
 <li><p>
 C-c m j 简介版本的农历
 </p>
-<pre class="example" id="org8105d24">
+<pre class="example" id="org8c1e872">
 &lt;孟春-正月-十四 蛇 乙巳-戊寅-辛亥&gt; 
 </pre></li>
 <li><p>
 C-c m y 显示出当年时间已经流逝的百分比
 </p>
-<pre class="example" id="org5a3a86b">
+<pre class="example" id="org26dfd47">
 [///                           ] 11%
 </pre></li>
 </ul>
@@ -294,86 +294,86 @@ C-c m y 显示出当年时间已经流逝的百分比
 <h2 id="org0b850eb"><span class="section-number-2">5.</span> 配置文件</h2>
 <div class="outline-text-2" id="text-5">
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr"> 1: </span>;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-<span class="linenr"> 2: </span>;; -*- coding: utf-8; lexical-binding: t -*-
-<span class="linenr"> 3: </span>;;pengshao-openweather.el---自动插入天气的教程
-<span class="linenr"> 4: </span>;;&lt;2025-02-08/Saturday 19:32:10&gt;
-<span class="linenr"> 5: </span>;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-<span class="linenr"> 6: </span>
-<span class="linenr"> 7: </span>;;添加济南天气的操作
-<span class="linenr"> 8: </span>(defun insert-weather ()
+<pre class="src src-lisp"><span class="linenr"> 1: </span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+<span class="linenr"> 2: </span></span><span style="color: #77604a;">;; </span><span style="color: #77604a;">-*- coding: utf-8; lexical-binding: t -*-
+<span class="linenr"> 3: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">pengshao-openweather.el---&#33258;&#21160;&#25554;&#20837;&#22825;&#27668;&#30340;&#25945;&#31243;
+<span class="linenr"> 4: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&lt;2025-02-08/Saturday 19:32:10&gt;
+<span class="linenr"> 5: </span></span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+<span class="linenr"> 6: </span></span>
+<span class="linenr"> 7: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#28155;&#21152;&#27982;&#21335;&#22825;&#27668;&#30340;&#25805;&#20316;
+<span class="linenr"> 8: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-weather</span> ()
 <span class="linenr"> 9: </span>  (interactive)
-<span class="linenr">10: </span>  (insert (shell-command-to-string "curl wttr.in/颜庄@36.0711,117.4628?format=4 2&gt; /dev/null")))
+<span class="linenr">10: </span>  (insert (shell-command-to-string <span style="color: #965000;">"curl wttr.in/&#39068;&#24196;@36.0711,117.4628?format=4 2&gt; /dev/null"</span>)))
 <span class="linenr">11: </span>
 <span class="linenr">12: </span>
-<span class="linenr">13: </span>(defun insert-weather2 ()
+<span class="linenr">13: </span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-weather2</span> ()
 <span class="linenr">14: </span>  (interactive)
-<span class="linenr">15: </span>  (insert (shell-command-to-string " curl -s 'wttr.in/颜庄@36.0711,117.4628?format=钢城区:+%c+%C++%t,+风速+%w+%p,+月相:%m%M,:sun+%S+%s&amp;M' 2&gt; /dev/null")))
+<span class="linenr">15: </span>  (insert (shell-command-to-string <span style="color: #965000;">" curl -s 'wttr.in/&#39068;&#24196;@36.0711,117.4628?format=&#38050;&#22478;&#21306;:+%c+%C++%t,+&#39118;&#36895;+%w+%p,+&#26376;&#30456;:%m%M,:sun+%S+%s&amp;M' 2&gt; /dev/null"</span>)))
 <span class="linenr">16: </span>
 <span class="linenr">17: </span>
-<span class="linenr">18: </span>(global-set-key (kbd "C-c m w") #'insert-weather2)
+<span class="linenr">18: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m w"</span>) #'insert-weather2)
 <span class="linenr">19: </span>
 <span class="linenr">20: </span>
 <span class="linenr">21: </span>
-<span class="linenr">22: </span>;;添加月相的操作
-<span class="linenr">23: </span>(defun insert-pyphoon ()
+<span class="linenr">22: </span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&#28155;&#21152;&#26376;&#30456;&#30340;&#25805;&#20316;
+<span class="linenr">23: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-pyphoon</span> ()
 <span class="linenr">24: </span>  (interactive)
-<span class="linenr">25: </span>  (insert (shell-command-to-string "source ~/mypython/bin/activate &amp;&amp; pyphoon")))
+<span class="linenr">25: </span>  (insert (shell-command-to-string <span style="color: #965000;">"source ~/mypython/bin/activate &amp;&amp; pyphoon"</span>)))
 <span class="linenr">26: </span>
-<span class="linenr">27: </span>(global-set-key (kbd "C-c m o") #'insert-pyphoon)
+<span class="linenr">27: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m o"</span>) #'insert-pyphoon)
 <span class="linenr">28: </span>
 <span class="linenr">29: </span>
-<span class="linenr">30: </span>(defun insert-nongli ()
+<span class="linenr">30: </span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-nongli</span> ()
 <span class="linenr">31: </span>  (interactive)
-<span class="linenr">32: </span>  (insert (shell-command-to-string "~/.emacs.d/loadfile/nongli.sh")))
+<span class="linenr">32: </span>  (insert (shell-command-to-string <span style="color: #965000;">"~/.emacs.d/loadfile/lunar-python.sh"</span>)))
 <span class="linenr">33: </span>
-<span class="linenr">34: </span>(global-set-key (kbd "C-c m n") #'insert-nongli)
+<span class="linenr">34: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m n"</span>) #'insert-nongli)
 <span class="linenr">35: </span>
-<span class="linenr">36: </span>(defun insert-nonglijian ()
+<span class="linenr">36: </span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-nonglijian</span> ()
 <span class="linenr">37: </span>  (interactive)
-<span class="linenr">38: </span>  (insert (shell-command-to-string "~/.emacs.d/loadfile/nonglijian.sh")))
+<span class="linenr">38: </span>  (insert (shell-command-to-string <span style="color: #965000;">"~/.emacs.d/loadfile/lunar-pythonjian.sh"</span>)))
 <span class="linenr">39: </span>
-<span class="linenr">40: </span>(global-set-key (kbd "C-c m j") #'insert-nonglijian)
+<span class="linenr">40: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m j"</span>) #'insert-nonglijian)
 <span class="linenr">41: </span>
 <span class="linenr">42: </span>
-<span class="linenr">43: </span>;; 定义一个函数来插入 MOON-TODAY drawer 并调用 insert-pyphoon 函数
-<span class="linenr">44: </span>(defun insert-moon-today-drawer-with-pyphoon ()
-<span class="linenr">45: </span>  "Insert a MOON-TODAY drawer at the current line and call insert-pyphoon inside it."
+<span class="linenr">43: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#23450;&#20041;&#19968;&#20010;&#20989;&#25968;&#26469;&#25554;&#20837; MOON-TODAY drawer &#24182;&#35843;&#29992; insert-pyphoon &#20989;&#25968;
+<span class="linenr">44: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-moon-today-drawer-with-pyphoon</span> ()
+<span class="linenr">45: </span>  <span style="color: #506fa0;">"Insert a MOON-TODAY drawer at the current line and call insert-pyphoon inside it."</span>
 <span class="linenr">46: </span>  (interactive)
-<span class="linenr">47: </span>  (insert ":MOON-TODAY:\n")
+<span class="linenr">47: </span>  (insert <span style="color: #965000;">":MOON-TODAY:\n"</span>)
 <span class="linenr">48: </span>  (call-interactively 'insert-pyphoon)
-<span class="linenr">49: </span>  (insert ":END:\n"))
+<span class="linenr">49: </span>  (insert <span style="color: #965000;">":END:\n"</span>))
 <span class="linenr">50: </span>
-<span class="linenr">51: </span>;; 绑定快捷键 C-c m c 到 insert-moon-today-drawer-with-pyphoon 函数
-<span class="linenr">52: </span>(add-hook 'org-mode-hook
-<span class="linenr">53: </span>          (lambda ()
-<span class="linenr">54: </span>            (local-set-key (kbd "C-c m c") 'insert-moon-today-drawer-with-pyphoon)))
+<span class="linenr">51: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#32465;&#23450;&#24555;&#25463;&#38190; C-c m c &#21040; insert-moon-today-drawer-with-pyphoon &#20989;&#25968;
+<span class="linenr">52: </span></span>(add-hook 'org-mode-hook
+<span class="linenr">53: </span>          (<span style="color: #4250ef;">lambda</span> ()
+<span class="linenr">54: </span>            (local-set-key (kbd <span style="color: #965000;">"C-c m c"</span>) 'insert-moon-today-drawer-with-pyphoon)))
 <span class="linenr">55: </span>
 <span class="linenr">56: </span>
-<span class="linenr">57: </span>(defun insert-scratch-content-drawer ()
-<span class="linenr">58: </span>  "将 *scratch* 的当前内容插入光标处的 Org drawer。"
+<span class="linenr">57: </span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">insert-scratch-content-drawer</span> ()
+<span class="linenr">58: </span>  <span style="color: #506fa0;">"&#23558; *scratch* &#30340;&#24403;&#21069;&#20869;&#23481;&#25554;&#20837;&#20809;&#26631;&#22788;&#30340; Org drawer&#12290;"</span>
 <span class="linenr">59: </span>  (interactive)
-<span class="linenr">60: </span>  (let ((content
-<span class="linenr">61: </span>         (with-current-buffer (get-buffer "*scratch*")
+<span class="linenr">60: </span>  (<span style="color: #4250ef;">let</span> ((content
+<span class="linenr">61: </span>         (<span style="color: #4250ef;">with-current-buffer</span> (get-buffer <span style="color: #965000;">"*scratch*"</span>)
 <span class="linenr">62: </span>           (buffer-substring-no-properties (point-min) (point-max)))))
-<span class="linenr">63: </span>    ;; Org drawer 需要从新的一行开始。
-<span class="linenr">64: </span>    (unless (bolp)
-<span class="linenr">65: </span>      (insert "\n"))
-<span class="linenr">66: </span>    (insert ":SCRATCH:\n")
+<span class="linenr">63: </span>    <span style="color: #77604a;">;; </span><span style="color: #77604a;">Org drawer &#38656;&#35201;&#20174;&#26032;&#30340;&#19968;&#34892;&#24320;&#22987;&#12290;
+<span class="linenr">64: </span></span>    (<span style="color: #4250ef;">unless</span> (bolp)
+<span class="linenr">65: </span>      (insert <span style="color: #965000;">"\n"</span>))
+<span class="linenr">66: </span>    (insert <span style="color: #965000;">":SCRATCH:\n"</span>)
 <span class="linenr">67: </span>    (insert content)
-<span class="linenr">68: </span>    ;; 确保 :END: 从新的一行开始。
-<span class="linenr">69: </span>    (unless (or (= (length content) 0)
+<span class="linenr">68: </span>    <span style="color: #77604a;">;; </span><span style="color: #77604a;">&#30830;&#20445; :END: &#20174;&#26032;&#30340;&#19968;&#34892;&#24320;&#22987;&#12290;
+<span class="linenr">69: </span></span>    (<span style="color: #4250ef;">unless</span> (or (= (length content) 0)
 <span class="linenr">70: </span>                (= (aref content (1- (length content))) ?\n))
-<span class="linenr">71: </span>      (insert "\n"))
-<span class="linenr">72: </span>    (insert ":END:\n")))
+<span class="linenr">71: </span>      (insert <span style="color: #965000;">"\n"</span>))
+<span class="linenr">72: </span>    (insert <span style="color: #965000;">":END:\n"</span>)))
 <span class="linenr">73: </span>
 <span class="linenr">74: </span>(add-hook 'org-mode-hook
-<span class="linenr">75: </span>          (lambda ()
-<span class="linenr">76: </span>            (local-set-key (kbd "C-c m s")
+<span class="linenr">75: </span>          (<span style="color: #4250ef;">lambda</span> ()
+<span class="linenr">76: </span>            (local-set-key (kbd <span style="color: #965000;">"C-c m s"</span>)
 <span class="linenr">77: </span>                           #'insert-scratch-content-drawer)))
 <span class="linenr">78: </span>
 <span class="linenr">79: </span>
-<span class="linenr">80: </span>(provide 'pengshao-openweather)
+<span class="linenr">80: </span>(<span style="color: #4250ef;">provide</span> '<span style="color: #765040;">pengshao-openweather</span>)
 </pre>
 </div>
 </div>
@@ -382,7 +382,7 @@ C-c m y 显示出当年时间已经流逝的百分比
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-09/Sunday 19:35:37&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-03 Thu 23:05</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

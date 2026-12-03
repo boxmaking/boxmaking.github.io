@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-03 Thu 23:05 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>org-publish用org批量导出来建一个静态博客系统</title>
@@ -56,9 +56,9 @@
 <span class="linenr"> 3: </span>
 <span class="linenr"> 4: </span># Exporting to HTML5
 <span class="linenr"> 5: </span>#+HTML_DOCTYPE: html5
-<span class="linenr"> 6: </span>#+HTML_HEAD: &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
-<span class="linenr"> 7: </span>#+HTML_HEAD: &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-<span class="linenr"> 8: </span>#+HTML_HEAD: &lt;link rel="stylesheet" type="text/css" href="../css/org.css" /&gt;
+<span class="linenr"> 6: </span>#+HTML_HEAD: &lt;meta http-equiv=<span style="color: #965000;">"X-UA-Compatible"</span> content=<span style="color: #965000;">"IE=edge"</span>&gt;
+<span class="linenr"> 7: </span>#+HTML_HEAD: &lt;meta name=<span style="color: #965000;">"viewport"</span> content=<span style="color: #965000;">"width=device-width, initial-scale=1"</span>&gt;
+<span class="linenr"> 8: </span>#+HTML_HEAD: &lt;link rel=<span style="color: #965000;">"stylesheet"</span> type=<span style="color: #965000;">"text/css"</span> href=<span style="color: #965000;">"../css/org.css"</span> /&gt;
 <span class="linenr"> 9: </span>
 <span class="linenr">10: </span>
 <span class="linenr">11: </span>#+HTML_LINK_UP: ../index.html
@@ -67,8 +67,8 @@
 <span class="linenr">14: </span>
 <span class="linenr">15: </span>#+STARTUP: showall
 <span class="linenr">16: </span>
-<span class="linenr">17: </span>#+HTML_HEAD: &lt;script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"&gt;&lt;/script&gt;
-<span class="linenr">18: </span>#+HTML_HEAD: &lt;span id="busuanzi_container_page_pv"&gt;所有文章阅读量&lt;span id="busuanzi_value_page_pv"&gt;&lt;/span&gt;次&lt;/span&gt;
+<span class="linenr">17: </span>#+HTML_HEAD: &lt;script async src=<span style="color: #965000;">"https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"</span>&gt;&lt;/script&gt;
+<span class="linenr">18: </span>#+HTML_HEAD: &lt;span id=<span style="color: #965000;">"busuanzi_container_page_pv"</span>&gt;&#25152;&#26377;&#25991;&#31456;&#38405;&#35835;&#37327;&lt;span id=<span style="color: #965000;">"busuanzi_value_page_pv"</span>&gt;&lt;/span&gt;&#27425;&lt;/span&gt;
 </pre>
 </div>
 
@@ -76,7 +76,7 @@
 <li><p>
 然后在所要编写的org文件的头部添加上加载头文件的语句就可以了
 </p>
-<pre class="example" id="orgc7912af">
+<pre class="example" id="orgc1cdf07">
 #+SETUPFILE: ~/.emacs.d/org-other-file/org-level-1.org
 </pre></li>
 </ol>
@@ -91,8 +91,8 @@
 </p>
 
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr"> 1: </span>;; set the stylesheet string
-<span class="linenr"> 2: </span>(setq waterstyle "&lt;style&gt;
+<pre class="src src-lisp"><span class="linenr"> 1: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">set the stylesheet string
+<span class="linenr"> 2: </span></span>(setq waterstyle <span style="color: #965000;">"&lt;style&gt;
 <span class="linenr"> 3: </span> body {
 <span class="linenr"> 4: </span>     padding: 50px 150px 50px 150px;
 <span class="linenr"> 5: </span>     border-style: solid;
@@ -106,7 +106,7 @@
 <span class="linenr">13: </span>         font-size: 1em;
 <span class="linenr">14: </span> }
 <span class="linenr">15: </span> /* more CSS style */
-<span class="linenr">16: </span>              &lt;/style&gt;")
+<span class="linenr">16: </span>              &lt;/style&gt;"</span>)
 </pre>
 </div>
 
@@ -132,69 +132,74 @@
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; -*- coding: utf-8; lexical-binding: t -*-
-;;pengshao-org-publish.el---org-publish相关的配置
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+<pre class="src src-emacs-lisp"><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+</span><span style="color: #77604a;">;; </span><span style="color: #77604a;">-*- coding: utf-8; lexical-binding: t -*-
+</span><span style="color: #77604a;">;;</span><span style="color: #77604a;">pengshao-org-publish.el---org-publish&#30456;&#20851;&#30340;&#37197;&#32622;
+</span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+</span>
+<span style="color: #77604a;">;;</span><span style="color: #77604a;">&#20195;&#30721;&#39640;&#20142;
+</span>(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">ox-html</span>)
+(<span style="color: #4250ef;">setq</span> org-html-htmlize-output-type 'inline-css)
 
-(require 'ox-publish)
-(setq org-publish-project-alist
+
+(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">ox-publish</span>)
+(<span style="color: #4250ef;">setq</span> org-publish-project-alist
       '(
-         ("psnote-org"
-             :base-directory "~/public_note/"
-             :base-extension "org"
-             :publishing-directory "~/public_site/"
-             :recursive t     ;是否递归
-             :publishing-function org-html-publish-to-html  ;使用哪个函数来进行publish（注：org 7与8在这个地方有区别）
-             :headline-levels 2   ;由于大纲结构也用于列表和任务,因此只有前4个级别用作标题更深的级别会被看作项目列表,我设置的2
-             :auto-preamble t     ;自动前言
-             :section-numbers t ;章节数字是否显示
-             :author "pengshao"   ;作者
-             :email "pengshao58@gmail.com"   ;邮箱
-             :auto-sitemap t                  ; 自动生成 sitemap.org 文件
-             :sitemap-filename "sitemap.org"  ; ... call it sitemap.org (it's the default)...
-             :sitemap-title "PengShao's BLOG!"         ; ... with title
-             ;;:sitemap-file-entry-format "%d %t"   ;这里采用时间+标题的方式生成sitemap 
-             :style-include-default nil  ;禁用默认 css 样式,使用自定义css
-
-             ;作为一个字符串给予 html-head 变量并插入到生成的 html 文件的head部
-             ;因此里面的某些字符必须避免转义，比如双引号必须加上反斜杠
-             ;href 的赋值不会做如何转换，因此必须确保是在生成的 html 文件能够访问的绝对路径。
-             ;html-home/up-format"&lt;div id=\"org-div-home-and-up\"&gt; &lt;a accesskey=\"h\" href=\"/home/index.html\"&gt; UP &lt;/a&gt; | &lt;a accesskey=\"H\" href=\"/home/index.html\"&gt; HOME &lt;/a&gt;&lt;/div&gt;"
-             ;html-head "&lt;link rel=\"stylesheet\" type=\"text/css\" href=\"/home/css/org.css\"/&gt;"
-             ;html-postamble "&lt;script async src=\"https://www.googletagmanager.com/gtag/js?id=UA-164487790-1\"&gt;&lt;/script&gt; &lt;script&gt; window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-164487790-1'); &lt;/script&gt;"
-             ;HTML_EXPORT_POSTamble: "&lt;script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"&gt; &lt;/script&gt;
-
+         (<span style="color: #965000;">"psnote-org"</span>
+             <span style="color: #1f6fbf;">:base-directory</span> <span style="color: #965000;">"~/public_note/"</span>
+             <span style="color: #1f6fbf;">:base-extension</span> <span style="color: #965000;">"org"</span>
+             <span style="color: #1f6fbf;">:publishing-directory</span> <span style="color: #965000;">"~/public_site/"</span>
+             <span style="color: #1f6fbf;">:recursive</span> t     <span style="color: #77604a;">;</span><span style="color: #77604a;">&#26159;&#21542;&#36882;&#24402;
+</span>             <span style="color: #1f6fbf;">:publishing-function</span> org-html-publish-to-html  <span style="color: #77604a;">;</span><span style="color: #77604a;">&#20351;&#29992;&#21738;&#20010;&#20989;&#25968;&#26469;&#36827;&#34892;publish&#65288;&#27880;&#65306;org 7&#19982;8&#22312;&#36825;&#20010;&#22320;&#26041;&#26377;&#21306;&#21035;&#65289;
+</span>             <span style="color: #1f6fbf;">:headline-levels</span> 2   <span style="color: #77604a;">;</span><span style="color: #77604a;">&#30001;&#20110;&#22823;&#32434;&#32467;&#26500;&#20063;&#29992;&#20110;&#21015;&#34920;&#21644;&#20219;&#21153;,&#22240;&#27492;&#21482;&#26377;&#21069;4&#20010;&#32423;&#21035;&#29992;&#20316;&#26631;&#39064;&#26356;&#28145;&#30340;&#32423;&#21035;&#20250;&#34987;&#30475;&#20316;&#39033;&#30446;&#21015;&#34920;,&#25105;&#35774;&#32622;&#30340;2
+</span>             <span style="color: #1f6fbf;">:auto-preamble</span> t     <span style="color: #77604a;">;</span><span style="color: #77604a;">&#33258;&#21160;&#21069;&#35328;
+</span>             <span style="color: #1f6fbf;">:section-numbers</span> t <span style="color: #77604a;">;</span><span style="color: #77604a;">&#31456;&#33410;&#25968;&#23383;&#26159;&#21542;&#26174;&#31034;
+</span>             <span style="color: #1f6fbf;">:author</span> <span style="color: #965000;">"pengshao"</span>   <span style="color: #77604a;">;</span><span style="color: #77604a;">&#20316;&#32773;
+</span>             <span style="color: #1f6fbf;">:email</span> <span style="color: #965000;">"pengshao58@gmail.com"</span>   <span style="color: #77604a;">;</span><span style="color: #77604a;">&#37038;&#31665;
+</span>             <span style="color: #1f6fbf;">:auto-sitemap</span> t                  <span style="color: #77604a;">; </span><span style="color: #77604a;">&#33258;&#21160;&#29983;&#25104; sitemap.org &#25991;&#20214;
+</span>             <span style="color: #1f6fbf;">:sitemap-filename</span> <span style="color: #965000;">"sitemap.org"</span>  <span style="color: #77604a;">; </span><span style="color: #77604a;">... call it sitemap.org (it's the default)...
+</span>             <span style="color: #1f6fbf;">:sitemap-title</span> <span style="color: #965000;">"PengShao's BLOG!"</span>         <span style="color: #77604a;">; </span><span style="color: #77604a;">... with title
+</span>             <span style="color: #77604a;">;;</span><span style="color: #77604a;">:sitemap-file-entry-format "%d %t"   ;&#36825;&#37324;&#37319;&#29992;&#26102;&#38388;+&#26631;&#39064;&#30340;&#26041;&#24335;&#29983;&#25104;sitemap 
+</span>             <span style="color: #1f6fbf;">:style-include-default</span> nil  <span style="color: #77604a;">;</span><span style="color: #77604a;">&#31105;&#29992;&#40664;&#35748; css &#26679;&#24335;,&#20351;&#29992;&#33258;&#23450;&#20041;css
+</span>
+             <span style="color: #77604a;">;</span><span style="color: #77604a;">&#20316;&#20026;&#19968;&#20010;&#23383;&#31526;&#20018;&#32473;&#20104; html-head &#21464;&#37327;&#24182;&#25554;&#20837;&#21040;&#29983;&#25104;&#30340; html &#25991;&#20214;&#30340;head&#37096;
+</span>             <span style="color: #77604a;">;</span><span style="color: #77604a;">&#22240;&#27492;&#37324;&#38754;&#30340;&#26576;&#20123;&#23383;&#31526;&#24517;&#39035;&#36991;&#20813;&#36716;&#20041;&#65292;&#27604;&#22914;&#21452;&#24341;&#21495;&#24517;&#39035;&#21152;&#19978;&#21453;&#26012;&#26464;
+</span>             <span style="color: #77604a;">;</span><span style="color: #77604a;">href &#30340;&#36171;&#20540;&#19981;&#20250;&#20570;&#22914;&#20309;&#36716;&#25442;&#65292;&#22240;&#27492;&#24517;&#39035;&#30830;&#20445;&#26159;&#22312;&#29983;&#25104;&#30340; html &#25991;&#20214;&#33021;&#22815;&#35775;&#38382;&#30340;&#32477;&#23545;&#36335;&#24452;&#12290;
+</span>             <span style="color: #77604a;">;</span><span style="color: #77604a;">html-home/up-format"&lt;div id=\"org-div-home-and-up\"&gt; &lt;a accesskey=\"h\" href=\"/home/index.html\"&gt; UP &lt;/a&gt; | &lt;a accesskey=\"H\" href=\"/home/index.html\"&gt; HOME &lt;/a&gt;&lt;/div&gt;"
+</span>             <span style="color: #77604a;">;</span><span style="color: #77604a;">html-head "&lt;link rel=\"stylesheet\" type=\"text/css\" href=\"/home/css/org.css\"/&gt;"
+</span>             <span style="color: #77604a;">;</span><span style="color: #77604a;">html-postamble "&lt;script async src=\"https://www.googletagmanager.com/gtag/js?id=UA-164487790-1\"&gt;&lt;/script&gt; &lt;script&gt; window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('</span><span style="color: #765040;">js</span><span style="color: #77604a;">', new Date()); gtag('</span><span style="color: #765040;">config</span><span style="color: #77604a;">', '</span><span style="color: #765040;">UA-164487790-1</span><span style="color: #77604a;">'); &lt;/script&gt;"
+</span>             <span style="color: #77604a;">;</span><span style="color: #77604a;">HTML_EXPORT_POSTamble: "&lt;script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"&gt; &lt;/script&gt;
+</span>
          )
 
 
-             :recursive t
-             :exclude "styles/readtheorg/readtheorg\\.org\\'"
-             :publishing-function org-html-publish-to-html
+             <span style="color: #1f6fbf;">:recursive</span> t
+             <span style="color: #1f6fbf;">:exclude</span> <span style="color: #965000;">"styles/readtheorg/readtheorg\\.org\\'"</span>
+             <span style="color: #1f6fbf;">:publishing-function</span> org-html-publish-to-html
 
 
 
-         ("psnote-static"
-             :base-directory "~/public_note/"
-             :base-extension "css\\|js\\|png\\|jpg\\|gif\\|pdf\\|mp3\\|ogg\\|swf\\|sh\\|el\\|jpeg\\|html"
-             :publishing-directory "~/public_site/"
-             :recursive t
-             :publishing-function org-publish-attachment
+         (<span style="color: #965000;">"psnote-static"</span>
+             <span style="color: #1f6fbf;">:base-directory</span> <span style="color: #965000;">"~/public_note/"</span>
+             <span style="color: #1f6fbf;">:base-extension</span> <span style="color: #965000;">"css</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">js</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">png</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">jpg</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">gif</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">pdf</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">mp3</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">ogg</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">swf</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">sh</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">el</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">jpeg</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">html"</span>
+             <span style="color: #1f6fbf;">:publishing-directory</span> <span style="color: #965000;">"~/public_site/"</span>
+             <span style="color: #1f6fbf;">:recursive</span> t
+             <span style="color: #1f6fbf;">:publishing-function</span> org-publish-attachment
           )
 
 
-         ("psnote" :components ("psnote-org" "psnote-static"))
+         (<span style="color: #965000;">"psnote"</span> <span style="color: #1f6fbf;">:components</span> (<span style="color: #965000;">"psnote-org"</span> <span style="color: #965000;">"psnote-static"</span>))
 
 
         ))
 
 
-(define-key global-map "\C-cp" 'org-publish)
+(define-key global-map <span style="color: #965000;">"\C-cp"</span> 'org-publish)
 
 
 
 
-(provide 'pengshao-org-publish)
+(<span style="color: #4250ef;">provide</span> '<span style="color: #765040;">pengshao-org-publish</span>)
 </pre>
 </div>
 </div>
@@ -247,7 +252,7 @@ Orgmode 发布项目缓存说明(一直也没弄明白,用不到,懒得了解放
 如果不想让org-mode误会, 也要在metadata中注明. 于是, 每次写笔记时, 开头就要加一行
 </p>
 
-<pre class="example" id="orgc38cade">
+<pre class="example" id="org36dd5c1">
 #+OPTIONS: ^:nil _:nil f:nil toc:t
 </pre>
 </div>
@@ -258,7 +263,7 @@ Orgmode 发布项目缓存说明(一直也没弄明白,用不到,懒得了解放
 <p>
 导出html文章不显示目录，
 </p>
-<pre class="example" id="orgbdd2451">
+<pre class="example" id="org5657f54">
 #+OPTIONS: toc:nil
 </pre>
 </div>
@@ -270,7 +275,7 @@ Orgmode 发布项目缓存说明(一直也没弄明白,用不到,懒得了解放
 <li><p>
 配置文件选项设置
 </p>
-<pre class="example" id="org3d12633">
+<pre class="example" id="org27320ba">
 ;自动导航主页模式
  auto-sitemap t
 ;主页文件的名称
@@ -287,7 +292,7 @@ sitemap-title "我的网站"
 然后，我们只要在我们的 index.org 里 include 这个文件
 系统会自动导出index.html了就.
 </p>
-<pre class="example" id="org47b63e8">
+<pre class="example" id="org1d2d68b">
 #+INCLUDE: sitemap.org
 </pre>
 
@@ -307,7 +312,7 @@ sitemap-title "我的网站"
 使用 #+attr_html 属性设置具体尺寸
 可以通过 #+attr_html 属性为图片指定固定的宽度和高度。
 </p>
-<pre class="example" id="org86fcbfe">
+<pre class="example" id="org5bcfe9a">
 #+attr_html: :width 400px :height 300px
 [[file:your_image.jpg]]
 </pre>
@@ -322,7 +327,7 @@ sitemap-title "我的网站"
 使用 CSS 样式设置图片尺寸
 可以在 Org 文件头部添加 CSS 样式来控制图片尺寸。
 </p>
-<pre class="example" id="orgf5500b4">
+<pre class="example" id="org0d59b05">
 #+HTML_HEAD: &lt;style&gt;
 #+HTML_HEAD:   img.custom - image {
 #+HTML_HEAD:     width: 70%;
@@ -348,7 +353,7 @@ height: auto; 保持图片原始宽高比，根据宽度自动调整高度。
 按比例缩放图片
 使用 :scale 属性按比例缩放图片。
 </p>
-<pre class="example" id="org3bfc539">
+<pre class="example" id="org4cd5434">
 #+attr_html: :scale 0.8
 [[file:your_image.jpg]]
 </pre>
@@ -361,7 +366,7 @@ height: auto; 保持图片原始宽高比，根据宽度自动调整高度。
 动态调整图片大小
 利用 CSS 的 max - width 属性让图片根据浏览器窗口大小动态调整。
 </p>
-<pre class="example" id="org38c4f84">
+<pre class="example" id="org52104d6">
 #+attr_html: :style "max-width: 100%; height: auto;"
 [[file:your_image.jpg]]
 </pre>
@@ -386,54 +391,54 @@ height: auto; 保持图片原始宽高比，根据宽度自动调整高度。
 虽然有git但是,弄坏了好麻烦的.
 </p>
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr"> 1: </span>;;; 自动清理无对应 Org 文件的 HTML 文件配置
-<span class="linenr"> 2: </span>
-<span class="linenr"> 3: </span>;; 定义配置变量（可按需修改路径）
-<span class="linenr"> 4: </span>(defvar my/org-source-dir "~/public_note/" 
-<span class="linenr"> 5: </span>  "Org 源文件目录路径，必须以斜杠结尾")
-<span class="linenr"> 6: </span>(defvar my/html-output-dir "~/boxmaking.github.io/"
-<span class="linenr"> 7: </span>  "HTML 输出目录路径，必须以斜杠结尾")
+<pre class="src src-lisp"><span class="linenr"> 1: </span><span style="color: #77604a;">;;; </span><span style="color: #77604a;">&#33258;&#21160;&#28165;&#29702;&#26080;&#23545;&#24212; Org &#25991;&#20214;&#30340; HTML &#25991;&#20214;&#37197;&#32622;
+<span class="linenr"> 2: </span></span>
+<span class="linenr"> 3: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#23450;&#20041;&#37197;&#32622;&#21464;&#37327;&#65288;&#21487;&#25353;&#38656;&#20462;&#25913;&#36335;&#24452;&#65289;
+<span class="linenr"> 4: </span></span>(<span style="color: #4250ef;">defvar</span> <span style="color: #1477b2;">my/org-source-dir</span> <span style="color: #965000;">"~/public_note/"</span> 
+<span class="linenr"> 5: </span>  <span style="color: #506fa0;">"Org &#28304;&#25991;&#20214;&#30446;&#24405;&#36335;&#24452;&#65292;&#24517;&#39035;&#20197;&#26012;&#26464;&#32467;&#23614;"</span>)
+<span class="linenr"> 6: </span>(<span style="color: #4250ef;">defvar</span> <span style="color: #1477b2;">my/html-output-dir</span> <span style="color: #965000;">"~/boxmaking.github.io/"</span>
+<span class="linenr"> 7: </span>  <span style="color: #506fa0;">"HTML &#36755;&#20986;&#30446;&#24405;&#36335;&#24452;&#65292;&#24517;&#39035;&#20197;&#26012;&#26464;&#32467;&#23614;"</span>)
 <span class="linenr"> 8: </span>
-<span class="linenr"> 9: </span>;; 主清理函数
-<span class="linenr">10: </span>(defun delete-missing-org-html-files (&amp;rest _)
-<span class="linenr">11: </span>  "自动删除没有对应 Org 文件的 HTML 文件
-<span class="linenr">12: </span>支持递归子目录检查，处理特殊字符文件名"
+<span class="linenr"> 9: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#20027;&#28165;&#29702;&#20989;&#25968;
+<span class="linenr">10: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">delete-missing-org-html-files</span> (<span style="color: #805d00;">&amp;rest</span> _)
+<span class="linenr">11: </span>  <span style="color: #506fa0;">"&#33258;&#21160;&#21024;&#38500;&#27809;&#26377;&#23545;&#24212; Org &#25991;&#20214;&#30340; HTML &#25991;&#20214;
+<span class="linenr">12: </span>&#25903;&#25345;&#36882;&#24402;&#23376;&#30446;&#24405;&#26816;&#26597;&#65292;&#22788;&#29702;&#29305;&#27530;&#23383;&#31526;&#25991;&#20214;&#21517;"</span>
 <span class="linenr">13: </span>  (interactive)
-<span class="linenr">14: </span>  (let* ((org-dir (expand-file-name my/org-source-dir))
+<span class="linenr">14: </span>  (<span style="color: #4250ef;">let*</span> ((org-dir (expand-file-name my/org-source-dir))
 <span class="linenr">15: </span>         (html-dir (expand-file-name my/html-output-dir))
-<span class="linenr">16: </span>         ;; 递归获取所有 org/html 文件
-<span class="linenr">17: </span>         (org-files (directory-files-recursively org-dir "\\.org$"))
-<span class="linenr">18: </span>         (html-files (directory-files-recursively html-dir "\\.html$")))
+<span class="linenr">16: </span>         <span style="color: #77604a;">;; </span><span style="color: #77604a;">&#36882;&#24402;&#33719;&#21462;&#25152;&#26377; org/html &#25991;&#20214;
+<span class="linenr">17: </span></span>         (org-files (directory-files-recursively org-dir <span style="color: #965000;">"\\.org$"</span>))
+<span class="linenr">18: </span>         (html-files (directory-files-recursively html-dir <span style="color: #965000;">"\\.html$"</span>)))
 <span class="linenr">19: </span>
-<span class="linenr">20: </span>    (dolist (html-file html-files)
-<span class="linenr">21: </span>      (let* ((rel-path (file-relative-name html-file html-dir))
+<span class="linenr">20: </span>    (<span style="color: #4250ef;">dolist</span> (html-file html-files)
+<span class="linenr">21: </span>      (<span style="color: #4250ef;">let*</span> ((rel-path (file-relative-name html-file html-dir))
 <span class="linenr">22: </span>             (base-name (file-name-sans-extension rel-path))
-<span class="linenr">23: </span>             (org-file (expand-file-name (concat base-name ".org") org-dir)))
+<span class="linenr">23: </span>             (org-file (expand-file-name (concat base-name <span style="color: #965000;">".org"</span>) org-dir)))
 <span class="linenr">24: </span>
-<span class="linenr">25: </span>        ;; 跳过索引文件（about.html 等）
-<span class="linenr">26: </span>        (unless (string-match-p "index\\|about\\|contact" base-name)
-<span class="linenr">27: </span>          ;; 检查 Org 文件是否存在
-<span class="linenr">28: </span>          (unless (file-exists-p org-file)
-<span class="linenr">29: </span>            ;; 安全删除（先移到废纸篓）
-<span class="linenr">30: </span>            (if (fboundp 'move-file-to-trash)
-<span class="linenr">31: </span>                (progn
+<span class="linenr">25: </span>        <span style="color: #77604a;">;; </span><span style="color: #77604a;">&#36339;&#36807;&#32034;&#24341;&#25991;&#20214;&#65288;about.html &#31561;&#65289;
+<span class="linenr">26: </span></span>        (<span style="color: #4250ef;">unless</span> (string-match-p <span style="color: #965000;">"index\\|about\\|contact"</span> base-name)
+<span class="linenr">27: </span>          <span style="color: #77604a;">;; </span><span style="color: #77604a;">&#26816;&#26597; Org &#25991;&#20214;&#26159;&#21542;&#23384;&#22312;
+<span class="linenr">28: </span></span>          (<span style="color: #4250ef;">unless</span> (file-exists-p org-file)
+<span class="linenr">29: </span>            <span style="color: #77604a;">;; </span><span style="color: #77604a;">&#23433;&#20840;&#21024;&#38500;&#65288;&#20808;&#31227;&#21040;&#24223;&#32440;&#31699;&#65289;
+<span class="linenr">30: </span></span>            (<span style="color: #4250ef;">if</span> (fboundp 'move-file-to-trash)
+<span class="linenr">31: </span>                (<span style="color: #4250ef;">progn</span>
 <span class="linenr">32: </span>                  (move-file-to-trash html-file)
-<span class="linenr">33: </span>                  (message "▷ 已安全删除: %s" html-file))
+<span class="linenr">33: </span>                  (message <span style="color: #965000;">"&#9655; &#24050;&#23433;&#20840;&#21024;&#38500;: %s"</span> html-file))
 <span class="linenr">34: </span>              (delete-file html-file)
-<span class="linenr">35: </span>              (message "▷ 已永久删除: %s" html-file))))))))
+<span class="linenr">35: </span>              (message <span style="color: #965000;">"&#9655; &#24050;&#27704;&#20037;&#21024;&#38500;: %s"</span> html-file))))))))
 <span class="linenr">36: </span>
-<span class="linenr">37: </span>;; 配置钩子（根据使用场景选择）
-<span class="linenr">38: </span>;; 场景 1: 手动导出后清理
-<span class="linenr">39: </span>(add-hook 'org-export-after-export-hook #'delete-missing-org-html-files)
+<span class="linenr">37: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#37197;&#32622;&#38057;&#23376;&#65288;&#26681;&#25454;&#20351;&#29992;&#22330;&#26223;&#36873;&#25321;&#65289;
+<span class="linenr">38: </span></span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#22330;&#26223; 1: &#25163;&#21160;&#23548;&#20986;&#21518;&#28165;&#29702;
+<span class="linenr">39: </span></span>(add-hook 'org-export-after-export-hook #'delete-missing-org-html-files)
 <span class="linenr">40: </span>
-<span class="linenr">41: </span>;; 场景 2: 发布项目后清理
-<span class="linenr">42: </span>(add-hook 'org-publish-after-export-hook #'delete-missing-org-html-files)
+<span class="linenr">41: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#22330;&#26223; 2: &#21457;&#24067;&#39033;&#30446;&#21518;&#28165;&#29702;
+<span class="linenr">42: </span></span>(add-hook 'org-publish-after-export-hook #'delete-missing-org-html-files)
 <span class="linenr">43: </span>
-<span class="linenr">44: </span>;; 场景 3: 保存 Org 文件时自动清理（谨慎使用）
-<span class="linenr">45: </span>;; (add-hook 'after-save-hook 
-<span class="linenr">46: </span>;;           (lambda ()
-<span class="linenr">47: </span>;;             (when (eq major-mode 'org-mode)
-<span class="linenr">48: </span>;;               (delete-missing-org-html-files))))
+<span class="linenr">44: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#22330;&#26223; 3: &#20445;&#23384; Org &#25991;&#20214;&#26102;&#33258;&#21160;&#28165;&#29702;&#65288;&#35880;&#24910;&#20351;&#29992;&#65289;
+<span class="linenr">45: </span></span><span style="color: #77604a;">;; </span><span style="color: #77604a;">(add-hook 'after-save-hook 
+<span class="linenr">46: </span></span><span style="color: #77604a;">;;           </span><span style="color: #77604a;">(lambda ()
+<span class="linenr">47: </span></span><span style="color: #77604a;">;;             </span><span style="color: #77604a;">(when (eq major-mode 'org-mode)
+<span class="linenr">48: </span></span><span style="color: #77604a;">;;               </span><span style="color: #77604a;">(delete-missing-org-html-files))))</span>
 </pre>
 </div>
 </div>
@@ -442,7 +447,7 @@ height: auto; 保持图片原始宽高比，根据宽度自动调整高度。
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-11/Tuesday 16:29:10&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-03 Thu 23:05</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 2026-11-27 Fri 21:41 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>img2ascii+img2txt完全教程与字符渲染原理解析</title>
+<meta name="author" content="img2ascii img2txt Documentation" />
+<meta name="keywords" content="chemistry基础" />
+<meta name="generator" content="Org Mode" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/org.css" />
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="org-div-home-and-up">
+ <a accesskey="h" href="../index.html"> UP </a>
+ |
+ <a accesskey="H" href="../index.html"> HOME </a>
+</div><div id="content" class="content">
+<header>
+<h1 class="title">img2ascii+img2txt完全教程与字符渲染原理解析</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&#30446;&#24405;</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgb748710">1. 简介与设计架构</a></li>
+<li><a href="#org0bb6170">2. 为什么等宽终端需要宽高比校正（-a 0.5）？</a></li>
+<li><a href="#org33acab3">3. 四种渲染模式与字符集深度解析</a>
+<ul>
+<li><a href="#org1b01e7f">3.1. 模式一：=chars=（经典字符置换模式）</a></li>
+<li><a href="#orgf94782a">3.2. 模式二：=braille=（Unicode 盲文点阵模式，8 倍密度）</a></li>
+<li><a href="#org0d8f9a8">3.3. 模式三：=halfblock=（半块字符模式，100% 像素级真彩）</a></li>
+<li><a href="#org9993a37">3.4. 模式四：=quad=（2×2 四分块模式，4 倍空间分辨率）</a></li>
+</ul>
+</li>
+<li><a href="#orga02d8d9">4. 核心画质调优实战指南</a>
+<ul>
+<li><a href="#orgc071e98">4.1. 三种比例尺寸控制策略</a></li>
+<li><a href="#org18f2c55">4.2. 抖动算法对比：=floyd= vs <code>bayer</code></a></li>
+<li><a href="#orgfda3076">4.3. 图像暗淡/模糊/白底问题的解决组合</a></li>
+</ul>
+</li>
+<li><a href="#orgcd678ed">5. 环境配置与 Debian / Linux 常见问题</a>
+<ul>
+<li><a href="#orga26be58">5.1. Debian 13 (Trixie) / Ubuntu 23.04+ 提示 externally-managed-environment</a></li>
+</ul>
+</li>
+<li><a href="#org387ca0f">6. 进阶命令行与批量处理示例</a></li>
+<li><a href="#org1df5dbd">7. img2txt 基础使用教程</a></li>
+<li><a href="#org506d150">8. 查看图片原始大小与尺寸的命令</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-orgb748710" class="outline-2">
+<h2 id="orgb748710"><span class="section-number-2">1.</span> 简介与设计架构</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+<code>img2ascii</code> 是一款兼顾「零依赖可移植性」与「像素级画质还原」的字符画生成工具。其完整处理流水线如下：
+</p>
+
+<pre class="example" id="org7e4812e">
+输入图像 (PNG/JPG/WEBP/...)
+   │
+   ▼
+[1. 解码与透明混合] ──▶ EXIF摆正 / Alpha 混合 (--bg auto/black/white)
+   │
+   ▼
+[2. 几何尺寸计算]   ──▶ --fit (适配终端) / --scale (百分比) / --native (1:1原图) / -w
+   │
+   ▼
+[3. 高质量重采样]   ──▶ Pillow LANCZOS 或 标准库自适应盒采样
+   │
+   ▼
+[4. 画质预处理]     ──▶ --sharpen (锐化) -&gt; --autocontrast (自动色阶) -&gt; 对比度/亮度
+   │
+   ▼
+[5. 四大渲染引擎]   ──▶ chars / braille / halfblock / quad (+ Floyd/Bayer 抖动)
+   │
+   ▼
+[6. 压缩与序列化]   ──▶ Plain TXT / ANSI (RLE同色压缩) / 独立 HTML 网页
+</pre>
+</div>
+</div>
+<div id="outline-container-org0bb6170" class="outline-2">
+<h2 id="org0bb6170"><span class="section-number-2">2.</span> 为什么等宽终端需要宽高比校正（-a 0.5）？</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+在绝大多数等宽字体（Monospace）终端中，单个字符并不是正方形，而是瘦高的长方形，其物理宽度与物理高度之比通常约为 *1 : 2*（即宽约 10px，高约 20px）。
+</p>
+
+<p>
+如果不做校正，直接将一张 <code>100×100</code> 的正方形图片输出成 <code>100 列 × 100 行</code> 字符，它在屏幕上会占据 =1000px × 2000px=，画面会被纵向拉长两倍。
+</p>
+
+<p>
+因此 <code>img2ascii</code> 默认采用 =-a 0.5=（=aspect = 0.5=），输出行数计算公式为：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text">输出行数 = round(输出列数 × (原图高度 / 原图宽度) × aspect)
+</pre>
+</div>
+
+<ul class="org-ul">
+<li>若你发现生成结果依然偏扁，可调大至 <code>-a 0.55</code> ~ =0.6=；</li>
+<li>若使用中文全角字符等「正方形字体」（宽:高 ≈ 1:1），请设为 =-a 1.0=。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org33acab3" class="outline-2">
+<h2 id="org33acab3"><span class="section-number-2">3.</span> 四种渲染模式与字符集深度解析</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org1b01e7f" class="outline-3">
+<h3 id="org1b01e7f"><span class="section-number-3">3.1.</span> 模式一：=chars=（经典字符置换模式）</h3>
+<div class="outline-text-3" id="text-3-1">
+</div>
+<ol class="org-ol">
+<li><a id="orgf03d228"></a>字符灰度映射原理<br>
+<div class="outline-text-4" id="text-3-1-1">
+<p>
+每个字符在等宽字体方框内占据的「墨水面积（Ink Coverage）」不同。例如空格 = = 面积为 0%，句号 <code>.</code> 面积很小，而 <code>@=、=$=、=█</code> 占满大半个字框。
+</p>
+
+<p>
+程序先利用 ITU-R BT.709 感知亮度公式计算像素灰度：
+</p>
+<div class="org-src-container">
+<pre class="src src-text">Luma = (R × 2126 + G × 7152 + B × 722) / 10000
+</pre>
+</div>
+<p>
+经过 Gamma 曲线（=&#x2013;gamma=）和反色（=&#x2013;invert=）变换后，映射到字符序列中对应的字符。
+</p>
+</div>
+</li>
+<li><a id="org752709c"></a>内置 8 套字符集详解（由暗到亮排序）<br>
+<div class="outline-text-4" id="text-3-1-2">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-right">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">字符集名称</th>
+<th scope="col" class="org-left">字符序列</th>
+<th scope="col" class="org-right">级数</th>
+<th scope="col" class="org-left">视觉特点与适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>ascii</code></td>
+<td class="org-left">= .:-<code>+*#%@</code></td>
+<td class="org-right">10</td>
+<td class="org-left">默认首选。黑白对比清晰，适合大多数照片和代码注释</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>ascii-long</code></td>
+<td class="org-left">= .'`^",:;Il!i&gt;&lt;~+_-?][}{1)(</td>
+<td class="org-right">\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&amp;8%B@$=</td>
+<td class="org-left">70</td>
+<td class="org-left">超高灰度过渡精度，适合大图海报或细腻人像</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>blocks</code></td>
+<td class="org-left">= ░▒▓█=</td>
+<td class="org-right">5</td>
+<td class="org-left">Unicode 阴影方块，配合 <code>--color</code> 非常适合 Logo 与像素风</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>blocks-lite</code></td>
+<td class="org-left">= .:+#@=</td>
+<td class="org-right">6</td>
+<td class="org-left">极简高反差字符，适合低分辨率或复古风格</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>digits</code></td>
+<td class="org-left">= .123456789=</td>
+<td class="org-right">10</td>
+<td class="org-left">数字矩阵风格，适合极客/赛博朋克主题装饰</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>binary</code></td>
+<td class="org-left">= .01=</td>
+<td class="org-right">3</td>
+<td class="org-left">二进制风格，适合强轮廓剪影或高对比徽标</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>moon</code></td>
+<td class="org-left">= .oO@=</td>
+<td class="org-right">5</td>
+<td class="org-left">圆形气泡渐变，视觉柔和</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>braille-bar</code></td>
+<td class="org-left">= ⣀⣤⣶⣿=</td>
+<td class="org-right">5</td>
+<td class="org-left">盲文柱状渐变，适合紧凑型渐变条或极简风</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-orgf94782a" class="outline-3">
+<h3 id="orgf94782a"><span class="section-number-3">3.2.</span> 模式二：=braille=（Unicode 盲文点阵模式，8 倍密度）</h3>
+<div class="outline-text-3" id="text-3-2">
+</div>
+<ol class="org-ol">
+<li><a id="org38f83bb"></a>编码与 2×4 位权图<br>
+<div class="outline-text-4" id="text-3-2-1">
+<p>
+Unicode 在 <code>U+2800</code> 到 <code>U+28FF</code> 区间共定义了 256 个 8 点盲文字符，恰好对应一个 <b>2 列 × 4 行</b> 的子像素网格。每个终端字符虽然仍占 =10px × 20px=，但内部包含 8 个独立开关的微点，且每个微点自身近似正方形（=5px × 5px=）！
+</p>
+
+<p>
+每个子像素对应固定的二进制位权：
+</p>
+
+<pre class="example" id="org7ba8984">
++---------+---------+
+|  (0,0)  |  (1,0)  |   左列自上而下: 0x01, 0x02, 0x04, 0x40
+|  0x01   |  0x08   |   右列自上而下: 0x08, 0x10, 0x20, 0x80
++---------+---------+
+|  (0,1)  |  (1,1)  |   最终 Unicode 码点:
+|  0x02   |  0x10   |     code = U+2800 + (各点亮位权之和)
++---------+---------+
+|  (0,2)  |  (1,2)  |   示例:
+|  0x04   |  0x20   |     全灭 -&gt; 0x2800 (程序中优化为空格 ' ')
++---------+---------+     全亮 -&gt; 0x28FF ('⣿')
+|  (0,3)  |  (1,3)  |     左半 -&gt; 0x2847 ('⡇')
+|  0x40   |  0x80   |
++---------+---------+
+</pre>
+</div>
+</li>
+<li><a id="orgc021ef1"></a>为什么盲文模式适合线条、动漫与白底黑字？<br>
+<div class="outline-text-4" id="text-3-2-2">
+<ul class="org-ul">
+<li>空间分辨能力是普通 <code>chars</code> 模式的 *8 倍*。</li>
+<li>搭配 =&#x2013;braille-threshold auto=（Otsu 最大类间方差自动寻优阈值）与 =&#x2013;dither=（Floyd-Steinberg 抖动），即使仅用纯黑白文本，也能还原出极其精细的素描与发丝纹理。</li>
+<li>配合 <code>--invert</code> 后，原本的暗部线条被点亮为实心盲文点，亮部背景为空格，非常适合在白底网页、Word 文档或浅色终端中显示（对应交互菜单第 <b>5*、*13</b> 项）。</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org0d8f9a8" class="outline-3">
+<h3 id="org0d8f9a8"><span class="section-number-3">3.3.</span> 模式三：=halfblock=（半块字符模式，100% 像素级真彩）</h3>
+<div class="outline-text-3" id="text-3-3">
+</div>
+<ol class="org-ol">
+<li><a id="orge759798"></a>原理与零色损优势<br>
+<div class="outline-text-4" id="text-3-3-1">
+<p>
+利用 Unicode 上半块字符 <code>▀</code> （=U+2580=）：
+</p>
+<ul class="org-ul">
+<li>字符的 *前景色*（=\x1b[38;2;R1;G1;B1m=）负责渲染上半个像素；</li>
+<li>字符的 *背景色*（=\x1b[48;2;R2;G2;B2m=）负责渲染下半个像素。</li>
+</ul>
+
+<p>
+一个 <code>1:2</code> 的终端字符上下对半切分后，每个半块刚好是 *1:1 正方形像素*！因此在使用 <code>--native</code> 时：
+</p>
+<ul class="org-ul">
+<li>输出列数 = 原图宽度；</li>
+<li>输出行数 = 原图高度 / 2；</li>
+<li>每一个像素都拥有独立完整的 24 位 RGB 色彩，**无任何色彩量化或细节损失**（对应交互菜单第 <b>1*、*6</b> 项）。</li>
+</ul>
+</div>
+</li>
+<li><a id="orgafabd03"></a>字体微缝优化<br>
+<div class="outline-text-4" id="text-3-3-2">
+<p>
+在部分终端字体中，=▀= 字符上下衔接处可能出现极细的像素缝隙。本程序检测到上下两个像素颜色完全一致时，会自动退化为带背景色的空格字符，彻底消除色块条纹感。
+</p>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org9993a37" class="outline-3">
+<h3 id="org9993a37"><span class="section-number-3">3.4.</span> 模式四：=quad=（2×2 四分块模式，4 倍空间分辨率）</h3>
+<div class="outline-text-3" id="text-3-4">
+</div>
+<ol class="org-ol">
+<li><a id="org2e1a888"></a>16 个 Unicode 块元素全表<br>
+<div class="outline-text-4" id="text-3-4-1">
+<p>
+每个字符划分成 <code>2×2</code> 共 4 个子像素（位掩码定义：左上 =TL=1=，右上 =TR=2=，左下 =BL=4=，右下 =BR=8=）：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-right">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">掩码(二进制)</th>
+<th scope="col" class="org-right">十进制</th>
+<th scope="col" class="org-left">字符</th>
+<th scope="col" class="org-left">Unicode</th>
+<th scope="col" class="org-left">覆盖区域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>0000</code></td>
+<td class="org-right">0</td>
+<td class="org-left">空格</td>
+<td class="org-left">U+0020</td>
+<td class="org-left">无（全背景色）</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>0001</code></td>
+<td class="org-right">1</td>
+<td class="org-left"><code>▘</code></td>
+<td class="org-left">U+2598</td>
+<td class="org-left">左上</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>0010</code></td>
+<td class="org-right">2</td>
+<td class="org-left"><code>▝</code></td>
+<td class="org-left">U+259D</td>
+<td class="org-left">右上</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>0011</code></td>
+<td class="org-right">3</td>
+<td class="org-left"><code>▀</code></td>
+<td class="org-left">U+2580</td>
+<td class="org-left">上半（同 halfblock）</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>0100</code></td>
+<td class="org-right">4</td>
+<td class="org-left"><code>▖</code></td>
+<td class="org-left">U+2596</td>
+<td class="org-left">左下</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>0101</code></td>
+<td class="org-right">5</td>
+<td class="org-left"><code>▌</code></td>
+<td class="org-left">U+258C</td>
+<td class="org-left">左半</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>0110</code></td>
+<td class="org-right">6</td>
+<td class="org-left"><code>▞</code></td>
+<td class="org-left">U+259E</td>
+<td class="org-left">右上 + 左下斜角</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>0111</code></td>
+<td class="org-right">7</td>
+<td class="org-left"><code>▛</code></td>
+<td class="org-left">U+259B</td>
+<td class="org-left">除右下外三块</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>1000</code></td>
+<td class="org-right">8</td>
+<td class="org-left"><code>▗</code></td>
+<td class="org-left">U+2597</td>
+<td class="org-left">右下</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>1001</code></td>
+<td class="org-right">9</td>
+<td class="org-left"><code>▚</code></td>
+<td class="org-left">U+259A</td>
+<td class="org-left">左上 + 右下斜角</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>1010</code></td>
+<td class="org-right">10</td>
+<td class="org-left"><code>▐</code></td>
+<td class="org-left">U+2590</td>
+<td class="org-left">右半</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>1011</code></td>
+<td class="org-right">11</td>
+<td class="org-left"><code>▜</code></td>
+<td class="org-left">U+259C</td>
+<td class="org-left">除左下外三块</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>1100</code></td>
+<td class="org-right">12</td>
+<td class="org-left"><code>▄</code></td>
+<td class="org-left">U+2584</td>
+<td class="org-left">下半</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>1101</code></td>
+<td class="org-right">13</td>
+<td class="org-left"><code>▙</code></td>
+<td class="org-left">U+2599</td>
+<td class="org-left">除右上外三块</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>1110</code></td>
+<td class="org-right">14</td>
+<td class="org-left"><code>▟</code></td>
+<td class="org-left">U+259F</td>
+<td class="org-left">除左上外三块</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>1111</code></td>
+<td class="org-right">15</td>
+<td class="org-left"><code>█</code></td>
+<td class="org-left">U+2588</td>
+<td class="org-left">全满</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li><a id="org4638474"></a>双色聚类算法<br>
+<div class="outline-text-4" id="text-3-4-2">
+<p>
+由于一个字符只能指定 1 个前景色和 1 个背景色，而内部有 4 个像素，程序会在每个字符网格内快速枚举全部 7 种非平凡双色划分方案，选取**组内 RGB 方差之和最小**的划分方案与对应字符，从而在较低列数下展现出极其锐利的斜边与文字边缘（对应菜单第 <b>2</b> 项）。
+</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orga02d8d9" class="outline-2">
+<h2 id="orga02d8d9"><span class="section-number-2">4.</span> 核心画质调优实战指南</h2>
+<div class="outline-text-2" id="text-4">
+</div>
+<div id="outline-container-orgc071e98" class="outline-3">
+<h3 id="orgc071e98"><span class="section-number-3">4.1.</span> 三种比例尺寸控制策略</h3>
+<div class="outline-text-3" id="text-4-1">
+<ol class="org-ol">
+<li>*=&#x2013;fit=（自适应终端）*：自动读取当前终端行列数，算出不折行、不超出屏幕的最大等比尺寸。适合直接在终端实时查看。</li>
+<li>*=&#x2013;scale &lt;百分比&gt;=（百分比等比缩放）*：按原图像素百分比精确缩放，例如 <code>--scale 50</code> 会将渲染画布的像素/点阵精确设为原图的 50% 宽高。适合在保留原比例的前提下自由控制文件体积。</li>
+<li>*=&#x2013;native=（原图 1:1 分辨率）*：不做任何降采样缩小。在 <code>halfblock</code> 和 <code>braille</code> 下实现像素/点阵 1:1 对应，强烈建议配合 <code>-o art.ansi</code> 或 <code>--html</code> 导出查看。</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org18f2c55" class="outline-3">
+<h3 id="org18f2c55"><span class="section-number-3">4.2.</span> 抖动算法对比：=floyd= vs <code>bayer</code></h3>
+<div class="outline-text-3" id="text-4-2">
+<ul class="org-ul">
+<li>*Floyd-Steinberg 误差扩散（默认开启 <code>--dither=）*：将当前像素的量化误差按 =7/16=、=3/16=、=5/16=、=1/16</code> 扩散到右、左下、下、右下四个邻近像素。色彩渐变极顺滑，强烈推荐用于照片与盲文模式。</li>
+<li>*Bayer 4×4 有序抖动（=&#x2013;dither-mode bayer=）*：使用固定 <code>4×4</code> 阈值矩阵周期性抖动，会留下类似印刷网点的规整纹理，适合像素风格或需要无方向性噪点的场合。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgfda3076" class="outline-3">
+<h3 id="orgfda3076"><span class="section-number-3">4.3.</span> 图像暗淡/模糊/白底问题的解决组合</h3>
+<div class="outline-text-3" id="text-4-3">
+<ul class="org-ul">
+<li>*灰暗或低对比度照片*：加 =&#x2013;autocontrast=（自动截断 1% 极值并拉伸动态范围）。</li>
+<li>*缩太小后轮廓糊掉*：加 <code>--sharpen 0.25</code> ~ =0.5=，先缩放再微锐化边缘。</li>
+<li>*白底终端或 Word / 记事本粘贴*：加 <code>--invert=，若是普通字符画建议同时加 =--gamma 1.3</code> 避免中间灰阶显得过浅。</li>
+<li>*透明 PNG 背景变黑块或实心块*：使用 =&#x2013;bg auto=（默认：黑底填充黑色，反色白底填充白色）或显式指定 =&#x2013;bg #ffffff=。</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-orgcd678ed" class="outline-2">
+<h2 id="orgcd678ed"><span class="section-number-2">5.</span> 环境配置与 Debian / Linux 常见问题</h2>
+<div class="outline-text-2" id="text-5">
+</div>
+<div id="outline-container-orga26be58" class="outline-3">
+<h3 id="orga26be58"><span class="section-number-3">5.1.</span> Debian 13 (Trixie) / Ubuntu 23.04+ 提示 externally-managed-environment</h3>
+<div class="outline-text-3" id="text-5-1">
+<p>
+这是 PEP 668 系统 Python 保护机制所致，推荐直接通过系统包管理器安装官方 Pillow：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash">sudo apt update &amp;&amp; sudo apt install -y python3-pil
+</pre>
+</div>
+
+<p>
+若无 <code>sudo</code> 权限，可建立独立虚拟环境：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash">python3 -m venv ~/.venvs/img2ascii
+~/.venvs/img2ascii/bin/pip install pillow
+~/.venvs/img2ascii/bin/python img2ascii.py photo.jpg --fit -m halfblock
+</pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org387ca0f" class="outline-2">
+<h2 id="org387ca0f"><span class="section-number-2">6.</span> 进阶命令行与批量处理示例</h2>
+<div class="outline-text-2" id="text-6">
+<div class="org-src-container">
+<pre class="src src-bash"># 1. 一键把目录下所有 JPG 转为 50% 比例的白底高清盲文文本
+for f in *.jpg; do
+    ./img2ascii.py "$f" -m braille --scale 50 --invert --dither \
+        --autocontrast --braille-threshold auto --sharpen 0.3 \
+        -o "${f%.jpg}_braille.txt"
+done
+
+# 2. 生成高质量 HTML 画廊页面（180 列，微锐化 + 自动色阶）
+./img2ascii.py wallpaper.png -m halfblock -w 180 --autocontrast --sharpen 0.2 -o gallery.html
+
+# 3. 限制最大宽度与高度，防止超长竖图刷屏
+./img2ascii.py tall_comic.jpg -m quad --color --max-width 90 --max-height 45
+
+# 4. 256 色模式导出（兼容老旧 SSH 终端或 tmux 环境）
+./img2ascii.py photo.jpg -m halfblock --color-mode 256 --fit &gt; legacy.ansi
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org1df5dbd" class="outline-2">
+<h2 id="org1df5dbd"><span class="section-number-2">7.</span> img2txt 基础使用教程</h2>
+<div class="outline-text-2" id="text-7">
+<p>
+<code>img2txt~（属于 ~caca-utils</code> 软件包）用于在终端中将图片转换为 ASCII 字符画。
+</p>
+
+<ul class="org-ul">
+<li><p>
+<b>安装命令（Debian/Ubuntu）：</b>
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">sudo apt install caca-utils
+</pre>
+</div></li>
+
+<li><p>
+<b>基本语法：</b>
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">img2txt [选项] &lt;图片路径&gt;
+</pre>
+</div></li>
+
+<li><b>常用参数示例：</b>
+<ul class="org-ul">
+<li><p>
+默认输出（带颜色）：
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">img2txt image.jpg
+</pre>
+</div></li>
+<li><p>
+指定输出宽度（字符数）和高度（行数）：
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">img2txt -W 80 -H 40 image.jpg
+</pre>
+</div></li>
+<li><p>
+导出为纯文本或 HTML 文件：
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">img2txt -f utf8 image.jpg &gt; output.txt
+img2txt -f html image.jpg &gt; output.html
+</pre>
+</div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org506d150" class="outline-2">
+<h2 id="org506d150"><span class="section-number-2">8.</span> 查看图片原始大小与尺寸的命令</h2>
+<div class="outline-text-2" id="text-8">
+<ul class="org-ul">
+<li><p>
+<b>使用 <code>file</code> 命令（系统自带，最快捷）：</b>
+直接读取文件头信息，输出图片格式、像素宽高及色深。
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">file image.jpg
+# 输出示例：image.jpg: JPEG image data, ..., 1920x1080, components 3
+</pre>
+</div></li>
+
+<li><p>
+<b>使用 <code>identify</code> 命令（来自 ImageMagick）：</b>
+提供最详尽的尺寸、格式和大小信息。
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">identify image.jpg
+# 仅输出宽x高：
+identify -format "%wx%h\n" image.jpg
+</pre>
+</div></li>
+
+<li><p>
+<b>查看文件物理存储大小（字节/KB/MB）：</b>
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">ls -lh image.jpg
+</pre>
+</div></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">&#20316;&#32773;: img2ascii img2txt Documentation</p>
+<p class="date">Created: 2026-11-27 Fri 21:41</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

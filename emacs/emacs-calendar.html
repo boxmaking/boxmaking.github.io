@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-03 Thu 23:05 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>calendar和cal-china-x相关的教程</title>
@@ -152,99 +152,99 @@ pC显示农历</li>
 <h3 id="orgd45975d"><span class="section-number-3">2.1.</span> 配置文件</h3>
 <div class="outline-text-3" id="text-2-1">
 <div class="org-src-container">
-<pre class="src src-lisp">;; -*- coding: utf-8; lexical-binding: t -*-
-;; pengshao-calendar.el --- 现代化的中国日历、美化与农历/日出日落显示配置
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+<pre class="src src-lisp"><span style="color: #77604a;">;; </span><span style="color: #77604a;">-*- coding: utf-8; lexical-binding: t -*-
+</span><span style="color: #77604a;">;; </span><span style="color: #77604a;">pengshao-calendar.el --- &#29616;&#20195;&#21270;&#30340;&#20013;&#22269;&#26085;&#21382;&#12289;&#32654;&#21270;&#19982;&#20892;&#21382;/&#26085;&#20986;&#26085;&#33853;&#26174;&#31034;&#37197;&#32622;
+</span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+</span>
+(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">calendar</span>)
+(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">cal-china</span>)
 
-(require 'calendar)
-(require 'cal-china)
-
-;; 1. 基础地理与经纬度设置（莱芜：北纬 36.125°，东经 117.786°）
-(setq calendar-latitude +36.125
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">1. &#22522;&#30784;&#22320;&#29702;&#19982;&#32463;&#32428;&#24230;&#35774;&#32622;&#65288;&#33713;&#33436;&#65306;&#21271;&#32428; 36.125&#176;&#65292;&#19996;&#32463; 117.786&#176;&#65289;
+</span>(setq calendar-latitude +36.125
       calendar-longitude +117.786
-      calendar-location-name "Laiwu")
+      calendar-location-name <span style="color: #965000;">"Laiwu"</span>)
 
-;; 2. 日历视图与交互行为优化
-(setq calendar-remove-frame-by-deleting t       ; 关闭日历时自动删除 Frame
-      calendar-week-start-day 1                ; 设置星期一为每周的第一天
-      mark-diary-entries-in-calendar t         ; 在日历中标记有 Diary 日志的日期
-      mark-holidays-in-calendar t              ; 在日历中高亮显示节日
-      view-calendar-holidays-initially nil)    ; 打开时不弹出一大堆默认节日窗口
-
-;; 3. 定制国内常用公历节日
-(setq christian-holidays nil
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">2. &#26085;&#21382;&#35270;&#22270;&#19982;&#20132;&#20114;&#34892;&#20026;&#20248;&#21270;
+</span>(setq calendar-remove-frame-by-deleting t       <span style="color: #77604a;">; &#20851;&#38381;&#26085;&#21382;&#26102;&#33258;&#21160;&#21024;&#38500; Frame
+</span>      calendar-week-start-day 1                <span style="color: #77604a;">; &#35774;&#32622;&#26143;&#26399;&#19968;&#20026;&#27599;&#21608;&#30340;&#31532;&#19968;&#22825;
+</span>      mark-diary-entries-in-calendar t         <span style="color: #77604a;">; &#22312;&#26085;&#21382;&#20013;&#26631;&#35760;&#26377; Diary &#26085;&#24535;&#30340;&#26085;&#26399;
+</span>      mark-holidays-in-calendar t              <span style="color: #77604a;">; &#22312;&#26085;&#21382;&#20013;&#39640;&#20142;&#26174;&#31034;&#33410;&#26085;
+</span>      view-calendar-holidays-initially nil)    <span style="color: #77604a;">; &#25171;&#24320;&#26102;&#19981;&#24377;&#20986;&#19968;&#22823;&#22534;&#40664;&#35748;&#33410;&#26085;&#31383;&#21475;
+</span>
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">3. &#23450;&#21046;&#22269;&#20869;&#24120;&#29992;&#20844;&#21382;&#33410;&#26085;
+</span>(setq christian-holidays nil
       hebrew-holidays nil
       islamic-holidays nil
       solar-holidays nil
       general-holidays
-      '((holiday-fixed 1 1 "元旦")
-        (holiday-fixed 2 14 "情人节")
-        (holiday-fixed 3 8 "妇女节")
-        (holiday-fixed 3 12 "植树节")
-        (holiday-fixed 4 5 "清明节")
-        (holiday-fixed 5 1 "劳动节")
-        (holiday-float 5 0 2 "母亲节")
-        (holiday-fixed 6 1 "儿童节")
-        (holiday-float 6 0 3 "父亲节")
-        (holiday-fixed 7 1 "建党节")
-        (holiday-fixed 8 1 "建军节")
-        (holiday-fixed 9 10 "教师节")
-        (holiday-fixed 10 1 "国庆节")
-        (holiday-fixed 12 25 "圣诞节")))
+      '((holiday-fixed 1 1 <span style="color: #965000;">"&#20803;&#26086;"</span>)
+        (holiday-fixed 2 14 <span style="color: #965000;">"&#24773;&#20154;&#33410;"</span>)
+        (holiday-fixed 3 8 <span style="color: #965000;">"&#22919;&#22899;&#33410;"</span>)
+        (holiday-fixed 3 12 <span style="color: #965000;">"&#26893;&#26641;&#33410;"</span>)
+        (holiday-fixed 4 5 <span style="color: #965000;">"&#28165;&#26126;&#33410;"</span>)
+        (holiday-fixed 5 1 <span style="color: #965000;">"&#21171;&#21160;&#33410;"</span>)
+        (holiday-float 5 0 2 <span style="color: #965000;">"&#27597;&#20146;&#33410;"</span>)
+        (holiday-fixed 6 1 <span style="color: #965000;">"&#20799;&#31461;&#33410;"</span>)
+        (holiday-float 6 0 3 <span style="color: #965000;">"&#29238;&#20146;&#33410;"</span>)
+        (holiday-fixed 7 1 <span style="color: #965000;">"&#24314;&#20826;&#33410;"</span>)
+        (holiday-fixed 8 1 <span style="color: #965000;">"&#24314;&#20891;&#33410;"</span>)
+        (holiday-fixed 9 10 <span style="color: #965000;">"&#25945;&#24072;&#33410;"</span>)
+        (holiday-fixed 10 1 <span style="color: #965000;">"&#22269;&#24198;&#33410;"</span>)
+        (holiday-fixed 12 25 <span style="color: #965000;">"&#22307;&#35806;&#33410;"</span>)))
 
-;; 4. 深度整合开源的中国农历与传统节日扩展：cal-china-x
-(use-package cal-china-x
-  :ensure t
-  :config
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">4. &#28145;&#24230;&#25972;&#21512;&#24320;&#28304;&#30340;&#20013;&#22269;&#20892;&#21382;&#19982;&#20256;&#32479;&#33410;&#26085;&#25193;&#23637;&#65306;cal-china-x
+</span>(use-package cal-china-x
+  <span style="color: #1f6fbf;">:ensure</span> t
+  <span style="color: #1f6fbf;">:config</span>
   (setq calendar-holidays
         (append general-holidays cal-china-x-important-holidays)))
 
-;; 5. 现代化高亮配色美化（使用标准的有效 Face）
-(setq calendar-load-hook
-      '(lambda ()
-         (set-face-foreground 'calendar-phase-face "#61afef")
-         (set-face-background 'holiday-face "#2c313a")
-         (set-face-foreground 'holiday-face "#98c379")
-         (set-face-background 'calendar-today-face "#3e4452")
-         (set-face-foreground 'calendar-today-face "#e06c75")))
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">5. &#29616;&#20195;&#21270;&#39640;&#20142;&#37197;&#33394;&#32654;&#21270;&#65288;&#20351;&#29992;&#26631;&#20934;&#30340;&#26377;&#25928; Face&#65289;
+</span>(setq calendar-load-hook
+      '(<span style="color: #4250ef;">lambda</span> ()
+         (set-face-foreground 'calendar-phase-face <span style="color: #965000;">"#61afef"</span>)
+         (set-face-background 'holiday-face <span style="color: #965000;">"#2c313a"</span>)
+         (set-face-foreground 'holiday-face <span style="color: #965000;">"#98c379"</span>)
+         (set-face-background 'calendar-today-face <span style="color: #965000;">"#3e4452"</span>)
+         (set-face-foreground 'calendar-today-face <span style="color: #965000;">"#e06c75"</span>)))
 
-;; 6. 增强功能：底部实时播报农历与日出日落
-(defun pengshao-display-chinese-and-sun-times (month day year)
-  (let* ((solar-date (list month day year))
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">6. &#22686;&#24378;&#21151;&#33021;&#65306;&#24213;&#37096;&#23454;&#26102;&#25773;&#25253;&#20892;&#21382;&#19982;&#26085;&#20986;&#26085;&#33853;
+</span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao-display-chinese-and-sun-times</span> (month day year)
+  (<span style="color: #4250ef;">let*</span> ((solar-date (list month day year))
          (chinese-string (calendar-chinese-date-string solar-date))
          (sun-rise (solar-sunrise-sunset solar-date))
          (rise-time (car sun-rise))
          (set-time (cadr sun-rise)))
-    (message "📅 公历: %d-%02d-%02d | 🏮 农历: %s | 🌅 日出: %s | 🌇 日落: %s"
+    (message <span style="color: #965000;">"&#128197; &#20844;&#21382;: %d-%02d-%02d | &#127982; &#20892;&#21382;: %s | &#127749; &#26085;&#20986;: %s | &#127751; &#26085;&#33853;: %s"</span>
              year month day
-             (or chinese-string "计算中...")
-             (or rise-time "极昼/极夜")
-             (or set-time "极昼/极夜"))))
+             (or chinese-string <span style="color: #965000;">"&#35745;&#31639;&#20013;..."</span>)
+             (or rise-time <span style="color: #965000;">"&#26497;&#26172;/&#26497;&#22812;"</span>)
+             (or set-time <span style="color: #965000;">"&#26497;&#26172;/&#26497;&#22812;"</span>))))
 
-;; 绑定光标移动钩子
-(add-hook 'calendar-mode-hook
-          (lambda ()
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">&#32465;&#23450;&#20809;&#26631;&#31227;&#21160;&#38057;&#23376;
+</span>(add-hook 'calendar-mode-hook
+          (<span style="color: #4250ef;">lambda</span> ()
             (add-hook 'calendar-move-hook
-                      (lambda ()
-                        (let ((date (calendar-cursor-to-date t)))
-                          (when date
+                      (<span style="color: #4250ef;">lambda</span> ()
+                        (<span style="color: #4250ef;">let</span> ((date (calendar-cursor-to-date t)))
+                          (<span style="color: #4250ef;">when</span> date
                             (pengshao-display-chinese-and-sun-times (car date) (cadr date) (caddr date)))))
                       nil t)))
 
-;; 7. 修改后：恢复默认的分屏/标准视图，同时仅保留“自动定位到今天并触发播报”
-(defun pengshao-setup-calendar-view ()
-  (when (derived-mode-p 'calendar-mode)
-    ;; 【已注释】全屏独占：如需恢复全屏，取消下面一行的注释即可
-    ;; (delete-other-windows)
-
-    ;; 【已删除】整年 12 个月平铺展开逻辑
-
-    ;; 仅保留：打开时自动把光标聚焦到今天，确保 Minibuffer 瞬间显示农历与日出日落
-    (calendar-goto-today)))
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">7. &#20462;&#25913;&#21518;&#65306;&#24674;&#22797;&#40664;&#35748;&#30340;&#20998;&#23631;/&#26631;&#20934;&#35270;&#22270;&#65292;&#21516;&#26102;&#20165;&#20445;&#30041;&#8220;&#33258;&#21160;&#23450;&#20301;&#21040;&#20170;&#22825;&#24182;&#35302;&#21457;&#25773;&#25253;&#8221;
+</span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao-setup-calendar-view</span> ()
+  (<span style="color: #4250ef;">when</span> (derived-mode-p 'calendar-mode)
+    <span style="color: #77604a;">;; </span><span style="color: #77604a;">&#12304;&#24050;&#27880;&#37322;&#12305;&#20840;&#23631;&#29420;&#21344;&#65306;&#22914;&#38656;&#24674;&#22797;&#20840;&#23631;&#65292;&#21462;&#28040;&#19979;&#38754;&#19968;&#34892;&#30340;&#27880;&#37322;&#21363;&#21487;
+</span>    <span style="color: #77604a;">;; </span><span style="color: #77604a;">(delete-other-windows)
+</span>
+    <span style="color: #77604a;">;; </span><span style="color: #77604a;">&#12304;&#24050;&#21024;&#38500;&#12305;&#25972;&#24180; 12 &#20010;&#26376;&#24179;&#38138;&#23637;&#24320;&#36923;&#36753;
+</span>
+    <span style="color: #77604a;">;; </span><span style="color: #77604a;">&#20165;&#20445;&#30041;&#65306;&#25171;&#24320;&#26102;&#33258;&#21160;&#25226;&#20809;&#26631;&#32858;&#28966;&#21040;&#20170;&#22825;&#65292;&#30830;&#20445; Minibuffer &#30636;&#38388;&#26174;&#31034;&#20892;&#21382;&#19982;&#26085;&#20986;&#26085;&#33853;
+</span>    (calendar-goto-today)))
 
 (add-hook 'calendar-initial-window-hook #'pengshao-setup-calendar-view)
 
-(provide 'pengshao-calendar)
+(<span style="color: #4250ef;">provide</span> '<span style="color: #765040;">pengshao-calendar</span>)
 </pre>
 </div>
 </div>
@@ -321,8 +321,8 @@ Emacs内置了一些常见的节假日信息
 </p>
 
 <div class="org-src-container">
-<pre class="src src-lisp">(holiday-fixed m d 节日名) ;定义m月的第d日为xx节假日
-(holiday-float m w n 节日名) ;定义m月的第w个星期的第n天为xx节假日,默认周日为第0日
+<pre class="src src-lisp">(holiday-fixed m d &#33410;&#26085;&#21517;) <span style="color: #77604a;">;&#23450;&#20041;m&#26376;&#30340;&#31532;d&#26085;&#20026;xx&#33410;&#20551;&#26085;
+</span>(holiday-float m w n &#33410;&#26085;&#21517;) <span style="color: #77604a;">;&#23450;&#20041;m&#26376;&#30340;&#31532;w&#20010;&#26143;&#26399;&#30340;&#31532;n&#22825;&#20026;xx&#33410;&#20551;&#26085;,&#40664;&#35748;&#21608;&#26085;&#20026;&#31532;0&#26085;</span>
 </pre>
 </div></li>
 </ul>
@@ -340,7 +340,7 @@ Emacs内置了一些常见的节假日信息
 </p>
 
 <div class="org-src-container">
-<pre class="src src-lisp">(setq calendar-mark-holidays-flag t)    ;让calendar自动标记出节假日的日期
+<pre class="src src-lisp">(setq calendar-mark-holidays-flag t)    <span style="color: #77604a;">;&#35753;calendar&#33258;&#21160;&#26631;&#35760;&#20986;&#33410;&#20551;&#26085;&#30340;&#26085;&#26399;</span>
 </pre>
 </div></li>
 </ul>
@@ -357,7 +357,7 @@ Emacs内置了一些常见的节假日信息
 </p>
 
 <div class="org-src-container">
-<pre class="src src-lisp">(setq calendar-mark-diary-entries-flag t)    ;让calendar自动标记出记有待办事项的日期
+<pre class="src src-lisp">(setq calendar-mark-diary-entries-flag t)    <span style="color: #77604a;">;&#35753;calendar&#33258;&#21160;&#26631;&#35760;&#20986;&#35760;&#26377;&#24453;&#21150;&#20107;&#39033;&#30340;&#26085;&#26399;</span>
 </pre>
 </div></li>
 
@@ -407,7 +407,7 @@ Emacs提供了两个命令来将日历信息,节假日信息和待办事项信�
 在mode-line上显示约会提醒的倒计时 通过设置变量appt-display-mode-line的值为非nil,Emacs会在mode-line上显示还有多少分钟到下一个约会的倒计时.
 </p>
 <div class="org-src-container">
-<pre class="src src-lisp">(setq appt-display-mode-line t)         ;在mode-line上显示还有多少分钟到约会的倒计时
+<pre class="src src-lisp">(setq appt-display-mode-line t)         <span style="color: #77604a;">;&#22312;mode-line&#19978;&#26174;&#31034;&#36824;&#26377;&#22810;&#23569;&#20998;&#38047;&#21040;&#32422;&#20250;&#30340;&#20498;&#35745;&#26102;</span>
 </pre>
 </div></li>
 
@@ -430,18 +430,18 @@ Emacs提供了两个命令来将日历信息,节假日信息和待办事项信�
 配置加载路径：在 Emacs 配置文件里添加如下代码：
 </p>
 <div class="org-src-container">
-<pre class="src src-lisp">(add-to-list 'load-path "~/.emacs.d/lisp/")
+<pre class="src src-lisp">(add-to-list 'load-path <span style="color: #965000;">"~/.emacs.d/lisp/"</span>)
 
-(require 'cal-china-x)
+(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">cal-china-x</span>)
 (setq calendar-mark-holidays-flag t)
-;; (setq mark-holidays-in-calendar t) ; before emacs-25
-(setq cal-china-x-important-holidays cal-china-x-chinese-holidays)
-(setq cal-china-x-general-holidays '((holiday-lunar 1 15 "元宵节")))
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">(setq mark-holidays-in-calendar t) ; before emacs-25
+</span>(setq cal-china-x-important-holidays cal-china-x-chinese-holidays)
+(setq cal-china-x-general-holidays '((holiday-lunar 1 15 <span style="color: #965000;">"&#20803;&#23477;&#33410;"</span>)))
 (setq calendar-holidays
       (append cal-china-x-important-holidays
               cal-china-x-general-holidays
-              ;;other-holidays这个地方需要隐藏这句话,要不然错误启动
-              ))
+              <span style="color: #77604a;">;;</span><span style="color: #77604a;">other-holidays&#36825;&#20010;&#22320;&#26041;&#38656;&#35201;&#38544;&#34255;&#36825;&#21477;&#35805;,&#35201;&#19981;&#28982;&#38169;&#35823;&#21551;&#21160;
+</span>              ))
 
 </pre>
 </div>
@@ -457,7 +457,7 @@ Emacs提供了两个命令来将日历信息,节假日信息和待办事项信�
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-09/Sunday 19:29:44&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-03 Thu 23:05</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

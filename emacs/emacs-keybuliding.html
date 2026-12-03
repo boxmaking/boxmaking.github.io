@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 2026-11-27 Fri 21:41 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emacs 自定义 Key Bindings 完整说明</title>
+<meta name="author" content="pengshao" />
+<meta name="keywords" content="emacs,emacs-keybinding" />
+<meta name="generator" content="Org Mode" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/org.css" />
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+</head>
+<body>
+<div id="org-div-home-and-up">
+ <a accesskey="h" href="../index.html"> UP </a>
+ |
+ <a accesskey="H" href="../index.html"> HOME </a>
+</div><div id="content" class="content">
+<header>
+<h1 class="title">Emacs 自定义 Key Bindings 完整说明</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&#30446;&#24405;</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgec7c492">1. 说明</a></li>
+<li><a href="#org652edcf">2. 基本导航与 Emacs 操作</a>
+<ul>
+<li><a href="#orgc5db17f">2.1. <code>Home</code> — Jump to Buffer Start</a></li>
+<li><a href="#org10709ac">2.2. <code>End</code> — Jump to Buffer End</a></li>
+<li><a href="#org1d5b90c">2.3. <code>C-prior</code> — Switch to Previous Buffer</a></li>
+<li><a href="#org4a3e979">2.4. <code>C-next</code> — Switch to Next Buffer</a></li>
+<li><a href="#org4300423">2.5. <code>C-c m h</code> — Open Recent Files</a></li>
+<li><a href="#orgf9babb0">2.6. <code>F1</code> — Open Emacs Info</a></li>
+<li><a href="#org9a17838">2.7. <code>F2</code> — Undo</a></li>
+<li><a href="#org11a52f7">2.8. <code>F3</code> — Open Emacs Init File</a></li>
+<li><a href="#orgb31740a">2.9. <code>F4</code> — Kill Current Buffer</a></li>
+<li><a href="#org958082b">2.10. <code>F6</code> — Open Dired</a></li>
+<li><a href="#org37e4d2a">2.11. <code>F7</code> — Open Shell</a></li>
+<li><a href="#orgbc8e871">2.12. <code>F8</code> — List Bookmarks</a></li>
+<li><a href="#org4287498">2.13. <code>F9</code> — Set Bookmark</a></li>
+<li><a href="#orgb75d377">2.14. <code>F10</code> — Toggle Menu Bar</a></li>
+</ul>
+</li>
+<li><a href="#org1e4c4a3">3. Theme Settings</a>
+<ul>
+<li><a href="#org84921de">3.1. <code>F5</code> — Toggle Ef Themes</a></li>
+<li><a href="#org94e3b59">3.2. <code>C-c t s</code> — Select Ef Theme</a></li>
+<li><a href="#org56573ef">3.3. <code>C-c t r</code> — Customize Themes</a></li>
+</ul>
+</li>
+<li><a href="#orgedf81d9">4. Clipboard and Kill Ring</a>
+<ul>
+<li><a href="#org021abf5">4.1. <code>C-c y</code> — Browse Kill Ring</a></li>
+<li><a href="#orgc860899">4.2. <code>M-w</code> — Copy Region or Current Line</a></li>
+</ul>
+</li>
+<li><a href="#orgf15b23c">5. Org Mode and Publishing</a>
+<ul>
+<li><a href="#orgaeb60df">5.1. <code>C-c l</code> — Store Org Link</a></li>
+<li><a href="#org4b62aa2">5.2. <code>C-c c</code> — Start Org Capture</a></li>
+<li><a href="#org5b326f5">5.3. <code>C-c a</code> — Open Org Agenda</a></li>
+<li><a href="#orgc3f12a5">5.4. <code>C-c p</code> — Publish Org Project</a></li>
+</ul>
+</li>
+<li><a href="#orgede4b1c">6. Date and Progress Insertion</a>
+<ul>
+<li><a href="#org0ab6cdd">6.1. <code>C-c m t</code> — Insert Active Timestamp</a></li>
+<li><a href="#org274a1c1">6.2. <code>C-c m d</code> — Insert Date and Day of Year</a></li>
+<li><a href="#org8737c3b">6.3. <code>C-c m m</code> — Insert Year and Month</a></li>
+<li><a href="#org8807eab">6.4. <code>C-c m y</code> — Insert Year Progress Bar</a></li>
+</ul>
+</li>
+<li><a href="#org3931d13">7. Weather, Chinese Calendar, and Moon Phase</a>
+<ul>
+<li><a href="#orgb67dc2b">7.1. <code>C-c m w</code> — Insert Weather Information</a></li>
+<li><a href="#orge4ab102">7.2. <code>C-c m o</code> — Insert Moon Phase Information</a></li>
+<li><a href="#orgba0b20a">7.3. <code>C-c m n</code> — Insert Chinese Lunar Date</a></li>
+<li><a href="#org5065b97">7.4. <code>C-c m j</code> — Insert Simplified Lunar Date</a></li>
+<li><a href="#org5143339">7.5. <code>C-c m c</code> — Insert Moon Phase Org Drawer</a></li>
+<li><a href="#org73b5901">7.6. <code>C-c m s</code> — Insert Scratch Content Drawer</a></li>
+</ul>
+</li>
+<li><a href="#org2854ff0">8. File Tree and Completion</a>
+<ul>
+<li><a href="#orgc7387c6">8.1. <code>C-c t t</code> — Open Treemacs</a></li>
+<li><a href="#org54294e1">8.2. <code>C-c t 1</code> — Select Treemacs Window</a></li>
+<li><a href="#orga6b1d7e">8.3. <code>C-c q</code> — Manually Trigger Company Completion</a></li>
+</ul>
+</li>
+<li><a href="#org16ba65a">9. English Vocabulary and Phrase Learning</a>
+<ul>
+<li><a href="#org2938400">9.1. <code>C-c m e</code> — Translate and Save a Word</a></li>
+<li><a href="#org23003b2">9.2. <code>C-c m l</code> — Translate and Save a Phrase</a></li>
+</ul>
+</li>
+<li><a href="#org4c2140a">10. Kill Ring Window Key Bindings</a>
+<ul>
+<li><a href="#org93c5c07">10.1. <code>q</code> / <code>C-g</code> — Quit Kill Ring</a></li>
+<li><a href="#org8eaf129">10.2. <code>n</code> / <code>p</code> — Move Between Entries</a></li>
+<li><a href="#org945c31d">10.3. <code>y</code> / <code>i</code> — Insert Selected Entry</a></li>
+<li><a href="#orgee4c852">10.4. <code>RET</code> — Insert Entry and Quit</a></li>
+<li><a href="#orgcc8d380">10.5. <code>u</code> / <code>M-RET</code> — Insert, Promote, and Quit</a></li>
+<li><a href="#org001bbae">10.6. <code>o</code> — Insert and Promote Entry</a></li>
+<li><a href="#org619da67">10.7. <code>x</code> — Insert and Delete Entry</a></li>
+<li><a href="#orgd6e4877">10.8. <code>b</code> — Prepend Entry to Buffer</a></li>
+<li><a href="#org38d54c8">10.9. <code>a</code> — Append Entry to Buffer</a></li>
+<li><a href="#org2dabeb3">10.10. <code>d</code> — Delete Entry</a></li>
+<li><a href="#org3b4de74">10.11. <code>s</code> / <code>r</code> — Search Entries</a></li>
+<li><a href="#org70db6e6">10.12. <code>l</code> — Filter Entries by Regular Expression</a></li>
+<li><a href="#orgc4704e6">10.13. <code>g</code> — Refresh Kill Ring List</a></li>
+<li><a href="#org0c98a9a">10.14. <code>e</code> — Edit Selected Entry</a></li>
+<li><a href="#org4a142ba">10.15. <code>U</code> — Undo in Original Buffer</a></li>
+<li><a href="#org0a0cdf2">10.16. <code>?</code> / <code>h</code> — Describe Kill Ring Mode</a></li>
+</ul>
+</li>
+<li><a href="#orgfaa87e9">11. Disabled or Commented Key Bindings</a>
+<ul>
+<li><a href="#orgf3ac661">11.1. <code>F3</code> — Redo</a></li>
+<li><a href="#orgae6021d">11.2. <code>F5</code> — Speedbar</a></li>
+<li><a href="#orgeda202d">11.3. <code>C-c s</code> / <code>C-c x</code> — Speedbar Open and Close</a></li>
+<li><a href="#org66d14d0">11.4. <code>F9</code> — GNUS</a></li>
+<li><a href="#org3635e62">11.5. <code>F11</code> / <code>F12</code> — Compile, Todo, or GDB</a></li>
+<li><a href="#org8a5f66d">11.6. <code>C-c b</code> — Org Iswitchb</a></li>
+</ul>
+</li>
+<li><a href="#org82ce80d">12. Main Configuration Files</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-orgec7c492" class="outline-2">
+<h2 id="orgec7c492"><span class="section-number-2">1.</span> 说明</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+本文整理了仓库配置中找到的自定义按键绑定，并按功能分类。快捷键名称使用英文 Key Bindings；说明文字为中文。
+</p>
+
+<p>
+配置文件链接指向本机目录 =~/.emacs.d/=。请在 Emacs 中打开本文档，再点击链接跳转到对应的本地配置文件和行号。
+</p>
+
+<p>
+导出为 HTML 时，本地文件链接不会成为可点击链接；HTML 中只显示配置文件名称和行号。
+</p>
+</div>
+</div>
+<div id="outline-container-org652edcf" class="outline-2">
+<h2 id="org652edcf"><span class="section-number-2">2.</span> 基本导航与 Emacs 操作</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-orgc5db17f" class="outline-3">
+<h3 id="orgc5db17f"><span class="section-number-3">2.1.</span> <code>Home</code> — Jump to Buffer Start</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+调用函数：=beginning-of-buffer=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>将光标移动到当前缓冲区的最开头。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-key-building.el 第 9 行
+</div>
+</div>
+<div id="outline-container-org10709ac" class="outline-3">
+<h3 id="org10709ac"><span class="section-number-3">2.2.</span> <code>End</code> — Jump to Buffer End</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+调用函数：=end-of-buffer=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>将光标移动到当前缓冲区的最结尾。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-key-building.el 第 11 行
+</div>
+</div>
+<div id="outline-container-org1d5b90c" class="outline-3">
+<h3 id="org1d5b90c"><span class="section-number-3">2.3.</span> <code>C-prior</code> — Switch to Previous Buffer</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+调用函数：=previous-buffer=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>在已打开的缓冲区之间切换到前一个缓冲区。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+init.el 第 139 行
+</div>
+</div>
+<div id="outline-container-org4a3e979" class="outline-3">
+<h3 id="org4a3e979"><span class="section-number-3">2.4.</span> <code>C-next</code> — Switch to Next Buffer</h3>
+<div class="outline-text-3" id="text-2-4">
+<p>
+调用函数：=next-buffer=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>在已打开的缓冲区之间切换到下一个缓冲区。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+init.el 第 140 行
+</div>
+</div>
+<div id="outline-container-org4300423" class="outline-3">
+<h3 id="org4300423"><span class="section-number-3">2.5.</span> <code>C-c m h</code> — Open Recent Files</h3>
+<div class="outline-text-3" id="text-2-5">
+<p>
+调用函数：=recentf-open-files=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>显示最近访问过的文件列表，方便重新打开历史文件。</li>
+<li>Recentf 功能通过 <code>recentf-mode</code> 启用。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-default.el 第 48—49 行
+</div>
+</div>
+<div id="outline-container-orgf9babb0" class="outline-3">
+<h3 id="orgf9babb0"><span class="section-number-3">2.6.</span> <code>F1</code> — Open Emacs Info</h3>
+<div class="outline-text-3" id="text-2-6">
+<p>
+调用函数：=info=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>打开 Emacs Info 帮助文档，可浏览 Emacs、Elisp 和已安装文档的说明。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-key-building.el 第 19 行
+</div>
+</div>
+<div id="outline-container-org9a17838" class="outline-3">
+<h3 id="org9a17838"><span class="section-number-3">2.7.</span> <code>F2</code> — Undo</h3>
+<div class="outline-text-3" id="text-2-7">
+<p>
+调用函数：=undo=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>撤销最近一次编辑操作。可以重复调用以撤销更多修改。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-key-building.el 第 22 行
+</div>
+</div>
+<div id="outline-container-org11a52f7" class="outline-3">
+<h3 id="org11a52f7"><span class="section-number-3">2.8.</span> <code>F3</code> — Open Emacs Init File</h3>
+<div class="outline-text-3" id="text-2-8">
+<p>
+调用函数：=open-init-file=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>打开 =~/.emacs.d/init.el=，方便查看或编辑主配置文件。</li>
+</ul>
+
+<p>
+函数定义：
+</p>
+
+init.el 第 9—11 行
+
+<p>
+快捷键设置：
+</p>
+
+pengshao-key-building.el 第 28 行
+</div>
+</div>
+<div id="outline-container-orgb31740a" class="outline-3">
+<h3 id="orgb31740a"><span class="section-number-3">2.9.</span> <code>F4</code> — Kill Current Buffer</h3>
+<div class="outline-text-3" id="text-2-9">
+<p>
+调用函数：=kill-buffer=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>关闭当前缓冲区。</li>
+<li>如果文件有未保存的修改，Emacs 会询问是否保存。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-key-building.el 第 33 行
+</div>
+</div>
+<div id="outline-container-org958082b" class="outline-3">
+<h3 id="org958082b"><span class="section-number-3">2.10.</span> <code>F6</code> — Open Dired</h3>
+<div class="outline-text-3" id="text-2-10">
+<p>
+调用函数：=dired=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>打开 Emacs 的目录浏览和文件管理界面。</li>
+<li>可浏览目录、打开文件，以及执行文件操作。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-key-building.el 第 41 行
+</div>
+</div>
+<div id="outline-container-org37e4d2a" class="outline-3">
+<h3 id="org37e4d2a"><span class="section-number-3">2.11.</span> <code>F7</code> — Open Shell</h3>
+<div class="outline-text-3" id="text-2-11">
+<p>
+调用函数：=shell=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>在 Emacs 缓冲区中启动 Shell，方便在 Emacs 内运行系统命令。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-key-building.el 第 44 行
+</div>
+</div>
+<div id="outline-container-orgbc8e871" class="outline-3">
+<h3 id="orgbc8e871"><span class="section-number-3">2.12.</span> <code>F8</code> — List Bookmarks</h3>
+<div class="outline-text-3" id="text-2-12">
+<p>
+调用函数：=list-bookmarks=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>显示已保存的书签，可选择书签跳转到相应文件或位置。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-key-building.el 第 47 行
+</div>
+</div>
+<div id="outline-container-org4287498" class="outline-3">
+<h3 id="org4287498"><span class="section-number-3">2.13.</span> <code>F9</code> — Set Bookmark</h3>
+<div class="outline-text-3" id="text-2-13">
+<p>
+调用函数：=bookmark-set=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>将当前文件位置保存为书签，之后可通过书签列表跳回。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-key-building.el 第 50 行
+</div>
+</div>
+<div id="outline-container-orgb75d377" class="outline-3">
+<h3 id="orgb75d377"><span class="section-number-3">2.14.</span> <code>F10</code> — Toggle Menu Bar</h3>
+<div class="outline-text-3" id="text-2-14">
+<p>
+调用函数：=menu-bar-mode=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>显示或隐藏 Emacs 顶部菜单栏。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-key-building.el 第 56 行
+</div>
+</div>
+</div>
+<div id="outline-container-org1e4c4a3" class="outline-2">
+<h2 id="org1e4c4a3"><span class="section-number-2">3.</span> Theme Settings</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org84921de" class="outline-3">
+<h3 id="org84921de"><span class="section-number-3">3.1.</span> <code>F5</code> — Toggle Ef Themes</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+调用函数：=ef-themes-toggle=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>在配置的两个 Ef 主题之间切换。</li>
+<li>代码实际设置的主题为 <code>ef-deuteranopia-light</code> 和 =ef-cyprus=。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-ef-themes.el 第 21—40 行
+</div>
+</div>
+<div id="outline-container-org94e3b59" class="outline-3">
+<h3 id="org94e3b59"><span class="section-number-3">3.2.</span> <code>C-c t s</code> — Select Ef Theme</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+调用函数：=ef-themes-select=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>打开交互式主题选择界面，可选择其他 Ef 主题。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-ef-themes.el 第 37—40 行
+</div>
+</div>
+<div id="outline-container-org56573ef" class="outline-3">
+<h3 id="org56573ef"><span class="section-number-3">3.3.</span> <code>C-c t r</code> — Customize Themes</h3>
+<div class="outline-text-3" id="text-3-3">
+<p>
+调用函数：=customize-themes=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>打开 Emacs 的主题定制界面。</li>
+</ul>
+
+<p>
+注意：
+</p>
+<ul class="org-ul">
+<li>配置中有一行将此按键绑定到 =ef-themes-load-random=，但该行已注释。</li>
+<li>当前生效的绑定是 =customize-themes=。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-ef-themes.el 第 37—41 行
+</div>
+</div>
+</div>
+<div id="outline-container-orgedf81d9" class="outline-2">
+<h2 id="orgedf81d9"><span class="section-number-2">4.</span> Clipboard and Kill Ring</h2>
+<div class="outline-text-2" id="text-4">
+</div>
+<div id="outline-container-org021abf5" class="outline-3">
+<h3 id="org021abf5"><span class="section-number-3">4.1.</span> <code>C-c y</code> — Browse Kill Ring</h3>
+<div class="outline-text-3" id="text-4-1">
+<p>
+调用函数：=browse-kill-ring=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>打开 Kill Ring 历史列表。</li>
+<li>可浏览之前剪切或复制的文本，并选择内容插入到原缓冲区。</li>
+</ul>
+
+<p>
+快捷键定义：
+</p>
+
+init.el 第 74—76 行
+
+<p>
+Kill Ring 窗口按键定义：
+</p>
+
+browse-kill-ring.el 第 688—710 行
+</div>
+</div>
+<div id="outline-container-orgc860899" class="outline-3">
+<h3 id="orgc860899"><span class="section-number-3">4.2.</span> <code>M-w</code> — Copy Region or Current Line</h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+原始函数：=kill-ring-save=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>有选区时复制选中的文本。</li>
+<li>没有选区时，通过 advice 改为复制光标所在的整行。</li>
+</ul>
+
+<p>
+附加配置：
+</p>
+<ul class="org-ul">
+<li>=kill-do-not-save-duplicates=：不保存重复内容。</li>
+<li>=kill-ring-max=：将 Kill Ring 最大数量设为 200。</li>
+<li>=mouse-yank-at-point=：设置中键粘贴到光标位置。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-copy-cut-paste-killring.el 第 6—24 行
+</div>
+</div>
+</div>
+<div id="outline-container-orgf15b23c" class="outline-2">
+<h2 id="orgf15b23c"><span class="section-number-2">5.</span> Org Mode and Publishing</h2>
+<div class="outline-text-2" id="text-5">
+</div>
+<div id="outline-container-orgaeb60df" class="outline-3">
+<h3 id="orgaeb60df"><span class="section-number-3">5.1.</span> <code>C-c l</code> — Store Org Link</h3>
+<div class="outline-text-3" id="text-5-1">
+<p>
+调用函数：=org-store-link=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>保存当前文件、标题或位置的 Org 链接。</li>
+<li>之后可在其他 Org 文档中插入该链接。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+init.el 第 80—85 行
+</div>
+</div>
+<div id="outline-container-org4b62aa2" class="outline-3">
+<h3 id="org4b62aa2"><span class="section-number-3">5.2.</span> <code>C-c c</code> — Start Org Capture</h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+调用函数：=org-capture=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>根据模板快速记录待办事项、网页链接、文章摘录或个人陈述。</li>
+</ul>
+
+<p>
+模板配置：
+</p>
+
+pengshao-org-mode.el 第 35—53 行
+
+<p>
+快捷键配置：
+</p>
+
+init.el 第 80—85 行
+
+<p>
+注意：
+</p>
+<ul class="org-ul">
+<li>Capture 启动后选择的 <code>t=、=w=、=a=、=s</code> 是模板标记，不是单独注册的全局按键。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5b326f5" class="outline-3">
+<h3 id="org5b326f5"><span class="section-number-3">5.3.</span> <code>C-c a</code> — Open Org Agenda</h3>
+<div class="outline-text-3" id="text-5-3">
+<p>
+调用函数：=org-agenda=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>打开 Org 日程和任务汇总视图。</li>
+<li>当前 Agenda 文件设置为 =~/public_note/idear/list-list.org=。</li>
+</ul>
+
+<p>
+Agenda 文件配置：
+</p>
+
+pengshao-org-mode.el 第 26—30 行
+
+<p>
+快捷键配置：
+</p>
+
+init.el 第 80—85 行
+</div>
+</div>
+<div id="outline-container-orgc3f12a5" class="outline-3">
+<h3 id="orgc3f12a5"><span class="section-number-3">5.4.</span> <code>C-c p</code> — Publish Org Project</h3>
+<div class="outline-text-3" id="text-5-4">
+<p>
+调用函数：=org-publish=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>根据发布项目配置生成 HTML 并发布静态资源。</li>
+<li>当前配置包括 <code>psnote-org=、=psnote-static</code> 和组合项目 =psnote=。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-org-publish.el 第 7—58 行
+</div>
+</div>
+</div>
+<div id="outline-container-orgede4b1c" class="outline-2">
+<h2 id="orgede4b1c"><span class="section-number-2">6.</span> Date and Progress Insertion</h2>
+<div class="outline-text-2" id="text-6">
+</div>
+<div id="outline-container-org0ab6cdd" class="outline-3">
+<h3 id="org0ab6cdd"><span class="section-number-3">6.1.</span> <code>C-c m t</code> — Insert Active Timestamp</h3>
+<div class="outline-text-3" id="text-6-1">
+<p>
+调用函数：=my-insert-time=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>打开日期和时间选择界面。</li>
+<li>插入包含日期、英文星期和 24 小时制时间的活时间戳。</li>
+<li>格式示例：=<span class="timestamp-wrapper"><span class="timestamp">&lt;2026-11-14 Sat 14:30&gt;</span></span>=。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-insert-date.el 第 10—18 行
+</div>
+</div>
+<div id="outline-container-org274a1c1" class="outline-3">
+<h3 id="org274a1c1"><span class="section-number-3">6.2.</span> <code>C-c m d</code> — Insert Date and Day of Year</h3>
+<div class="outline-text-3" id="text-6-2">
+<p>
+调用函数：=my-insert-date=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>选择日期并插入活日期。</li>
+<li>同时附加该日期是一年中的第几天。</li>
+<li>格式示例：=<span class="timestamp-wrapper"><span class="timestamp">&lt;2026-11-14 Sat&gt;</span></span>-318。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-insert-date.el 第 20—31 行
+</div>
+</div>
+<div id="outline-container-org8737c3b" class="outline-3">
+<h3 id="org8737c3b"><span class="section-number-3">6.3.</span> <code>C-c m m</code> — Insert Year and Month</h3>
+<div class="outline-text-3" id="text-6-3">
+<p>
+调用函数：=my-insert-month=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>选择日期并插入年份和英文月份全称。</li>
+<li>格式示例：=&lt;2026-November&gt;=。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-insert-date.el 第 33—41 行
+</div>
+</div>
+<div id="outline-container-org8807eab" class="outline-3">
+<h3 id="org8807eab"><span class="section-number-3">6.4.</span> <code>C-c m y</code> — Insert Year Progress Bar</h3>
+<div class="outline-text-3" id="text-6-4">
+<p>
+调用函数：=insert-day-progress=
+</p>
+
+<p>
+辅助函数：=make-progress=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>根据当前日期计算今年已经过去的比例。</li>
+<li>插入宽度为 30 格的进度条和百分比。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-insert-date.el 第 44—63 行
+</div>
+</div>
+</div>
+<div id="outline-container-org3931d13" class="outline-2">
+<h2 id="org3931d13"><span class="section-number-2">7.</span> Weather, Chinese Calendar, and Moon Phase</h2>
+<div class="outline-text-2" id="text-7">
+</div>
+<div id="outline-container-orgb67dc2b" class="outline-3">
+<h3 id="orgb67dc2b"><span class="section-number-3">7.1.</span> <code>C-c m w</code> — Insert Weather Information</h3>
+<div class="outline-text-3" id="text-7-1">
+<p>
+调用函数：=insert-weather2=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>调用 <code>wttr.in</code> 查询颜庄地区天气。</li>
+<li>插入天气、温度、风速、降水和月相等信息。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-openweather.el 第 13—18 行
+</div>
+</div>
+<div id="outline-container-orge4ab102" class="outline-3">
+<h3 id="orge4ab102"><span class="section-number-3">7.2.</span> <code>C-c m o</code> — Insert Moon Phase Information</h3>
+<div class="outline-text-3" id="text-7-2">
+<p>
+调用函数：=insert-pyphoon=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>激活配置中的 Python 虚拟环境并运行 =pyphoon=。</li>
+<li>将命令输出插入当前缓冲区。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-openweather.el 第 22—27 行
+</div>
+</div>
+<div id="outline-container-orgba0b20a" class="outline-3">
+<h3 id="orgba0b20a"><span class="section-number-3">7.3.</span> <code>C-c m n</code> — Insert Chinese Lunar Date</h3>
+<div class="outline-text-3" id="text-7-3">
+<p>
+调用函数：=insert-nongli=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>执行 =~/.emacs.d/loadfile/nongli.sh=。</li>
+<li>将脚本输出插入光标位置。</li>
+</ul>
+
+<p>
+函数与快捷键配置：
+</p>
+
+pengshao-openweather.el 第 30—34 行
+
+<p>
+调用脚本：
+</p>
+
+nongli.sh
+</div>
+</div>
+<div id="outline-container-org5065b97" class="outline-3">
+<h3 id="org5065b97"><span class="section-number-3">7.4.</span> <code>C-c m j</code> — Insert Simplified Lunar Date</h3>
+<div class="outline-text-3" id="text-7-4">
+<p>
+调用函数：=insert-nonglijian=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>执行 =~/.emacs.d/loadfile/nonglijian.sh=。</li>
+<li>将脚本输出插入光标位置。</li>
+</ul>
+
+<p>
+函数与快捷键配置：
+</p>
+
+pengshao-openweather.el 第 36—40 行
+
+<p>
+调用脚本：
+</p>
+
+nonglijian.sh
+</div>
+</div>
+<div id="outline-container-org5143339" class="outline-3">
+<h3 id="org5143339"><span class="section-number-3">7.5.</span> <code>C-c m c</code> — Insert Moon Phase Org Drawer</h3>
+<div class="outline-text-3" id="text-7-5">
+<p>
+调用函数：=insert-moon-today-drawer-with-pyphoon=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>仅在 <code>org-mode</code> 中生效。</li>
+<li>插入 <code>:MOON-TODAY:</code> 标记。</li>
+<li>调用 <code>insert-pyphoon</code> 插入月相内容。</li>
+<li>最后插入 <code>:END:</code> 标记。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-openweather.el 第 43—54 行
+</div>
+</div>
+<div id="outline-container-org73b5901" class="outline-3">
+<h3 id="org73b5901"><span class="section-number-3">7.6.</span> <code>C-c m s</code> — Insert Scratch Content Drawer</h3>
+<div class="outline-text-3" id="text-7-6">
+<p>
+调用函数：=insert-scratch-content-drawer=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>仅在 <code>org-mode</code> 中生效。</li>
+<li>读取 <code>*scratch*</code> 缓冲区的全部内容。</li>
+<li>将内容放入 <code>:SCRATCH:</code> 和 <code>:END:</code> 之间的 Org Drawer。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-openweather.el 第 57—77 行
+</div>
+</div>
+</div>
+<div id="outline-container-org2854ff0" class="outline-2">
+<h2 id="org2854ff0"><span class="section-number-2">8.</span> File Tree and Completion</h2>
+<div class="outline-text-2" id="text-8">
+</div>
+<div id="outline-container-orgc7387c6" class="outline-3">
+<h3 id="orgc7387c6"><span class="section-number-3">8.1.</span> <code>C-c t t</code> — Open Treemacs</h3>
+<div class="outline-text-3" id="text-8-1">
+<p>
+调用函数：=treemacs=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>打开或切换 Treemacs 文件树界面。</li>
+<li>通过树形视图浏览和打开项目文件。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-treemacs.el 第 8—12 行
+</div>
+</div>
+<div id="outline-container-org54294e1" class="outline-3">
+<h3 id="org54294e1"><span class="section-number-3">8.2.</span> <code>C-c t 1</code> — Select Treemacs Window</h3>
+<div class="outline-text-3" id="text-8-2">
+<p>
+调用函数：=treemacs-select-window=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>将焦点切换到 Treemacs 文件树窗口。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-treemacs.el 第 11—12 行
+</div>
+</div>
+<div id="outline-container-orga6b1d7e" class="outline-3">
+<h3 id="orga6b1d7e"><span class="section-number-3">8.3.</span> <code>C-c q</code> — Manually Trigger Company Completion</h3>
+<div class="outline-text-3" id="text-8-3">
+<p>
+调用函数：=company-complete=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>手动显示当前上下文可用的 Company 补全候选项。</li>
+<li>此按键绑定在 <code>company-mode-map</code> 中，Company 启用时生效。</li>
+</ul>
+
+<p>
+配置文件：
+</p>
+
+pengshao-Company.el 第 8—18 行
+</div>
+</div>
+</div>
+<div id="outline-container-org16ba65a" class="outline-2">
+<h2 id="org16ba65a"><span class="section-number-2">9.</span> English Vocabulary and Phrase Learning</h2>
+<div class="outline-text-2" id="text-9">
+</div>
+<div id="outline-container-org2938400" class="outline-3">
+<h3 id="org2938400"><span class="section-number-3">9.1.</span> <code>C-c m e</code> — Translate and Save a Word</h3>
+<div class="outline-text-3" id="text-9-1">
+<p>
+调用函数：=pengshao-english-add-word=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>提示输入一个英文单词。</li>
+<li>调用 <code>sdcv</code> 查询释义。</li>
+<li>将单词、释义和添加日期写入 =~/personal_note/pengshao-english.org=。</li>
+<li>自动设置 VOCAB 标签、次日安排和七天后的截止日期。</li>
+</ul>
+
+<p>
+快捷键定义：
+</p>
+
+pengshao-translate.el 第 75—77 行
+
+<p>
+函数定义：
+</p>
+
+pengshao-translate.el 第 23—44 行
+</div>
+</div>
+<div id="outline-container-org23003b2" class="outline-3">
+<h3 id="org23003b2"><span class="section-number-3">9.2.</span> <code>C-c m l</code> — Translate and Save a Phrase</h3>
+<div class="outline-text-3" id="text-9-2">
+<p>
+调用函数：=pengshao-english-add-phrase=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>提示输入英文短语。</li>
+<li>将短语拆分成单词，并逐词调用 <code>sdcv</code> 查询释义。</li>
+<li>将短语、单词释义、添加日期和复习安排写入词汇文件。</li>
+<li>自动设置 PHRASE 标签、次日安排和七天后的截止日期。</li>
+</ul>
+
+<p>
+快捷键定义：
+</p>
+
+pengshao-translate.el 第 75—77 行
+
+<p>
+函数定义：
+</p>
+
+pengshao-translate.el 第 46—71 行
+</div>
+</div>
+</div>
+<div id="outline-container-org4c2140a" class="outline-2">
+<h2 id="org4c2140a"><span class="section-number-2">10.</span> Kill Ring Window Key Bindings</h2>
+<div class="outline-text-2" id="text-10">
+<p>
+以下按键只在 <code>browse-kill-ring</code> 窗口中有效。先按 <code>C-c y</code> 打开 Kill Ring 列表，再使用这些按键。
+</p>
+</div>
+<div id="outline-container-org93c5c07" class="outline-3">
+<h3 id="org93c5c07"><span class="section-number-3">10.1.</span> <code>q</code> / <code>C-g</code> — Quit Kill Ring</h3>
+<div class="outline-text-3" id="text-10-1">
+<p>
+调用函数：=browse-kill-ring-quit=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>退出 Kill Ring 浏览界面。</li>
+<li>根据配置恢复或关闭相应窗口。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8eaf129" class="outline-3">
+<h3 id="org8eaf129"><span class="section-number-3">10.2.</span> <code>n</code> / <code>p</code> — Move Between Entries</h3>
+<div class="outline-text-3" id="text-10-2">
+<p>
+调用函数：=browse-kill-ring-forward= / <code>browse-kill-ring-previous</code>
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>在 Kill Ring 历史条目之间向前或向后移动。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org945c31d" class="outline-3">
+<h3 id="org945c31d"><span class="section-number-3">10.3.</span> <code>y</code> / <code>i</code> — Insert Selected Entry</h3>
+<div class="outline-text-3" id="text-10-3">
+<p>
+调用函数：=browse-kill-ring-insert=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>将当前选中的 Kill Ring 条目插入原缓冲区。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgee4c852" class="outline-3">
+<h3 id="orgee4c852"><span class="section-number-3">10.4.</span> <code>RET</code> — Insert Entry and Quit</h3>
+<div class="outline-text-3" id="text-10-4">
+<p>
+调用函数：=browse-kill-ring-insert-and-quit=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>插入当前条目，然后退出 Kill Ring 窗口。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgcc8d380" class="outline-3">
+<h3 id="orgcc8d380"><span class="section-number-3">10.5.</span> <code>u</code> / <code>M-RET</code> — Insert, Promote, and Quit</h3>
+<div class="outline-text-3" id="text-10-5">
+<p>
+调用函数：=browse-kill-ring-insert-move-and-quit=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>插入当前条目。</li>
+<li>将该条目移动到 Kill Ring 历史列表前端。</li>
+<li>然后退出窗口。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org001bbae" class="outline-3">
+<h3 id="org001bbae"><span class="section-number-3">10.6.</span> <code>o</code> — Insert and Promote Entry</h3>
+<div class="outline-text-3" id="text-10-6">
+<p>
+调用函数：=browse-kill-ring-insert-and-move=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>插入当前条目，并将其移动到 Kill Ring 历史列表前端。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org619da67" class="outline-3">
+<h3 id="org619da67"><span class="section-number-3">10.7.</span> <code>x</code> — Insert and Delete Entry</h3>
+<div class="outline-text-3" id="text-10-7">
+<p>
+调用函数：=browse-kill-ring-insert-and-delete=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>插入当前条目，然后从 Kill Ring 历史中删除它。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgd6e4877" class="outline-3">
+<h3 id="orgd6e4877"><span class="section-number-3">10.8.</span> <code>b</code> — Prepend Entry to Buffer</h3>
+<div class="outline-text-3" id="text-10-8">
+<p>
+调用函数：=browse-kill-ring-prepend-insert=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>将当前条目插入原缓冲区开头。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org38d54c8" class="outline-3">
+<h3 id="org38d54c8"><span class="section-number-3">10.9.</span> <code>a</code> — Append Entry to Buffer</h3>
+<div class="outline-text-3" id="text-10-9">
+<p>
+调用函数：=browse-kill-ring-append-insert=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>将当前条目追加到原缓冲区末尾。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org2dabeb3" class="outline-3">
+<h3 id="org2dabeb3"><span class="section-number-3">10.10.</span> <code>d</code> — Delete Entry</h3>
+<div class="outline-text-3" id="text-10-10">
+<p>
+调用函数：=browse-kill-ring-delete=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>从 Kill Ring 历史中删除当前选中的条目。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org3b4de74" class="outline-3">
+<h3 id="org3b4de74"><span class="section-number-3">10.11.</span> <code>s</code> / <code>r</code> — Search Entries</h3>
+<div class="outline-text-3" id="text-10-11">
+<p>
+调用函数：
+</p>
+<ul class="org-ul">
+<li><code>browse-kill-ring-search-forward</code></li>
+<li><code>browse-kill-ring-search-backward</code></li>
+</ul>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>输入正则表达式，在 Kill Ring 条目中向前或向后搜索。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org70db6e6" class="outline-3">
+<h3 id="org70db6e6"><span class="section-number-3">10.12.</span> <code>l</code> — Filter Entries by Regular Expression</h3>
+<div class="outline-text-3" id="text-10-12">
+<p>
+调用函数：=browse-kill-ring-occur=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>输入正则表达式，只显示符合条件的 Kill Ring 条目。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgc4704e6" class="outline-3">
+<h3 id="orgc4704e6"><span class="section-number-3">10.13.</span> <code>g</code> — Refresh Kill Ring List</h3>
+<div class="outline-text-3" id="text-10-13">
+<p>
+调用函数：=browse-kill-ring-update=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>根据当前 Kill Ring 内容重新生成列表。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0c98a9a" class="outline-3">
+<h3 id="org0c98a9a"><span class="section-number-3">10.14.</span> <code>e</code> — Edit Selected Entry</h3>
+<div class="outline-text-3" id="text-10-14">
+<p>
+调用函数：=browse-kill-ring-edit=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>在编辑缓冲区中修改当前 Kill Ring 条目。</li>
+</ul>
+
+<p>
+编辑模式按键：
+</p>
+<ul class="org-ul">
+<li>=C-c C-c=：保存编辑并提交修改。</li>
+<li>=C-c C-k=：取消编辑。</li>
+<li>=C-g=：取消编辑。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org4a142ba" class="outline-3">
+<h3 id="org4a142ba"><span class="section-number-3">10.15.</span> <code>U</code> — Undo in Original Buffer</h3>
+<div class="outline-text-3" id="text-10-15">
+<p>
+调用函数：=browse-kill-ring-undo-other-window=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>对 Kill Ring 浏览窗口关联的原缓冲区执行撤销。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0a0cdf2" class="outline-3">
+<h3 id="org0a0cdf2"><span class="section-number-3">10.16.</span> <code>?</code> / <code>h</code> — Describe Kill Ring Mode</h3>
+<div class="outline-text-3" id="text-10-16">
+<p>
+调用函数：=describe-mode=
+</p>
+
+<p>
+作用：
+</p>
+<ul class="org-ul">
+<li>显示当前 Kill Ring 浏览模式和按键帮助。</li>
+</ul>
+
+<p>
+浏览器模式按键定义：
+</p>
+
+browse-kill-ring.el 第 688—710 行
+
+<p>
+编辑模式按键定义：
+</p>
+
+browse-kill-ring.el 第 733—745 行
+</div>
+</div>
+</div>
+<div id="outline-container-orgfaa87e9" class="outline-2">
+<h2 id="orgfaa87e9"><span class="section-number-2">11.</span> Disabled or Commented Key Bindings</h2>
+<div class="outline-text-2" id="text-11">
+<p>
+以下配置已注释，不属于当前生效的按键绑定。
+</p>
+</div>
+<div id="outline-container-orgf3ac661" class="outline-3">
+<h3 id="orgf3ac661"><span class="section-number-3">11.1.</span> <code>F3</code> — Redo</h3>
+<div class="outline-text-3" id="text-11-1">
+<ul class="org-ul">
+<li>绑定到 <code>redo</code> 的代码已注释。</li>
+</ul>
+
+<p>
+配置位置：
+</p>
+
+pengshao-key-building.el 第 24—25 行
+</div>
+</div>
+<div id="outline-container-orgae6021d" class="outline-3">
+<h3 id="orgae6021d"><span class="section-number-3">11.2.</span> <code>F5</code> — Speedbar</h3>
+<div class="outline-text-3" id="text-11-2">
+<ul class="org-ul">
+<li>Speedbar 绑定已注释。</li>
+<li>当前 <code>F5</code> 由主题配置绑定到 =ef-themes-toggle=。</li>
+</ul>
+
+<p>
+配置位置：
+</p>
+
+pengshao-key-building.el 第 35—38 行
+</div>
+</div>
+<div id="outline-container-orgeda202d" class="outline-3">
+<h3 id="orgeda202d"><span class="section-number-3">11.3.</span> <code>C-c s</code> / <code>C-c x</code> — Speedbar Open and Close</h3>
+<div class="outline-text-3" id="text-11-3">
+<ul class="org-ul">
+<li>打开和关闭 Speedbar 的绑定已注释。</li>
+</ul>
+
+<p>
+配置位置：
+</p>
+
+pengshao-key-building.el 第 35—38 行
+</div>
+</div>
+<div id="outline-container-org66d14d0" class="outline-3">
+<h3 id="org66d14d0"><span class="section-number-3">11.4.</span> <code>F9</code> — GNUS</h3>
+<div class="outline-text-3" id="text-11-4">
+<ul class="org-ul">
+<li>绑定到 <code>gnus</code> 的代码已注释。</li>
+<li>当前 <code>F9</code> 绑定到 =bookmark-set=。</li>
+</ul>
+
+<p>
+配置位置：
+</p>
+
+pengshao-key-building.el 第 52—53 行
+</div>
+</div>
+<div id="outline-container-org3635e62" class="outline-3">
+<h3 id="org3635e62"><span class="section-number-3">11.5.</span> <code>F11</code> / <code>F12</code> — Compile, Todo, or GDB</h3>
+<div class="outline-text-3" id="text-11-5">
+<ul class="org-ul">
+<li><code>F11</code> 绑定到 <code>compile</code> 的代码已注释。</li>
+<li><code>F12</code> 绑定到 <code>todo-show</code> 或 <code>gdb</code> 的代码已注释。</li>
+</ul>
+
+<p>
+配置位置：
+</p>
+
+pengshao-key-building.el 第 58—61 行
+</div>
+</div>
+<div id="outline-container-org8a5f66d" class="outline-3">
+<h3 id="org8a5f66d"><span class="section-number-3">11.6.</span> <code>C-c b</code> — Org Iswitchb</h3>
+<div class="outline-text-3" id="text-11-6">
+<ul class="org-ul">
+<li>绑定到 <code>org-iswitchb</code> 的代码已注释。</li>
+</ul>
+
+<p>
+配置位置：
+</p>
+
+init.el 第 86—87 行
+</div>
+</div>
+</div>
+<div id="outline-container-org82ce80d" class="outline-2">
+<h2 id="org82ce80d"><span class="section-number-2">12.</span> Main Configuration Files</h2>
+<div class="outline-text-2" id="text-12">
+<p>
+主配置文件：
+</p>
+
+init.el
+
+<p>
+主要快捷键配置模块：
+</p>
+
+pengshao-default.el
+
+pengshao-ef-themes.el
+
+pengshao-key-building.el
+
+pengshao-org-mode.el
+
+pengshao-org-publish.el
+
+pengshao-insert-date.el
+
+pengshao-openweather.el
+
+pengshao-treemacs.el
+
+pengshao-Company.el
+
+pengshao-translate.el
+
+pengshao-copy-cut-paste-killring.el
+
+browse-kill-ring.el
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">&#26085;&#26399;: 2026-11-27 Fri 21:40</p>
+<p class="author">&#20316;&#32773;: pengshao</p>
+<p class="date">Created: 2026-11-27 Fri 21:41</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>
