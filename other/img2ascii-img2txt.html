@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-12-27 Sun 20:28 -->
+<!-- 2026-12-27 Sun 21:14 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>img2ascii+img2txt完全教程与字符渲染原理解析</title>
@@ -92,7 +92,7 @@
 <code>img2ascii</code> 是一款兼顾「零依赖可移植性」与「像素级画质还原」的字符画生成工具。其完整处理流水线如下：
 </p>
 
-<pre class="example" id="orgfdd93f7">
+<pre class="example" id="org2d96a12">
 输入图像 (PNG/JPG/WEBP/...)
    │
    ▼
@@ -268,7 +268,7 @@ Unicode 在 <code>U+2800</code> 到 <code>U+28FF</code> 区间共定义了 256 �
 每个子像素对应固定的二进制位权：
 </p>
 
-<pre class="example" id="org4186ef8">
+<pre class="example" id="orgcc4a359">
 +---------+---------+
 |  (0,0)  |  (1,0)  |   左列自上而下: 0x01, 0x02, 0x04, 0x40
 |  0x01   |  0x08   |   右列自上而下: 0x08, 0x10, 0x20, 0x80
@@ -683,7 +683,7 @@ img2txt -f html image.jpg &gt; output.html
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: img2ascii img2txt Documentation</p>
-<p class="date">Created: 2026-12-27 Sun 20:28</p>
+<p class="date">Created: 2026-12-27 Sun 21:14</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

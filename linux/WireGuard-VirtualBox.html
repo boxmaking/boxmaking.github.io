@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-12-27 Sun 20:29 -->
+<!-- 2026-12-27 Sun 21:14 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>VirtualBox Debian12 虚拟机流量走 Windows 主机 WireGuard 完整教程</title>
@@ -241,9 +241,9 @@ C:\Program Files\WireGuard\Data\Configurations\
 <h2 id="org222e097">方案A：NAT模式 + WireGuard全局隧道【简单，优先测试】</h2>
 <div class="outline-text-2" id="text-org222e097">
 </div>
-<div id="outline-container-orgaeba6b6" class="outline-3">
-<h3 id="orgaeba6b6">适用场景</h3>
-<div class="outline-text-3" id="text-orgaeba6b6">
+<div id="outline-container-org2082a66" class="outline-3">
+<h3 id="org2082a66">适用场景</h3>
+<div class="outline-text-3" id="text-org2082a66">
 <p>
 愿意让 Windows 宿主机本身也全部走 WireGuard，虚拟机跟随主机路由一起进隧道，部署最简单。
 </p>
@@ -298,9 +298,9 @@ C:\Program Files\WireGuard\Data\Configurations\
 </p>
 </div>
 </div>
-<div id="outline-container-org67c9df7" class="outline-3">
-<h3 id="org67c9df7">优缺点</h3>
-<div class="outline-text-3" id="text-org67c9df7">
+<div id="outline-container-org467aa8b" class="outline-3">
+<h3 id="org467aa8b">优缺点</h3>
+<div class="outline-text-3" id="text-org467aa8b">
 <ul class="org-ul">
 <li>优点：零额外配置、不需要改Windows注册表、不需要配置Debian静态IP、上手最快</li>
 <li>缺点：宿主机所有程序全部走WireGuard，宿主机无法直连国内网络</li>
@@ -312,9 +312,9 @@ C:\Program Files\WireGuard\Data\Configurations\
 <h2 id="orgfc31d0c">方案B：Host-Only + Windows IP转发 + NAT【仅虚拟机走WG，宿主机正常上网】</h2>
 <div class="outline-text-2" id="text-orgfc31d0c">
 </div>
-<div id="outline-container-org2082a66" class="outline-3">
-<h3 id="org2082a66">适用场景</h3>
-<div class="outline-text-3" id="text-org2082a66">
+<div id="outline-container-org64106df" class="outline-3">
+<h3 id="org64106df">适用场景</h3>
+<div class="outline-text-3" id="text-org64106df">
 <p>
 宿主机保持原有上网路线，只有Debian虚拟机流量单独走WireGuard隧道，隔离度高。
 &gt; 这个方案 WireGuard 不能写 AllowedIPs = 0.0.0.0/0！
@@ -424,9 +424,9 @@ curl -4 ifconfig.me
 </div>
 </div>
 </div>
-<div id="outline-container-org467aa8b" class="outline-3">
-<h3 id="org467aa8b">优缺点</h3>
-<div class="outline-text-3" id="text-org467aa8b">
+<div id="outline-container-org2c39eec" class="outline-3">
+<h3 id="org2c39eec">优缺点</h3>
+<div class="outline-text-3" id="text-org2c39eec">
 <ul class="org-ul">
 <li>优点：宿主机、虚拟机网络互相隔离，宿主机不受隧道影响</li>
 <li>缺点：配置繁琐、Windows NAT重启容易丢失、需要防火墙放行网段</li>
@@ -517,7 +517,7 @@ curl ifconfig.me
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2026-10-21-294/Wednesday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-12-27 Sun 20:29</p>
+<p class="date">Created: 2026-12-27 Sun 21:14</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

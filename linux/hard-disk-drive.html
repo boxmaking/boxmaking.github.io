@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-12-27 Sun 20:28 -->
+<!-- 2026-12-27 Sun 21:14 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>linux硬盘存储相关笔记</title>
@@ -256,7 +256,7 @@ $<span style="color: #1477b2;">sudo</span> mount.ntfs-3g /dev/sdb5 ./***
 <p>
 然后查看fstab文件
 </p>
-<pre class="example" id="org3c7a718">
+<pre class="example" id="org3ec12d2">
 # /etc/fstab: static file system information.
 #
 # Use 'blkid' to print the universally unique identifier for a
@@ -340,7 +340,7 @@ Linux可以使用ext2、ext3等类型，此字段须与分区格式化时使用�
 <p>
 常见参数如下：
 </p>
-<pre class="example" id="orgf76b152">
+<pre class="example" id="orgc9484d8">
 auto: 系统自动挂载，fstab默认就是这个选项
 defaults: rw, suid, dev, exec, auto, nouser, and async.
 noauto 开机不自动挂载
@@ -394,7 +394,7 @@ user 任何用户都可以挂载
 <li><p>
 在最后添加一行
 </p>
-<pre class="example" id="orgb45e9d4">
+<pre class="example" id="org6f2be66">
 UUID=&lt;UUID&gt;	/path/to/HDD	&lt;Type&gt;	defaults	0	0
 </pre>
 <p>
@@ -492,7 +492,7 @@ mount  /dev/sdd3 /home/mount-temp/sdd3/
 <div id="outline-container-org0526470" class="outline-2">
 <h2 id="org0526470"><span class="section-number-2">4.</span> 开机自检相关教程</h2>
 <div class="outline-text-2" id="text-4">
-<pre class="example" id="orgd2d5ebf">
+<pre class="example" id="org3a011a2">
 sudo fdisk -l
 [sudo] pengshao 的密码：
 Disk /dev/sdc：931.5 GiB，1000204886016 字节，1953525168 个扇区
@@ -555,7 +555,7 @@ I/O 大小(最小/最佳)：512 字节 / 512 字节
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2020-07-10/Friday 18:54:15&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-12-27 Sun 20:28</p>
+<p class="date">Created: 2026-12-27 Sun 21:14</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

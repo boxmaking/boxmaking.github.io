@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-12-27 Sun 20:28 -->
+<!-- 2026-12-27 Sun 21:14 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>crotab-周期性执行任务自动化系统</title>
@@ -92,7 +92,7 @@ crontab 是用来让使用者在固定时间或固定间隔执行程序之用，
 </li>
 <li><a id="orgf361b5f"></a>时间格式如下：<br>
 <div class="outline-text-4" id="text-3-0-2">
-<pre class="example" id="org13d7bf2">
+<pre class="example" id="org02b51dc">
 f1 f2 f3 f4 f5 program
 其中 f1 是表示分钟，f2 表示小时，f3 表示一个月份中的第几日，f4 表示月份，f5 表示一个星期中的第几天。program 表示要执行的程序。
 当 f1 为 * 时表示每分钟都要执行 program，f2 为 * 时表示每小时都要执行程序，其馀类推
@@ -134,7 +134,7 @@ f1 f2 f3 f4 f5 program
 <p>
 下面再看看几个具体的例子：
 </p>
-<pre class="example" id="org6629291">
+<pre class="example" id="orge3a22bc">
 0 */2 * * * /sbin/service httpd restart  意思是每两个小时重启一次apache 
 
 50 7 * * * /sbin/service sshd start  意思是每天7：50开启ssh服务 
@@ -182,7 +182,7 @@ f1 f2 f3 f4 f5 program
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-11/Tuesday 19:27:33&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-12-27 Sun 20:28</p>
+<p class="date">Created: 2026-12-27 Sun 21:14</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
