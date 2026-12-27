@@ -23,10 +23,23 @@
     return list[Math.floor(Math.random() * list.length)];
   }
 
-  // 1. 首页右侧无边框随机图片展示
+  // 1. 首页底部右侧无边框随机图片展示
   function initFeaturedImage() {
+    var path = window.location.pathname || "";
+    var isHome = path === "/" || path === "" || path.endsWith("/index.html");
+    if (!isHome) return;
+
     var img = document.getElementById("featured-random-img");
-    if (!img) return;
+    if (!img) {
+      img = document.createElement("img");
+      img.id = "featured-random-img";
+      img.alt = "Featured Image";
+      img.style.cssText =
+        "position:fixed;right:20px;bottom:20px;max-width:220px;max-height:220px;" +
+        "width:auto;height:auto;border:none;outline:none;box-shadow:none;" +
+        "background:transparent;z-index:999;display:none;";
+      document.body.appendChild(img);
+    }
 
     fetch("/featured-images.json?t=" + Date.now())
       .then(function (res) {
@@ -37,12 +50,18 @@
         if (Array.isArray(images) && images.length > 0) {
           var chosen = pickRandom(images);
           if (chosen) {
+            img.onload = function () {
+              img.style.display = "block";
+            };
             img.src = chosen.charAt(0) === "/" ? chosen : "/" + chosen;
           }
         }
       })
       .catch(function () {
-        // 本地直接双击打开 HTML 或尚未生成 featured-images.json 时保留默认 src
+        // 本地直接双击打开 HTML 或尚未生成 featured-images.json 时隐藏
+        if (img && img.parentNode) {
+          img.parentNode.removeChild(img);
+        }
       });
   }
 
