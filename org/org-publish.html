@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-12-03 Thu 23:05 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>org-publish用org批量导出来建一个静态博客系统</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -67,8 +66,7 @@
 <span class="linenr">14: </span>
 <span class="linenr">15: </span>#+STARTUP: showall
 <span class="linenr">16: </span>
-<span class="linenr">17: </span>#+HTML_HEAD: &lt;script async src=<span style="color: #965000;">"https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"</span>&gt;&lt;/script&gt;
-<span class="linenr">18: </span>#+HTML_HEAD: &lt;span id=<span style="color: #965000;">"busuanzi_container_page_pv"</span>&gt;&#25152;&#26377;&#25991;&#31456;&#38405;&#35835;&#37327;&lt;span id=<span style="color: #965000;">"busuanzi_value_page_pv"</span>&gt;&lt;/span&gt;&#27425;&lt;/span&gt;
+<span class="linenr">17: </span>#+HTML_HEAD: &lt;script defer src=<span style="color: #965000;">"/js/visitor-stats.js"</span>&gt;&lt;/script&gt;
 </pre>
 </div>
 
@@ -76,7 +74,7 @@
 <li><p>
 然后在所要编写的org文件的头部添加上加载头文件的语句就可以了
 </p>
-<pre class="example" id="orgc1cdf07">
+<pre class="example" id="orgbe8a8d7">
 #+SETUPFILE: ~/.emacs.d/org-other-file/org-level-1.org
 </pre></li>
 </ol>
@@ -252,7 +250,7 @@ Orgmode 发布项目缓存说明(一直也没弄明白,用不到,懒得了解放
 如果不想让org-mode误会, 也要在metadata中注明. 于是, 每次写笔记时, 开头就要加一行
 </p>
 
-<pre class="example" id="org36dd5c1">
+<pre class="example" id="orga5e9928">
 #+OPTIONS: ^:nil _:nil f:nil toc:t
 </pre>
 </div>
@@ -263,7 +261,7 @@ Orgmode 发布项目缓存说明(一直也没弄明白,用不到,懒得了解放
 <p>
 导出html文章不显示目录，
 </p>
-<pre class="example" id="org5657f54">
+<pre class="example" id="org74051c0">
 #+OPTIONS: toc:nil
 </pre>
 </div>
@@ -275,7 +273,7 @@ Orgmode 发布项目缓存说明(一直也没弄明白,用不到,懒得了解放
 <li><p>
 配置文件选项设置
 </p>
-<pre class="example" id="org27320ba">
+<pre class="example" id="orgbc94141">
 ;自动导航主页模式
  auto-sitemap t
 ;主页文件的名称
@@ -292,7 +290,7 @@ sitemap-title "我的网站"
 然后，我们只要在我们的 index.org 里 include 这个文件
 系统会自动导出index.html了就.
 </p>
-<pre class="example" id="org1d2d68b">
+<pre class="example" id="orgf810911">
 #+INCLUDE: sitemap.org
 </pre>
 
@@ -312,7 +310,7 @@ sitemap-title "我的网站"
 使用 #+attr_html 属性设置具体尺寸
 可以通过 #+attr_html 属性为图片指定固定的宽度和高度。
 </p>
-<pre class="example" id="org5bcfe9a">
+<pre class="example" id="org07021d0">
 #+attr_html: :width 400px :height 300px
 [[file:your_image.jpg]]
 </pre>
@@ -327,7 +325,7 @@ sitemap-title "我的网站"
 使用 CSS 样式设置图片尺寸
 可以在 Org 文件头部添加 CSS 样式来控制图片尺寸。
 </p>
-<pre class="example" id="org0d59b05">
+<pre class="example" id="org9b6cd1f">
 #+HTML_HEAD: &lt;style&gt;
 #+HTML_HEAD:   img.custom - image {
 #+HTML_HEAD:     width: 70%;
@@ -353,7 +351,7 @@ height: auto; 保持图片原始宽高比，根据宽度自动调整高度。
 按比例缩放图片
 使用 :scale 属性按比例缩放图片。
 </p>
-<pre class="example" id="org4cd5434">
+<pre class="example" id="org6a29388">
 #+attr_html: :scale 0.8
 [[file:your_image.jpg]]
 </pre>
@@ -366,7 +364,7 @@ height: auto; 保持图片原始宽高比，根据宽度自动调整高度。
 动态调整图片大小
 利用 CSS 的 max - width 属性让图片根据浏览器窗口大小动态调整。
 </p>
-<pre class="example" id="org52104d6">
+<pre class="example" id="org567907a">
 #+attr_html: :style "max-width: 100%; height: auto;"
 [[file:your_image.jpg]]
 </pre>
@@ -447,7 +445,7 @@ height: auto; 保持图片原始宽高比，根据宽度自动调整高度。
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-11/Tuesday 16:29:10&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-12-03 Thu 23:05</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

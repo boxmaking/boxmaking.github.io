@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>linux下proxychains4使用教程</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -36,7 +35,7 @@
 <h2 id="org6797789"><span class="section-number-2">1.</span> 安装</h2>
 <div class="outline-text-2" id="text-1">
 <div class="org-src-container">
-<pre class="src src-shell">$sudo apt install proxychains4
+<pre class="src src-shell">$<span style="color: #1477b2;">sudo</span> apt install proxychains4
 </pre>
 </div>
 </div>
@@ -45,14 +44,14 @@
 <h2 id="org74ee49f"><span class="section-number-2">2.</span> 配置 proxychains4</h2>
 <div class="outline-text-2" id="text-2">
 <div class="org-src-container">
-<pre class="src src-shell">$sudo emacs /etc/proxychains4.conf
+<pre class="src src-shell">$<span style="color: #1477b2;">sudo</span> emacs /etc/proxychains4.conf
 </pre>
 </div>
 
 <ol class="org-ol">
 <li>将</li>
 </ol>
-<pre class="example" id="orgc7ff0d6">
+<pre class="example" id="org6260004">
 socks4 127.0.0.1 9095
 更改为
 socks5 127.0.0.1 1080
@@ -75,7 +74,7 @@ proxychains.conf文件说明了代理配置格式.
 在需要代理的命令前加上 proxychains4 即可，如：
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$proxychains4 curl ip.gs
+<pre class="src src-shell">$<span style="color: #1477b2;">proxychains4</span> curl ip.gs
 </pre>
 </div>
 </div>
@@ -84,7 +83,7 @@ proxychains.conf文件说明了代理配置格式.
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2020-06-28-180/Sunday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

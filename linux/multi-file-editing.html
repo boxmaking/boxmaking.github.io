@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>用BASH实现多文件同时添加或删除的编辑操作</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 <script>
   window.MathJax = {
     tex: {
@@ -61,25 +60,25 @@
 <li><a href="#org351edf9">1. 添加文本方法一：当前目录下的文件（不递归子目录）</a>
 <ul>
 <li><a href="#org398026c">1.1. 代码逐行解释</a></li>
-<li><a href="#org3a77153">1.2. 总结</a></li>
+<li><a href="#org713828b">1.2. 总结</a></li>
 </ul>
 </li>
 <li><a href="#org659254b">2. 添加文本方法二：当前目录下的文件（递归子目录）</a>
 <ul>
-<li><a href="#org5f1d880">2.1. 整体功能概述</a></li>
-<li><a href="#orgb8430ef">2.2. 总结</a></li>
+<li><a href="#org1e96714">2.1. 整体功能概述</a></li>
+<li><a href="#orgc4fd9b8">2.2. 总结</a></li>
 </ul>
 </li>
 <li><a href="#org580658c">3. 删除文本方法一：直接操作（推荐）</a>
 <ul>
-<li><a href="#orgcd0b623">3.1. 整体功能概述</a></li>
-<li><a href="#orgc5a98ae">3.2. 总结</a></li>
+<li><a href="#orgdb8d5b8">3.1. 整体功能概述</a></li>
+<li><a href="#org219c3ad">3.2. 总结</a></li>
 </ul>
 </li>
 <li><a href="#org4f0dd51">4. 删除文本方法二：安全操作（备份原文件）</a>
 <ul>
-<li><a href="#org1e96714">4.1. 整体功能概述</a></li>
-<li><a href="#org713828b">4.2. 总结</a></li>
+<li><a href="#orgc7ad79d">4.1. 整体功能概述</a></li>
+<li><a href="#orgef82f2a">4.2. 总结</a></li>
 </ul>
 </li>
 </ul>
@@ -89,10 +88,10 @@
 <h2 id="org351edf9"><span class="section-number-2">1.</span> 添加文本方法一：当前目录下的文件（不递归子目录）</h2>
 <div class="outline-text-2" id="text-1">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="linenr">1: </span>for file in *.org; do
-<span class="linenr">2: </span> { printf "要添加的代码（末尾自动换行）\n"; cat "$file"; } &gt; "$file.tmp" \
-<span class="linenr">3: </span> &amp;&amp; mv "$file.tmp" "$file"
-<span class="linenr">4: </span>done
+<pre class="src src-sh"><span class="linenr">1: </span><span style="color: #4250ef;">for</span> file<span style="color: #4250ef;"> in</span> *.org; <span style="color: #4250ef;">do</span>
+<span class="linenr">2: </span> { <span style="color: #1f6fbf;">printf</span> <span style="color: #965000;">"&#35201;&#28155;&#21152;&#30340;&#20195;&#30721;&#65288;&#26411;&#23614;&#33258;&#21160;&#25442;&#34892;&#65289;\n"</span>; cat <span style="color: #965000;">"$file"</span>; } &gt; <span style="color: #965000;">"$file.tmp"</span> <span style="color: #965000;">\</span>
+<span class="linenr">3: </span> &amp;&amp; mv <span style="color: #965000;">"$file.tmp"</span> <span style="color: #965000;">"$file"</span>
+<span class="linenr">4: </span><span style="color: #4250ef;">done</span>
 </pre>
 </div>
 </div>
@@ -122,8 +121,8 @@ cat "$file"：cat 命令用于读取文件内容并输出到标准输出，"$fil
 </p>
 </div>
 </div>
-<div id="outline-container-org1e6704d" class="outline-4">
-<h4 id="org1e6704d"><span class="section-number-4">1.1.3.</span> &amp;&amp; mv "$file.tmp" "$file"</h4>
+<div id="outline-container-org7ee5ea7" class="outline-4">
+<h4 id="org7ee5ea7"><span class="section-number-4">1.1.3.</span> &amp;&amp; mv "$file.tmp" "$file"</h4>
 <div class="outline-text-4" id="text-1-1-3">
 <p>
 &amp;&amp;：这是逻辑与运算符，只有当它前面的命令执行成功（返回状态码为 0）时，才会执行后面的命令。
@@ -140,8 +139,8 @@ mv "$file.tmp" "$file"：mv 是移动（重命名）文件的命令，这里将�
 </div>
 </div>
 </div>
-<div id="outline-container-org3a77153" class="outline-3">
-<h3 id="org3a77153"><span class="section-number-3">1.2.</span> 总结</h3>
+<div id="outline-container-org713828b" class="outline-3">
+<h3 id="org713828b"><span class="section-number-3">1.2.</span> 总结</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 整个程序通过 for 循环遍历当前目录下所有 .org 文件，对于每个文件，先将指定的代码行和原文件内容输出到一个临时文件，然后将临时文件重命名为原文件，最终实现了在每个 .org 文件开头添加指定代码行的功能。
@@ -153,16 +152,16 @@ mv "$file.tmp" "$file"：mv 是移动（重命名）文件的命令，这里将�
 <h2 id="org659254b"><span class="section-number-2">2.</span> 添加文本方法二：当前目录下的文件（递归子目录）</h2>
 <div class="outline-text-2" id="text-2">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="linenr">1: </span>find . -name "*.org" -exec sh -c '
+<pre class="src src-sh"><span class="linenr">1: </span>find . -name <span style="color: #965000;">"*.org"</span> -exec sh -c <span style="color: #965000;">'
 <span class="linenr">2: </span> file="$1";
-<span class="linenr">3: </span> { printf "要添加的代码\n"; cat "$file"; } &gt; "$file.tmp" \
+<span class="linenr">3: </span> { printf "&#35201;&#28155;&#21152;&#30340;&#20195;&#30721;\n"; cat "$file"; } &gt; "$file.tmp" \
 <span class="linenr">4: </span> &amp;&amp; mv "$file.tmp" "$file"
-<span class="linenr">5: </span> ' _ {} \;
+<span class="linenr">5: </span> '</span> _ {} <span style="color: #965000;">\;</span>
 </pre>
 </div>
 </div>
-<div id="outline-container-org5f1d880" class="outline-3">
-<h3 id="org5f1d880"><span class="section-number-3">2.1.</span> 整体功能概述</h3>
+<div id="outline-container-org1e96714" class="outline-3">
+<h3 id="org1e96714"><span class="section-number-3">2.1.</span> 整体功能概述</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 这段代码的主要功能是在当前目录（.）及其所有子目录中查找所有扩展名为 .org 的文件，然后在每个找到的 .org 文件开头添加一行指定的代码（“要添加的代码”），并覆盖原文件内容。下面我们来详细解释代码的每一部分。
@@ -209,8 +208,8 @@ cat "$file"：cat 命令用于读取文件内容并输出到标准输出，"$fil
 </p>
 </div>
 </div>
-<div id="outline-container-org7ee5ea7" class="outline-4">
-<h4 id="org7ee5ea7"><span class="section-number-4">2.1.5.</span> &amp;&amp; mv "$file.tmp" "$file"</h4>
+<div id="outline-container-org8099689" class="outline-4">
+<h4 id="org8099689"><span class="section-number-4">2.1.5.</span> &amp;&amp; mv "$file.tmp" "$file"</h4>
 <div class="outline-text-4" id="text-2-1-5">
 <p>
 &amp;&amp;：逻辑与运算符，只有当它前面的命令执行成功（返回状态码为 0）时，才会执行后面的命令。
@@ -229,8 +228,8 @@ _：sh -c 会将第一个参数作为脚本名，这里用 _ 来占位。
 </div>
 </div>
 </div>
-<div id="outline-container-orgb8430ef" class="outline-3">
-<h3 id="orgb8430ef"><span class="section-number-3">2.2.</span> 总结</h3>
+<div id="outline-container-orgc4fd9b8" class="outline-3">
+<h3 id="orgc4fd9b8"><span class="section-number-3">2.2.</span> 总结</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 整个程序结合了 find 命令的文件查找功能和 sh -c 的命令执行功能，先找出所有 .org 文件，然后对每个文件在开头添加指定代码行，通过临时文件的方式完成文件内容的修改并覆盖原文件。
@@ -242,22 +241,22 @@ _：sh -c 会将第一个参数作为脚本名，这里用 _ 来占位。
 <h2 id="org580658c"><span class="section-number-2">3.</span> 删除文本方法一：直接操作（推荐）</h2>
 <div class="outline-text-2" id="text-3">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="linenr">1: </span>  find . -maxdepth 2 -name "*.org" -exec sed -i \
-<span class="linenr">2: </span>-e '/需要删除的文本/d' \
-<span class="linenr">3: </span>-e '/需要伸出的文本2/d' {} \;
+<pre class="src src-sh"><span class="linenr">1: </span>  find . -maxdepth 2 -name <span style="color: #965000;">"*.org"</span> -exec sed -i <span style="color: #965000;">\</span>
+<span class="linenr">2: </span>-e <span style="color: #965000;">'/&#38656;&#35201;&#21024;&#38500;&#30340;&#25991;&#26412;/d'</span> <span style="color: #965000;">\</span>
+<span class="linenr">3: </span>-e <span style="color: #965000;">'/&#38656;&#35201;&#20280;&#20986;&#30340;&#25991;&#26412;2/d'</span> {} <span style="color: #965000;">\;</span>
 </pre>
 </div>
 </div>
-<div id="outline-container-orgcd0b623" class="outline-3">
-<h3 id="orgcd0b623"><span class="section-number-3">3.1.</span> 整体功能概述</h3>
+<div id="outline-container-orgdb8d5b8" class="outline-3">
+<h3 id="orgdb8d5b8"><span class="section-number-3">3.1.</span> 整体功能概述</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 这段代码的主要功能是在当前目录（.）及其下最多两层子目录中查找所有扩展名为 .org 的文件，然后使用 sed 命令从这些文件里删除包含指定文本的行。
 代码逐行详细解释
 </p>
 </div>
-<div id="outline-container-org3ccb4f0" class="outline-4">
-<h4 id="org3ccb4f0"><span class="section-number-4">3.1.1.</span> find . -maxdepth 2 -name "*.org"</h4>
+<div id="outline-container-orgc1aa755" class="outline-4">
+<h4 id="orgc1aa755"><span class="section-number-4">3.1.1.</span> find . -maxdepth 2 -name "*.org"</h4>
 <div class="outline-text-4" id="text-3-1-1">
 <p>
 find：这是一个用于在文件系统中查找文件和目录的强大命令。
@@ -267,8 +266,8 @@ find：这是一个用于在文件系统中查找文件和目录的强大命令�
 </p>
 </div>
 </div>
-<div id="outline-container-org7e00444" class="outline-4">
-<h4 id="org7e00444"><span class="section-number-4">3.1.2.</span> -exec</h4>
+<div id="outline-container-org68f2744" class="outline-4">
+<h4 id="org68f2744"><span class="section-number-4">3.1.2.</span> -exec</h4>
 <div class="outline-text-4" id="text-3-1-2">
 <p>
 -exec 是 find 命令的一个重要选项，它的作用是对查找到的每个文件执行指定的命令。其基本语法是 -exec command {} \;，其中 {} 是一个占位符，代表当前找到的文件，\; 是命令结束的标志。
@@ -284,8 +283,8 @@ sed：是一个流编辑器，常用于对文本进行替换、删除、插入�
 </p>
 </div>
 </div>
-<div id="outline-container-orgb72a525" class="outline-4">
-<h4 id="orgb72a525"><span class="section-number-4">3.1.4.</span> -e '/需要删除的文本/d'</h4>
+<div id="outline-container-org5685471" class="outline-4">
+<h4 id="org5685471"><span class="section-number-4">3.1.4.</span> -e '/需要删除的文本/d'</h4>
 <div class="outline-text-4" id="text-3-1-4">
 <p>
 -e：sed 命令的选项，用于指定要执行的脚本命令。可以使用多个 -e 选项来依次执行多个不同的脚本命令。
@@ -293,8 +292,8 @@ sed：是一个流编辑器，常用于对文本进行替换、删除、插入�
 </p>
 </div>
 </div>
-<div id="outline-container-orge25db84" class="outline-4">
-<h4 id="orge25db84"><span class="section-number-4">3.1.5.</span> -e '/需要删除的文本2/d'</h4>
+<div id="outline-container-orgf6f4b59" class="outline-4">
+<h4 id="orgf6f4b59"><span class="section-number-4">3.1.5.</span> -e '/需要删除的文本2/d'</h4>
 <div class="outline-text-4" id="text-3-1-5">
 <p>
 同理，这也是一个 sed 脚本命令。它会查找包含 需要删除的文本2 的行，并将这些行从文本中删除。
@@ -311,8 +310,8 @@ sed：是一个流编辑器，常用于对文本进行替换、删除、插入�
 </div>
 </div>
 </div>
-<div id="outline-container-orgc5a98ae" class="outline-3">
-<h3 id="orgc5a98ae"><span class="section-number-3">3.2.</span> 总结</h3>
+<div id="outline-container-org219c3ad" class="outline-3">
+<h3 id="org219c3ad"><span class="section-number-3">3.2.</span> 总结</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 整个代码通过 find 命令筛选出符合条件的 .org 文件，然后使用 sed 命令对这些文件进行处理，删除其中包含指定文本的行，并且直接修改原文件。
@@ -324,22 +323,22 @@ sed：是一个流编辑器，常用于对文本进行替换、删除、插入�
 <h2 id="org4f0dd51"><span class="section-number-2">4.</span> 删除文本方法二：安全操作（备份原文件）</h2>
 <div class="outline-text-2" id="text-4">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="linenr">1: </span>  find . -maxdepth 2 -name "*.org" -exec sed -i.bak \
-<span class="linenr">2: </span>-e '/需要删除的文本/d' \
-<span class="linenr">3: </span>-e '/需要删除的文本2/d' {} \;
+<pre class="src src-sh"><span class="linenr">1: </span>  find . -maxdepth 2 -name <span style="color: #965000;">"*.org"</span> -exec sed -i.bak <span style="color: #965000;">\</span>
+<span class="linenr">2: </span>-e <span style="color: #965000;">'/&#38656;&#35201;&#21024;&#38500;&#30340;&#25991;&#26412;/d'</span> <span style="color: #965000;">\</span>
+<span class="linenr">3: </span>-e <span style="color: #965000;">'/&#38656;&#35201;&#21024;&#38500;&#30340;&#25991;&#26412;2/d'</span> {} <span style="color: #965000;">\;</span>
 </pre>
 </div>
 </div>
-<div id="outline-container-org1e96714" class="outline-3">
-<h3 id="org1e96714"><span class="section-number-3">4.1.</span> 整体功能概述</h3>
+<div id="outline-container-orgc7ad79d" class="outline-3">
+<h3 id="orgc7ad79d"><span class="section-number-3">4.1.</span> 整体功能概述</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 该代码会在当前目录（.）及其下最多两层子目录中查找所有扩展名为 .org 的文件，接着使用 sed 命令删除这些文件中包含指定文本的行，同时会为每个被修改的文件创建一个备份。
 代码详细解释
 </p>
 </div>
-<div id="outline-container-orgc1aa755" class="outline-4">
-<h4 id="orgc1aa755"><span class="section-number-4">4.1.1.</span> find . -maxdepth 2 -name "*.org"</h4>
+<div id="outline-container-org1437786" class="outline-4">
+<h4 id="org1437786"><span class="section-number-4">4.1.1.</span> find . -maxdepth 2 -name "*.org"</h4>
 <div class="outline-text-4" id="text-4-1-1">
 <p>
 find：这是一个在文件系统中查找文件和目录的命令。
@@ -349,8 +348,8 @@ find：这是一个在文件系统中查找文件和目录的命令。
 </p>
 </div>
 </div>
-<div id="outline-container-org68f2744" class="outline-4">
-<h4 id="org68f2744"><span class="section-number-4">4.1.2.</span> -exec</h4>
+<div id="outline-container-orgd29bf1d" class="outline-4">
+<h4 id="orgd29bf1d"><span class="section-number-4">4.1.2.</span> -exec</h4>
 <div class="outline-text-4" id="text-4-1-2">
 <p>
 -exec 是 find 命令的一个关键选项，它的作用是对查找到的每个文件执行指定的命令。其语法结构为 -exec command {} \;，其中 {} 是一个占位符，代表当前找到的文件，\; 是命令结束的标志。
@@ -366,8 +365,8 @@ sed：是一个强大的流编辑器，用于对文本进行替换、删除、�
 </p>
 </div>
 </div>
-<div id="outline-container-org5685471" class="outline-4">
-<h4 id="org5685471"><span class="section-number-4">4.1.4.</span> -e '/需要删除的文本/d'</h4>
+<div id="outline-container-orge712f12" class="outline-4">
+<h4 id="orge712f12"><span class="section-number-4">4.1.4.</span> -e '/需要删除的文本/d'</h4>
 <div class="outline-text-4" id="text-4-1-4">
 <p>
 -e：sed 命令的选项，用于指定要执行的脚本命令。可以使用多个 -e 选项来依次执行多个不同的脚本命令。
@@ -375,8 +374,8 @@ sed：是一个强大的流编辑器，用于对文本进行替换、删除、�
 </p>
 </div>
 </div>
-<div id="outline-container-orgf6f4b59" class="outline-4">
-<h4 id="orgf6f4b59"><span class="section-number-4">4.1.5.</span> -e '/需要删除的文本2/d'</h4>
+<div id="outline-container-org80f318f" class="outline-4">
+<h4 id="org80f318f"><span class="section-number-4">4.1.5.</span> -e '/需要删除的文本2/d'</h4>
 <div class="outline-text-4" id="text-4-1-5">
 <p>
 同理，这也是一个 sed 脚本命令。它会查找包含 需要删除的文本2 的行，并将这些行从文本中删除。
@@ -390,8 +389,8 @@ sed：是一个强大的流编辑器，用于对文本进行替换、删除、�
 </div>
 </div>
 </div>
-<div id="outline-container-org713828b" class="outline-3">
-<h3 id="org713828b"><span class="section-number-3">4.2.</span> 总结</h3>
+<div id="outline-container-orgef82f2a" class="outline-3">
+<h3 id="orgef82f2a"><span class="section-number-3">4.2.</span> 总结</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 整个代码通过 find 命令定位到符合条件的 .org 文件，然后使用 sed 命令对这些文件进行修改，删除包含指定文本的行，并且会为每个修改的文件创建一个备份。
@@ -403,7 +402,7 @@ sed：是一个强大的流编辑器，用于对文本进行替换、删除、�
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-17-048/Monday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

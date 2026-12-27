@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>我的linux软件列表</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -57,7 +56,7 @@
 <h2 id="orgf5ff293"><span class="section-number-2">1.</span> 校正日期和时间</h2>
 <div class="outline-text-2" id="text-1">
 <div class="org-src-container">
-<pre class="src src-shell">$cp /usr/share/zoneinfo/Asia/ShangHai  /etc/localtime     #时区为亚洲/上海
+<pre class="src src-shell">$<span style="color: #1477b2;">cp</span> /usr/share/zoneinfo/Asia/ShangHai  /etc/localtime     <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26102;&#21306;&#20026;&#20122;&#27954;/&#19978;&#28023;</span>
 </pre>
 </div>
 
@@ -65,8 +64,8 @@
 <li>网络校时</li>
 </ol>
 <div class="org-src-container">
-<pre class="src src-shell">$apt-get install ntpdate
-$ntpdate 210.72.145.44        # 中国国家时间服务器: 210.72.145.44
+<pre class="src src-shell">$<span style="color: #1477b2;">apt</span>-get install ntpdate
+$<span style="color: #1477b2;">ntpdate</span> 210.72.145.44        <span style="color: #77604a;"># </span><span style="color: #77604a;">&#20013;&#22269;&#22269;&#23478;&#26102;&#38388;&#26381;&#21153;&#22120;: 210.72.145.44</span>
 </pre>
 </div>
 
@@ -74,8 +73,8 @@ $ntpdate 210.72.145.44        # 中国国家时间服务器: 210.72.145.44
 <li>手动校时</li>
 </ol>
 <div class="org-src-container">
-<pre class="src src-shell">$sudo date -s 11/13/2019                #2019年11月13日
-$sudo date -s 10:05:30                  #10点05分30秒
+<pre class="src src-shell">$<span style="color: #1477b2;">sudo</span> date -s 11/13/2019                <span style="color: #77604a;">#</span><span style="color: #77604a;">2019&#24180;11&#26376;13&#26085;
+</span>$<span style="color: #1477b2;">sudo</span> date -s 10:05:30                  <span style="color: #77604a;">#</span><span style="color: #77604a;">10&#28857;05&#20998;30&#31186;</span>
 </pre>
 </div>
 </div>
@@ -88,8 +87,8 @@ $sudo date -s 10:05:30                  #10点05分30秒
 <h3 id="org9f276ff"><span class="section-number-3">2.1.</span> install-sudo</h3>
 <div class="outline-text-3" id="text-2-1">
 <div class="org-src-container">
-<pre class="src src-shell">$su
-$apt-get install sudo
+<pre class="src src-shell">$<span style="color: #1477b2;">su</span>
+$<span style="color: #1477b2;">apt</span>-get install sudo
 </pre>
 </div>
 </div>
@@ -98,12 +97,12 @@ $apt-get install sudo
 <h3 id="orgd35581c"><span class="section-number-3">2.2.</span> 中文输入环境教程</h3>
 <div class="outline-text-3" id="text-2-2">
 <div class="org-src-container">
-<pre class="src src-sh">$sudo apt-get install locales
-$sudo apt-get install fonts-wqy-*
-$sudo apt-get install ibus ibus-gtk ibus-pinyin 
-$sudo apt-get install ttf-dejavu
-$sudo apt-get install ttf-wqy-microhei
-$sudo apt-get install ttf-wqy-zenhei
+<pre class="src src-sh">$<span style="color: #1477b2;">sudo</span> apt-get install locales
+$<span style="color: #1477b2;">sudo</span> apt-get install fonts-wqy-*
+$<span style="color: #1477b2;">sudo</span> apt-get install ibus ibus-gtk ibus-pinyin 
+$<span style="color: #1477b2;">sudo</span> apt-get install ttf-dejavu
+$<span style="color: #1477b2;">sudo</span> apt-get install ttf-wqy-microhei
+$<span style="color: #1477b2;">sudo</span> apt-get install ttf-wqy-zenhei
 </pre>
 </div>
 </div>
@@ -130,7 +129,7 @@ $sudo apt-get install ttf-wqy-zenhei
 calibre-ebook
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$wget -nv -O- https://download.calibre-ebook.com/linux-installer.sh | sh /dev/stdin install_dir=~/calibre-bin isolated=y
+<pre class="src src-sh">$<span style="color: #1477b2;">wget</span> -nv -O- https://download.calibre-ebook.com/linux-installer.sh | sh /dev/stdin <span style="color: #1477b2;">install_dir</span>=~/calibre-bin <span style="color: #1477b2;">isolated</span>=y
 </pre>
 </div></li>
 </ul>
@@ -186,7 +185,7 @@ calibre-ebook
 FFmpeg
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$sudo apt install ffmpeg
+<pre class="src src-sh">$<span style="color: #1477b2;">sudo</span> apt install ffmpeg
 </pre>
 </div></li>
 <li>vlc</li>
@@ -257,7 +256,7 @@ FFmpeg
 7zip
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$sudo apt-get install p7zip-full
+<pre class="src src-sh">$<span style="color: #1477b2;">sudo</span> apt-get install p7zip-full
 </pre>
 </div></li>
 <li>tar相关
@@ -277,9 +276,9 @@ psensor
 图形化温度显示器
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$sudo apt-get install lm-sensors
-$sudo apt-get install psensor
-#wpitchoune.net/psensor/
+<pre class="src src-sh">$<span style="color: #1477b2;">sudo</span> apt-get install lm-sensors
+$<span style="color: #1477b2;">sudo</span> apt-get install psensor
+<span style="color: #77604a;">#</span><span style="color: #77604a;">wpitchoune.net/psensor/</span>
 </pre>
 </div></li>
 <li>gparted
@@ -321,9 +320,9 @@ scrot一个截图软件
 neofetch 显示带图标的硬件信息
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">          _,met$$$$$gg.          pengshao@10 
-    ,g$$$$$$$$$$$$$$$P.       ----------- 
-  ,g$$P"     """Y$$.".        OS: Debian GNU/Linux 12 (bookworm) x86_64 
+<pre class="src src-sh">          _,met$<span style="color: #1477b2;">$</span>$<span style="color: #1477b2;">$</span>$<span style="color: #1477b2;">gg</span>.          pengshao@10 
+    ,g$<span style="color: #1477b2;">$</span>$<span style="color: #1477b2;">$</span>$<span style="color: #1477b2;">$</span>$<span style="color: #1477b2;">$</span>$<span style="color: #1477b2;">$</span>$<span style="color: #1477b2;">$</span>$<span style="color: #1477b2;">$</span>$<span style="color: #1477b2;">P</span>.       ----------- 
+  ,g$<span style="color: #1477b2;">$P</span><span style="color: #965000;">"     """</span>Y$<span style="color: #1477b2;">$</span>.<span style="color: #965000;">".        OS: Debian GNU/Linux 12 (bookworm) x86_64 
  ,$$P'              `$$$.     Host: VirtualBox 1.2 
 ',$$P       ,ggs.     `$$b:   Kernel: 6.1.0-28-amd64 
 `d$$'     ,$P"'   .    $$$    Uptime: 5 hours, 38 mins 
@@ -339,7 +338,7 @@ neofetch 显示带图标的硬件信息
           `"Y$b._             CPU: Intel i5-9400F (6) @ 2.904GHz 
               `"""            GPU: 00:02.0 VMware SVGA II Adapter 
                               Memory: 2452MiB / 9944MiB 
-
+</span>
 </pre>
 </div></li>
 
@@ -350,10 +349,10 @@ figlet一个ASCII 字符艺术字
 <pre class="src src-sh">pengshao@10:~$ figlet h e l l o 1 1
  _              _   _           _   _ 
 | |__     ___  | | | |   ___   / | / |
-| '_ \   / _ \ | | | |  / _ \  | | | |
+| <span style="color: #965000;">'_ \   / _ \ | | | |  / _ \  | | | |
 | | | | |  __/ | | | | | (_) | | | | |
 |_| |_|  \___| |_| |_|  \___/  |_| |_|
-
+</span>
 </pre>
 </div></li>
 
@@ -362,7 +361,7 @@ ASCII艺术框：box命令
 </p>
 <div class="org-src-container">
 <pre class="src src-sh">sudo apt-get install boxes
-echo "hello" | boxes -d dog
+<span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">"hello"</span> | boxes -d dog
 </pre>
 </div></li>
 
@@ -377,9 +376,9 @@ echo "hello" | boxes -d dog
 asciiview命令
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$sudo apt-get install aview imagemagick
-$asciiview shiyanlou.png -driver curses
-$asciiview 20250209.png
+<pre class="src src-sh">$<span style="color: #1477b2;">sudo</span> apt-get install aview imagemagick
+$<span style="color: #1477b2;">asciiview</span> shiyanlou.png -driver curses
+$<span style="color: #1477b2;">asciiview</span> 20250209.png
 </pre>
 </div>
 <p>
@@ -394,7 +393,7 @@ factor命令
 分解因数
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$factor60
+<pre class="src src-shell">$<span style="color: #1477b2;">factor60</span>
 </pre>
 </div></li>
 
@@ -405,8 +404,8 @@ factor命令
 pi打印圆周率后小数点若干位
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$sudo apt-get install pi
-$pi 50
+<pre class="src src-sh">$<span style="color: #1477b2;">sudo</span> apt-get install pi
+$<span style="color: #1477b2;">pi</span> 50
 </pre>
 </div></li>
 
@@ -427,7 +426,7 @@ $pi 50
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2020-04-29-120/Wednesday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

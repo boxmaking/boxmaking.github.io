@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>who,last-reboot,top,w,uptime,命令教程</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -40,9 +39,9 @@ who 命令查看
 </p>
 <div class="org-src-container">
 <pre class="src src-shell">who -b
-#查看最后一次系统启动的时间。
-who -r
-#查看当前系统运行时间
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#26597;&#30475;&#26368;&#21518;&#19968;&#27425;&#31995;&#32479;&#21551;&#21160;&#30340;&#26102;&#38388;&#12290;
+</span>who -r
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#26597;&#30475;&#24403;&#21069;&#31995;&#32479;&#36816;&#34892;&#26102;&#38388;</span>
 </pre>
 </div></li>
 
@@ -56,7 +55,7 @@ last reboot可以看到Linux系统历史启动的时间
 
 <div class="org-src-container">
 <pre class="src src-shell">last reboot | head -1
-#如果只需要查看最后一次Linux系统启动的时间
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#22914;&#26524;&#21482;&#38656;&#35201;&#26597;&#30475;&#26368;&#21518;&#19968;&#27425;Linux&#31995;&#32479;&#21551;&#21160;&#30340;&#26102;&#38388;</span>
 </pre>
 </div></li>
 
@@ -76,10 +75,10 @@ up后表示系统到目前运行了多久时间。反过来推算系统重启时
 <pre class="src src-shell">[root@DB-Server ~]# cat /proc/uptime
 1415.59 1401.42
 
-[root@DB-Server ~]# date -d "`cut -f1 -d. /proc/uptime` seconds ago"
+[root@DB-Server ~]# date -d <span style="color: #965000;">"`cut -f1 -d. /proc/uptime` seconds ago"</span>
 Thu May 29 15:24:57 CST 2014
 
-[root@DB-Server ~]# date -d "$(awk -F. '{print $1}' /proc/uptime) second ago" +"%Y-%m-%d %H:%M:%S" 
+[root@DB-Server ~]# date -d <span style="color: #965000;">"$(</span><span style="color: #1f6fbf;">awk -F. '{print $1}' /proc/uptime</span><span style="color: #965000;">) second ago"</span> +<span style="color: #965000;">"%Y-%m-%d %H:%M:%S"</span> 
 2014-05-29 15:24:57
 </pre>
 </div></li>
@@ -101,7 +100,7 @@ Thu May 29 15:24:57 CST 2014
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

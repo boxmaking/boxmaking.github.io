@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>linux查看端口进程几种方法</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -83,23 +82,23 @@ udp6       0      0 :::7946                 :::*                                
 <pre class="src src-shell">sudo ss -l -p -t -u -n
 
 Netid  State      Recv-Q Send-Q Local Address:Port               Peer Address:Port              
-udp    UNCONN     0      0         *:980                   *:*                   users:(("rpcbind",pid=10557,fd=8))
-udp    UNCONN     0      0         *:68                    *:*                   users:(("dhclient",pid=2627,fd=6))
-udp    UNCONN     0      0         *:111                   *:*                   users:(("rpcbind",pid=10557,fd=5),("systemd",pid=1,fd=57))
+udp    UNCONN     0      0         *:980                   *:*                   users:((<span style="color: #965000;">"rpcbind"</span>,<span style="color: #1477b2;">pid</span>=10557,<span style="color: #1477b2;">fd</span>=8))
+udp    UNCONN     0      0         *:68                    *:*                   users:((<span style="color: #965000;">"dhclient"</span>,<span style="color: #1477b2;">pid</span>=2627,<span style="color: #1477b2;">fd</span>=6))
+udp    UNCONN     0      0         *:111                   *:*                   users:((<span style="color: #965000;">"rpcbind"</span>,<span style="color: #1477b2;">pid</span>=10557,<span style="color: #1477b2;">fd</span>=5),(<span style="color: #965000;">"systemd"</span>,<span style="color: #1477b2;">pid</span>=1,<span style="color: #1477b2;">fd</span>=57))
 udp    UNCONN     0      0         *:4789                  *:*                  
-udp    UNCONN     0      0        :::980                  :::*                   users:(("rpcbind",pid=10557,fd=10))
-udp    UNCONN     0      0        :::111                  :::*                   users:(("rpcbind",pid=10557,fd=9))
-udp    UNCONN     0      0        :::7946                 :::*                   users:(("dockerd",pid=14901,fd=48))
-tcp    LISTEN     0      128       *:111                   *:*                   users:(("rpcbind",pid=10557,fd=4),("systemd",pid=1,fd=56))
-tcp    LISTEN     0      128       *:8022                  *:*                   users:(("sshd",pid=2695,fd=3))
-tcp    LISTEN     0      100    127.0.0.1:25                    *:*                   users:(("master",pid=3570,fd=13))
-tcp    LISTEN     0      128       *:9090                  *:*                   users:(("systemd",pid=1,fd=26))
-tcp    LISTEN     0      10     127.0.0.1:2628                  *:*                   users:(("dictd",pid=2707,fd=3))
-tcp    LISTEN     0      128      :::2377                 :::*                   users:(("dockerd",pid=14901,fd=37))
-tcp    LISTEN     0      128      :::7946                 :::*                   users:(("dockerd",pid=14901,fd=47))
-tcp    LISTEN     0      128      :::3306                 :::*                   users:(("docker-proxy",pid=15127,fd=4))
-tcp    LISTEN     0      128      :::111                  :::*                   users:(("rpcbind",pid=10557,fd=11))
-tcp    LISTEN     0      128      :::8022                 :::*                   users:(("sshd",pid=2695,fd=4))
+udp    UNCONN     0      0        :::980                  :::*                   users:((<span style="color: #965000;">"rpcbind"</span>,<span style="color: #1477b2;">pid</span>=10557,<span style="color: #1477b2;">fd</span>=10))
+udp    UNCONN     0      0        :::111                  :::*                   users:((<span style="color: #965000;">"rpcbind"</span>,<span style="color: #1477b2;">pid</span>=10557,<span style="color: #1477b2;">fd</span>=9))
+udp    UNCONN     0      0        :::7946                 :::*                   users:((<span style="color: #965000;">"dockerd"</span>,<span style="color: #1477b2;">pid</span>=14901,<span style="color: #1477b2;">fd</span>=48))
+tcp    LISTEN     0      128       *:111                   *:*                   users:((<span style="color: #965000;">"rpcbind"</span>,<span style="color: #1477b2;">pid</span>=10557,<span style="color: #1477b2;">fd</span>=4),(<span style="color: #965000;">"systemd"</span>,<span style="color: #1477b2;">pid</span>=1,<span style="color: #1477b2;">fd</span>=56))
+tcp    LISTEN     0      128       *:8022                  *:*                   users:((<span style="color: #965000;">"sshd"</span>,<span style="color: #1477b2;">pid</span>=2695,<span style="color: #1477b2;">fd</span>=3))
+tcp    LISTEN     0      100    127.0.0.1:25                    *:*                   users:((<span style="color: #965000;">"master"</span>,<span style="color: #1477b2;">pid</span>=3570,<span style="color: #1477b2;">fd</span>=13))
+tcp    LISTEN     0      128       *:9090                  *:*                   users:((<span style="color: #965000;">"systemd"</span>,<span style="color: #1477b2;">pid</span>=1,<span style="color: #1477b2;">fd</span>=26))
+tcp    LISTEN     0      10     127.0.0.1:2628                  *:*                   users:((<span style="color: #965000;">"dictd"</span>,<span style="color: #1477b2;">pid</span>=2707,<span style="color: #1477b2;">fd</span>=3))
+tcp    LISTEN     0      128      :::2377                 :::*                   users:((<span style="color: #965000;">"dockerd"</span>,<span style="color: #1477b2;">pid</span>=14901,<span style="color: #1477b2;">fd</span>=37))
+tcp    LISTEN     0      128      :::7946                 :::*                   users:((<span style="color: #965000;">"dockerd"</span>,<span style="color: #1477b2;">pid</span>=14901,<span style="color: #1477b2;">fd</span>=47))
+tcp    LISTEN     0      128      :::3306                 :::*                   users:((<span style="color: #965000;">"docker-proxy"</span>,<span style="color: #1477b2;">pid</span>=15127,<span style="color: #1477b2;">fd</span>=4))
+tcp    LISTEN     0      128      :::111                  :::*                   users:((<span style="color: #965000;">"rpcbind"</span>,<span style="color: #1477b2;">pid</span>=10557,<span style="color: #1477b2;">fd</span>=11))
+tcp    LISTEN     0      128      :::8022                 :::*                   users:((<span style="color: #965000;">"sshd"</span>,<span style="color: #1477b2;">pid</span>=2695,<span style="color: #1477b2;">fd</span>=4))
 
 </pre>
 </div>
@@ -130,7 +129,7 @@ docker-pr 15127      root    4u  IPv6    54641      0t0  TCP *:mysql (LISTEN)
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

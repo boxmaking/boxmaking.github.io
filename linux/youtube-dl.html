@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>youtube-dl使用教程</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -50,8 +49,8 @@
 To install it right away for all UNIX users (Linux, OS X, etc.), type:
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl
-$sudo chmod a+rx /usr/local/bin/youtube-dl
+<pre class="src src-shell">$<span style="color: #1477b2;">sudo</span> curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl
+$<span style="color: #1477b2;">sudo</span> chmod a+rx /usr/local/bin/youtube-dl
 </pre>
 </div></li>
 
@@ -59,8 +58,8 @@ $sudo chmod a+rx /usr/local/bin/youtube-dl
 If you do not have curl, you can alternatively use a recent wget:
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$sudo wget https://yt-dl.org/downloads/latest/youtube-dl -O /usr/local/bin/youtube-dl
-$sudo chmod a+rx /usr/local/bin/youtube-dl
+<pre class="src src-shell">$<span style="color: #1477b2;">sudo</span> wget https://yt-dl.org/downloads/latest/youtube-dl -O /usr/local/bin/youtube-dl
+$<span style="color: #1477b2;">sudo</span> chmod a+rx /usr/local/bin/youtube-dl
 </pre>
 </div></li>
 
@@ -68,7 +67,7 @@ $sudo chmod a+rx /usr/local/bin/youtube-dl
 安装 FFmpeg
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$apt-get install ffmpeg
+<pre class="src src-sh">$<span style="color: #1477b2;">apt</span>-get install ffmpeg
 </pre>
 </div></li>
 </ol>
@@ -86,21 +85,21 @@ sudo apt-get youtube-dl -U
 <h2 id="org66cc481"><span class="section-number-2">3.</span> youtube-dl使用代理</h2>
 <div class="outline-text-2" id="text-3">
 <div class="org-src-container">
-<pre class="src src-shell">#socks5代理
-$youtube-dl --proxy socks5://127.0.0.1:1090 https://www.youtube.com/watch?v=6_gLU_OStK0
+<pre class="src src-shell"><span style="color: #77604a;">#</span><span style="color: #77604a;">socks5&#20195;&#29702;
+</span>$<span style="color: #1477b2;">youtube</span>-dl --proxy socks5://127.0.0.1:1090 https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=6_gLU_OStK0
 
-#http代理
-$youtube-dl --proxy http://127.0.0.1:41091 https://www.youtube.com/watch?v=6_gLU_OStK0
+<span style="color: #77604a;">#</span><span style="color: #77604a;">http&#20195;&#29702;
+</span>$<span style="color: #1477b2;">youtube</span>-dl --proxy http://127.0.0.1:41091 https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=6_gLU_OStK0
 
-#https代理
-$youtube-dl --proxy https://127.0.0.1:41091 https://www.youtube.com/watch?v=6_gLU_OStK0
+<span style="color: #77604a;">#</span><span style="color: #77604a;">https&#20195;&#29702;
+</span>$<span style="color: #1477b2;">youtube</span>-dl --proxy https://127.0.0.1:41091 https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=6_gLU_OStK0
 </pre>
 </div>
 
 <p>
 也可以在youtube-dl的配置文件中设置代理.
 </p>
-<pre class="example" id="org3b6b141">
+<pre class="example" id="orgfffb31b">
 # Use this proxy
 --proxy 127.0.0.1:41091
 </pre>
@@ -114,11 +113,11 @@ $youtube-dl --proxy https://127.0.0.1:41091 https://www.youtube.com/watch?v=6_gL
 <h2 id="org36cacd6"><span class="section-number-2">4.</span> 调用arai2,下载</h2>
 <div class="outline-text-2" id="text-4">
 <div class="org-src-container">
-<pre class="src src-sh">#下载支持块文件的视频.
-$youtube-dl url --external-downloader aria2c --external-downloader-args "-x 16 -k 1M"
+<pre class="src src-sh"><span style="color: #77604a;">#</span><span style="color: #77604a;">&#19979;&#36733;&#25903;&#25345;&#22359;&#25991;&#20214;&#30340;&#35270;&#39057;.
+</span>$<span style="color: #1477b2;">youtube</span>-dl url --external-downloader aria2c --external-downloader-args <span style="color: #965000;">"-x 16 -k 1M"</span>
 
-#下载不支持块文件的视频,注意,youtube是不支持块大小的.
-$youtube-dl url --external-downloader aria2c --external-downloader-args "-x 16 "
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#19979;&#36733;&#19981;&#25903;&#25345;&#22359;&#25991;&#20214;&#30340;&#35270;&#39057;,&#27880;&#24847;,youtube&#26159;&#19981;&#25903;&#25345;&#22359;&#22823;&#23567;&#30340;.
+</span>$<span style="color: #1477b2;">youtube</span>-dl url --external-downloader aria2c --external-downloader-args <span style="color: #965000;">"-x 16 "</span>
 </pre>
 </div>
 
@@ -163,14 +162,14 @@ $youtube-dl url --external-downloader aria2c --external-downloader-args "-x 16 "
 youtube下有效.
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">#查看格式编号-F/--all-formats
-$youtube-dl -F https://www.youtube.com/watch?v=lW9Uudkx42g
+<pre class="src src-shell"><span style="color: #77604a;">#</span><span style="color: #77604a;">&#26597;&#30475;&#26684;&#24335;&#32534;&#21495;-F/--all-formats
+</span>$<span style="color: #1477b2;">youtube</span>-dl -F https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=lW9Uudkx42g
 
 [youtube] Setting language
 [youtube] n-BXNXvTvV4: Downloading video webpage
 [youtube] n-BXNXvTvV4: Downloading video info webpage
 [youtube] n-BXNXvTvV4: Extracting video information
-格式编号
+&#26684;&#24335;&#32534;&#21495;
 format code extension resolution  note
 171         webm      audio only  DASH audio , audio@ 48k (worst)
 140         m4a       audio only  DASH audio , audio@128k
@@ -214,7 +213,7 @@ resolution（分辨率）和 note（注释）
 它的 id 是 22   
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$youtube-dl -f 22 https://www.youtube.com/watch?v=IW_kWtI9EUg
+<pre class="src src-sh">$<span style="color: #1477b2;">youtube</span>-dl -f 22 https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=IW_kWtI9EUg
 </pre>
 </div>
 <p>
@@ -228,7 +227,7 @@ resolution（分辨率）和 note（注释）
 他们的 id 分别是 137 和 140
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$youtube-dl -f 137+140 https://www.youtube.com/watch?v=IW_kWtI9EUg
+<pre class="src src-sh">$<span style="color: #1477b2;">youtube</span>-dl -f 137+140 https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=IW_kWtI9EUg
 </pre>
 </div>
 
@@ -242,7 +241,7 @@ mp4 + webm 会兼容合成为 .mkv 文件,
 <li><p>
 以特定的质量或格式来下载视频或播放列表。
 </p>
-<pre class="example" id="org18c21ab">
+<pre class="example" id="org434a5df">
 Youtube-dl 支持以下品质：
  best 选择最佳质量的音/视频文件
  worst 选择质量最差的格式（视频和音频）
@@ -257,7 +256,7 @@ Youtube-dl 支持以下品质：
 果要自动选择并下载最佳质量格式（音频和视频），只需使用以下命令：
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$youtube-dl -f best https://www.youtube.com/watch?v=iJvr0VPsn-s
+<pre class="src src-shell">$<span style="color: #1477b2;">youtube</span>-dl -f best https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=iJvr0VPsn-s
 </pre>
 </div></li>
 </ul></li>
@@ -269,7 +268,7 @@ Youtube-dl 支持以下品质：
 要以最佳质量仅下载音频，可执行：
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$youtube-dl -f bestaudio https://www.youtube.com/watch?v=iJvr0VPsn-s
+<pre class="src src-shell">$<span style="color: #1477b2;">youtube</span>-dl -f bestaudio https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=iJvr0VPsn-s
 </pre>
 </div></li>
 </ul>
@@ -280,7 +279,7 @@ Youtube-dl 支持以下品质：
 您还可以组合使用以下不同的格式选项：
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$youtube-dl -f bestvideo+bestaudio https://www.youtube.com/watch?v=iJvr0VPsn-s
+<pre class="src src-shell">$<span style="color: #1477b2;">youtube</span>-dl -f bestvideo+bestaudio https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=iJvr0VPsn-s
 </pre>
 </div></li>
 </ul>
@@ -292,7 +291,7 @@ Youtube-dl 支持以下品质：
 如果您不想合并，请将 + （加号）替换为 , （逗号）即可分别得到最高质量的音频和视频（两个文件）
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$youtube-dl -f 'bestvideo,bestaudio' https://www.youtube.com/watch?v=iJvr0VPsn-s
+<pre class="src src-shell">$<span style="color: #1477b2;">youtube</span>-dl -f <span style="color: #965000;">'bestvideo,bestaudio'</span> https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=iJvr0VPsn-s
 </pre>
 </div>
 </div>
@@ -311,7 +310,7 @@ Youtube-dl 支持以下品质：
 </pre>
 </div>
 
-<pre class="example" id="org39ee581">
+<pre class="example" id="org8ce7af9">
 参数说明 :
 -c 断点续传（如果由于意外原因下载中断了，再次启动下载命令时，可以实现断点续传）
 -i 忽略报错（如果出现某些链接无法打开或者下载的问题，会自动绕过，继续下载其他视频）
@@ -323,7 +322,7 @@ Youtube-dl 支持以下品质：
 <div id="outline-container-orgfc8dd39" class="outline-2">
 <h2 id="orgfc8dd39"><span class="section-number-2">7.</span> 下载youtube播放列表</h2>
 <div class="outline-text-2" id="text-7">
-<pre class="example" id="org5aaaed8">
+<pre class="example" id="orge725b6e">
 youtube-dl -cit https://www.youtube.com/playlist?list=PLCJcQMZOafICYrx7zhFu_RWHRZqpB8fIW
 </pre>
 <p>
@@ -333,7 +332,7 @@ youtube-dl -cit https://www.youtube.com/playlist?list=PLCJcQMZOafICYrx7zhFu_RWHR
 <p>
 例如下载播放列表选择质量最好的MP4格式的视频 -i跳过错误
 </p>
-<pre class="example" id="org902b4ee">
+<pre class="example" id="orgc81d919">
 youtube-dl -cit -f mp4  https://www.youtube.com/playlist?list=PLCJcQMZOafICYrx7zhFu_RWHRZqpB8fIW
 </pre>
 
@@ -355,19 +354,19 @@ youtube-dl -cit -f mp4  https://www.youtube.com/playlist?list=PLCJcQMZOafICYrx7z
 <h2 id="org9f85990"><span class="section-number-2">8.</span> 常用参数</h2>
 <div class="outline-text-2" id="text-8">
 <div class="org-src-container">
-<pre class="src src-shell">youtube-dl --list-extractors     #查看支持网站列表
-youtube-dl -U        #程序升级
-youtube-dl --get-format URL       #获取视频格式
-youtube-dl -F URL        #获取所有格式（目前仅支持YouTube）
+<pre class="src src-shell">youtube-dl --list-extractors     <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26597;&#30475;&#25903;&#25345;&#32593;&#31449;&#21015;&#34920;
+</span>youtube-dl -U        <span style="color: #77604a;">#</span><span style="color: #77604a;">&#31243;&#24207;&#21319;&#32423;
+</span>youtube-dl --get-format URL       <span style="color: #77604a;">#</span><span style="color: #77604a;">&#33719;&#21462;&#35270;&#39057;&#26684;&#24335;
+</span>youtube-dl -F URL        <span style="color: #77604a;">#</span><span style="color: #77604a;">&#33719;&#21462;&#25152;&#26377;&#26684;&#24335;&#65288;&#30446;&#21069;&#20165;&#25903;&#25345;YouTube&#65289;
+</span>
+&#19979;&#36733;&#26222;&#36890;&#30340;&#35270;&#39057;&#21482;&#38656;&#35201;youtube-dl https://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=nCfrfCzaB2A 
+&#40664;&#35748;&#19979;&#36733;&#19979;&#26469;&#30340;&#26684;&#24335;&#20026;webm
 
-下载普通的视频只需要youtube-dl https://www.youtube.com/watch?v=nCfrfCzaB2A 
-默认下载下来的格式为webm
+youtube-dl -f format URL    <span style="color: #77604a;">#</span><span style="color: #77604a;">&#19979;&#36733;&#25351;&#23450;&#26684;&#24335;&#30340;&#35270;&#39057;&#65292;&#36825;&#37324;&#20197;&#19979;&#36733;1080p&#21407;&#30011;&#36136;&#37327;&#30340;&#35270;&#39057;&#26684;&#24335;&#20026;&#20363;:
+</span>youtube-dl -f 137 http://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=n-BXNXvTvV4
 
-youtube-dl -f format URL    #下载指定格式的视频，这里以下载1080p原画质量的视频格式为例:
-youtube-dl -f 137 http://www.youtube.com/watch?v=n-BXNXvTvV4
-
-所以要下载最快的就得用下面这样的例子记住这个`22`
-youtube-dl -f 22 http://www.youtube.com/watch?v=n-BXNXvTvV4
+&#25152;&#20197;&#35201;&#19979;&#36733;&#26368;&#24555;&#30340;&#23601;&#24471;&#29992;&#19979;&#38754;&#36825;&#26679;&#30340;&#20363;&#23376;&#35760;&#20303;&#36825;&#20010;<span style="color: #1f6fbf;">`22`</span>
+youtube-dl -f 22 http://www.youtube.com/watch?<span style="color: #1477b2;">v</span>=n-BXNXvTvV4
 </pre>
 </div>
 </div>
@@ -399,7 +398,7 @@ You can also use "&#x2013;config-location PATH" if you want to use custom config
 <div id="outline-container-orgcf3d1e4" class="outline-2">
 <h2 id="orgcf3d1e4"><span class="section-number-2">10.</span> man youtube-dl</h2>
 <div class="outline-text-2" id="text-10">
-<pre class="example" id="orgf73b86b">
+<pre class="example" id="org740d35c">
 Usage: youtube-dl [OPTIONS] URL [URL...]
 
 Options:
@@ -591,7 +590,7 @@ Options:
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2020-04-16/Thursday 23:36:34&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

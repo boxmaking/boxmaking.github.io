@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>我的bash-script笔记</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 <script>
   window.MathJax = {
     tex: {
@@ -231,18 +230,18 @@ ksh兼容sh所以也会使用.profile
 <h4 id="orge7207c0"><span class="section-number-4">2.4.1.</span> 场景 1：处理单引号</h4>
 <div class="outline-text-4" id="text-2-4-1">
 <div class="org-src-container">
-<pre class="src src-sh"># 错误示范（单引号不能嵌套）
-# echo 'It's a problem'
+<pre class="src src-sh"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#38169;&#35823;&#31034;&#33539;&#65288;&#21333;&#24341;&#21495;&#19981;&#33021;&#23884;&#22871;&#65289;
+</span><span style="color: #77604a;"># </span><span style="color: #77604a;">echo 'It's a problem'
+</span>
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#27491;&#30830;&#26041;&#26696; 1&#65306;&#28151;&#21512;&#24341;&#21495;
+</span><span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">"It's a solution"</span>
 
-# 正确方案 1：混合引号
-echo "It's a solution"
-
-# 正确方案 2：转义符（仅限双引号内）
-echo 'She said "Don'"'"'t do that"'
-# 解释：通过分段拼接 'She said "Don' + "'" + 't do that"'
-
-# 正确方案 3：使用 $'' 语法（支持转义）
-echo $'This works for \'single quotes\' too'
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#27491;&#30830;&#26041;&#26696; 2&#65306;&#36716;&#20041;&#31526;&#65288;&#20165;&#38480;&#21452;&#24341;&#21495;&#20869;&#65289;
+</span><span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">'She said "Don'"'"'t do that"'</span>
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#35299;&#37322;&#65306;&#36890;&#36807;&#20998;&#27573;&#25340;&#25509; 'She said "Don' + "'" + 't do that"'
+</span>
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#27491;&#30830;&#26041;&#26696; 3&#65306;&#20351;&#29992; $'' &#35821;&#27861;&#65288;&#25903;&#25345;&#36716;&#20041;&#65289;
+</span><span style="color: #1f6fbf;">echo</span> $<span style="color: #965000;">'This works for \'</span>single quotes<span style="color: #965000;">\'</span> too<span style="color: #965000;">'</span>
 </pre>
 </div>
 </div>
@@ -251,10 +250,10 @@ echo $'This works for \'single quotes\' too'
 <h4 id="org51123e1"><span class="section-number-4">2.4.2.</span> 场景 2：正则表达式处理</h4>
 <div class="outline-text-4" id="text-2-4-2">
 <div class="org-src-container">
-<pre class="src src-sh"># 需要转义两次（Shell + 正则引擎）
-grep "\\bimportant\\b" file.txt
-# 等效写法
-grep '\bimportant\b' file.txt
+<pre class="src src-sh"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#38656;&#35201;&#36716;&#20041;&#20004;&#27425;&#65288;Shell + &#27491;&#21017;&#24341;&#25806;&#65289;
+</span>grep <span style="color: #965000;">"\\bimportant\\b"</span> file.txt
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#31561;&#25928;&#20889;&#27861;
+</span>grep <span style="color: #965000;">'\bimportant\b'</span> file.txt
 </pre>
 </div>
 </div>
@@ -263,11 +262,11 @@ grep '\bimportant\b' file.txt
 <h4 id="org8d8e143"><span class="section-number-4">2.4.3.</span> 场景 3：JSON 字符串生成</h4>
 <div class="outline-text-4" id="text-2-4-3">
 <div class="org-src-container">
-<pre class="src src-sh"># 正确转义嵌套引号
-json_data="{\"name\": \"John\", \"age\": 30}"
+<pre class="src src-sh"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#27491;&#30830;&#36716;&#20041;&#23884;&#22871;&#24341;&#21495;
+</span><span style="color: #1477b2;">json_data</span>=<span style="color: #965000;">"{\"name\": \"John\", \"age\": 30}"</span>
 
-# 使用单引号简化
-json_data='{"name": "John", "age": 30}'
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#20351;&#29992;&#21333;&#24341;&#21495;&#31616;&#21270;
+</span><span style="color: #1477b2;">json_data</span>=<span style="color: #965000;">'{"name": "John", "age": 30}'</span>
 </pre>
 </div>
 </div>
@@ -281,10 +280,10 @@ json_data='{"name": "John", "age": 30}'
 <i>优先使用双引号</i> :: 保护空格和特殊字符，同时允许变量扩展
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"># 安全处理带空格文件名
-for file in "My Document"*.txt; do
-    echo "Processing: $file"
-done
+<pre class="src src-sh"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#23433;&#20840;&#22788;&#29702;&#24102;&#31354;&#26684;&#25991;&#20214;&#21517;
+</span><span style="color: #4250ef;">for</span> file<span style="color: #4250ef;"> in</span> <span style="color: #965000;">"My Document"</span>*.txt; <span style="color: #4250ef;">do</span>
+    <span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">"Processing: $file"</span>
+<span style="color: #4250ef;">done</span>
 </pre>
 </div></li>
 
@@ -292,8 +291,8 @@ done
 <i>单引号用于纯文本</i> :: 当内容不需要任何扩展时
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">echo '$$$ 价格未定 $$$'
-# 输出：$$$ 价格未定 $$$
+<pre class="src src-sh"><span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">'$$$ &#20215;&#26684;&#26410;&#23450; $$$'</span>
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#36755;&#20986;&#65306;$$$ &#20215;&#26684;&#26410;&#23450; $$$</span>
 </pre>
 </div></li>
 
@@ -314,15 +313,15 @@ done
 <h4 id="org7142489"><span class="section-number-4">2.6.1.</span> Here Document 转义控制</h4>
 <div class="outline-text-4" id="text-2-6-1">
 <div class="org-src-container">
-<pre class="src src-sh"># 关闭变量扩展
-cat &lt;&lt;'EOF'
+<pre class="src src-sh"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#20851;&#38381;&#21464;&#37327;&#25193;&#23637;
+</span>cat &lt;&lt;<span style="color: #965000;">'EOF'</span><span style="color: #965000;">
 This $will NOT expand
 EOF
-
-# 允许变量扩展
-cat &lt;&lt;EOF
+</span>
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#20801;&#35768;&#21464;&#37327;&#25193;&#23637;
+</span>cat &lt;&lt;EOF<span style="color: #965000;">
 This $will expand
-EOF
+EOF</span>
 </pre>
 </div>
 </div>
@@ -331,14 +330,14 @@ EOF
 <h4 id="org9abd90b"><span class="section-number-4">2.6.2.</span> ANSI-C Quoting ($'')</h4>
 <div class="outline-text-4" id="text-2-6-2">
 <div class="org-src-container">
-<pre class="src src-sh"># 支持转义序列
-echo $'Line 1\nLine 2\tTabbed'
-# 输出：
-# Line 1
-# Line 2   Tabbed
-
-# 处理不可打印字符
-echo $'\x48\x65\x6c\x6c\x6f'  # 输出 "Hello"
+<pre class="src src-sh"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#25903;&#25345;&#36716;&#20041;&#24207;&#21015;
+</span><span style="color: #1f6fbf;">echo</span> $<span style="color: #965000;">'Line 1\nLine 2\tTabbed'</span>
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#36755;&#20986;&#65306;
+</span><span style="color: #77604a;"># </span><span style="color: #77604a;">Line 1
+</span><span style="color: #77604a;"># </span><span style="color: #77604a;">Line 2   Tabbed
+</span>
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#22788;&#29702;&#19981;&#21487;&#25171;&#21360;&#23383;&#31526;
+</span><span style="color: #1f6fbf;">echo</span> $<span style="color: #965000;">'\x48\x65\x6c\x6c\x6f'</span>  <span style="color: #77604a;"># </span><span style="color: #77604a;">&#36755;&#20986; "Hello"</span>
 </pre>
 </div>
 </div>
@@ -352,10 +351,10 @@ echo $'\x48\x65\x6c\x6c\x6f'  # 输出 "Hello"
 <i>路径处理错误</i> ::
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"># 错误：空格导致参数分割
-rm My Document.txt      # 尝试删除两个文件
-# 正确：
-rm "My Document.txt"    # 或 My\ Document.txt
+<pre class="src src-sh"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#38169;&#35823;&#65306;&#31354;&#26684;&#23548;&#33268;&#21442;&#25968;&#20998;&#21106;
+</span>rm My Document.txt      <span style="color: #77604a;"># </span><span style="color: #77604a;">&#23581;&#35797;&#21024;&#38500;&#20004;&#20010;&#25991;&#20214;
+</span><span style="color: #77604a;"># </span><span style="color: #77604a;">&#27491;&#30830;&#65306;
+</span>rm <span style="color: #965000;">"My Document.txt"</span>    <span style="color: #77604a;"># </span><span style="color: #77604a;">&#25110; My\ Document.txt</span>
 </pre>
 </div></li>
 
@@ -363,12 +362,12 @@ rm "My Document.txt"    # 或 My\ Document.txt
 <i>嵌套引号错误</i> ::
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"># 错误：引号不匹配
-echo "He said "Hello""
-# 正确：
-echo "He said \"Hello\""
-# 或
-echo 'He said "Hello"'
+<pre class="src src-sh"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#38169;&#35823;&#65306;&#24341;&#21495;&#19981;&#21305;&#37197;
+</span><span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">"He said "</span>Hello<span style="color: #965000;">""</span>
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#27491;&#30830;&#65306;
+</span><span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">"He said \"Hello\""</span>
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#25110;
+</span><span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">'He said "Hello"'</span>
 </pre>
 </div></li>
 
@@ -376,10 +375,10 @@ echo 'He said "Hello"'
 <i>正则表达式错误</i> ::
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"># 错误：未正确转义
-grep ".*\d{3}" file     # 实际传递的正则式是 .*d{3}
-# 正确：
-grep ".*\\d{3}" file    # 或 grep '.*\d{3}' file
+<pre class="src src-sh"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#38169;&#35823;&#65306;&#26410;&#27491;&#30830;&#36716;&#20041;
+</span>grep <span style="color: #965000;">".*\d{3}"</span> file     <span style="color: #77604a;"># </span><span style="color: #77604a;">&#23454;&#38469;&#20256;&#36882;&#30340;&#27491;&#21017;&#24335;&#26159; .*d{3}
+</span><span style="color: #77604a;"># </span><span style="color: #77604a;">&#27491;&#30830;&#65306;
+</span>grep <span style="color: #965000;">".*\\d{3}"</span> file    <span style="color: #77604a;"># </span><span style="color: #77604a;">&#25110; grep '.*\d{3}' file</span>
 </pre>
 </div></li>
 </ol>
@@ -398,9 +397,9 @@ grep ".*\\d{3}" file    # 或 grep '.*\d{3}' file
 答案：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">echo "She said \"Don't do that!\""
-# 或
-echo 'She said "Don'"'"'t do that!"'
+<pre class="src src-sh"><span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">"She said \"Don't do that!\""</span>
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#25110;
+</span><span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">'She said "Don'"'"'t do that!"'</span>
 </pre>
 </div></li>
 
@@ -413,8 +412,8 @@ echo 'She said "Don'"'"'t do that!"'
 答案：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">touch "My File\$2023.txt"  # 创建
-ls -l "My File\$2023.txt"  # 查看
+<pre class="src src-sh">touch <span style="color: #965000;">"My File\$2023.txt"</span>  <span style="color: #77604a;"># </span><span style="color: #77604a;">&#21019;&#24314;
+</span>ls -l <span style="color: #965000;">"My File\$2023.txt"</span>  <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;</span>
 </pre>
 </div></li>
 </ol>
@@ -425,7 +424,7 @@ ls -l "My File\$2023.txt"  # 查看
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-17-048/Monday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

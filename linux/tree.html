@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>tree命令-详解</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -133,7 +132,7 @@ tree [-adfgilnopqrstuxACDFNS] [-L level [-R]] [-H baseHREF] [-T title]
 显示tree中当前目录和子目录的内容。输出采用图形形式，类似于以下示例：
 </p>
 
-<pre class="example" id="org49feb7a">
+<pre class="example" id="orgb45ef86">
 ps-debian:~/psnote_public/linux$ tree ./
 ./
 ├── after-install-debian.org
@@ -167,24 +166,24 @@ ps-debian:~/psnote_public/linux$ tree ./
 <div class="outline-text-2" id="text-3">
 <div class="org-src-container">
 <pre class="src src-shell">$ tree -a /home/pengshao
-#显示/home/pengshao所有文件
-
-$ tree -I 'ps*|lib|note'
-#显示树没有包含ps开头和lib和note
-
-$ tree -P 'ps*'
-#使用大写“P”，仅包含ps开头文件
-
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#26174;&#31034;/home/pengshao&#25152;&#26377;&#25991;&#20214;
+</span>
+$ tree -I <span style="color: #965000;">'ps*|lib|note'</span>
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#26174;&#31034;&#26641;&#27809;&#26377;&#21253;&#21547;ps&#24320;&#22836;&#21644;lib&#21644;note
+</span>
+$ tree -P <span style="color: #965000;">'ps*'</span>
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#20351;&#29992;&#22823;&#20889;&#8220;P&#8221;&#65292;&#20165;&#21253;&#21547;ps&#24320;&#22836;&#25991;&#20214;
+</span>
 $ tree -p
-#使用小写的“p”显示目录树,也显示文件权限。
-
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#20351;&#29992;&#23567;&#20889;&#30340;&#8220;p&#8221;&#26174;&#31034;&#30446;&#24405;&#26641;,&#20063;&#26174;&#31034;&#25991;&#20214;&#26435;&#38480;&#12290;
+</span>
 $ tree -Ld 1 /home/
 $ tree -L 1  -d /home/pengshao/tmp/gitlearn/
-#只显示一层
-
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#21482;&#26174;&#31034;&#19968;&#23618;
+</span>
 $ tree -l /home/pengshao/tmp/gitlearn/
-#如果内部有目录的符号链接,会显示该目录
-
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#22914;&#26524;&#20869;&#37096;&#26377;&#30446;&#24405;&#30340;&#31526;&#21495;&#38142;&#25509;,&#20250;&#26174;&#31034;&#35813;&#30446;&#24405;
+</span>
 </pre>
 </div>
 </div>
@@ -192,7 +191,7 @@ $ tree -l /home/pengshao/tmp/gitlearn/
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

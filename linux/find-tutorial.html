@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>find-命令使用教程</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -276,15 +275,15 @@
 </p>
 
 <div class="org-src-container">
-<pre class="src src-shell">$find test/ -type f
+<pre class="src src-shell">$<span style="color: #1477b2;">find</span> test/ -type f
 test/myfile.name
 test/files/role_file
 test/files/install_file
 
-$find test/ -type f |xargs echo
+$<span style="color: #1477b2;">find</span> test/ -type f |xargs echo
 test/myfile.name test/files/role_file test/files/install_file
 
-$find test/ -type f -exec echo {} \;
+$<span style="color: #1477b2;">find</span> test/ -type f -exec echo {} <span style="color: #965000;">\;</span>
 test/myfile.name
 test/files/role_file
 test/files/install_file
@@ -312,16 +311,16 @@ test/files/install_file
 </p>
 
 <div class="org-src-container">
-<pre class="src src-shell">$touch test/'test zzh'
+<pre class="src src-shell">$<span style="color: #1477b2;">touch</span> test/<span style="color: #965000;">'test zzh'</span>
 
-$find test/ -name *zzh
+$<span style="color: #1477b2;">find</span> test/ -name *zzh
 test/test zzh
 
-$find test/ -name *zzh |xargs rm
-rm: cannot remove `test/test': No such file or directory
-rm: cannot remove `zzh': No such file or directory
+$<span style="color: #1477b2;">find</span> test/ -name *zzh |xargs rm
+rm: cannot remove <span style="color: #1f6fbf;">`test/test': No such file or directory
+rm: cannot remove `</span>zzh<span style="color: #965000;">': No such file or directory
 
-$find test/ -name *zzh -exec rm {} \;
+$find test/ -name *zzh -exec rm {} \;</span>
 </pre>
 </div>
 </div>
@@ -360,16 +359,16 @@ $find test/ -name *zzh -exec rm {} \;
 查找当前目录下的文件，并对查找结果执行ls -l 命令
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">#命令
-find . -type f -exec ls -l {} \;
-#输出：
-[root@localhost home]# ls
+<pre class="src src-sh"><span style="color: #77604a;">#</span><span style="color: #77604a;">&#21629;&#20196;
+</span>find . -type f -exec ls -l {} <span style="color: #965000;">\;</span>
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#36755;&#20986;&#65306;
+</span>[root@localhost home]# ls
 1.log  2.log  3.c  4.log  test
 [root@localhost home]# find  -type f
 ./1.log
 ./2.log
 ./3.c
-[root@localhost home]# find -type f -exec ls -l {} \;
+[root@localhost home]# find -type f -exec ls -l {} <span style="color: #965000;">\;</span>
 -rw-r--r--. 1 root root 0 Nov 14 17:55 ./1.log
 -rw-r--r--. 1 root root 0 Nov 14 17:55 ./2.log
 -rwxrwxrwx. 1 root root 0 Nov 14 18:00 ./3.c
@@ -380,10 +379,10 @@ find . -type f -exec ls -l {} \;
 查找当前目录下，24小时内更改过的文件，并进行删除操作删除没有提示
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">#命令
-find -type f -mtime -1 -exec rm {} \;
-#输出
-[root@localhost home]# ll
+<pre class="src src-sh"><span style="color: #77604a;">#</span><span style="color: #77604a;">&#21629;&#20196;
+</span>find -type f -mtime -1 -exec rm {} <span style="color: #965000;">\;</span>
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#36755;&#20986;
+</span>[root@localhost home]# ll
 total 0
 -rw-r--r--. 1 root root 0 Nov 14 17:55 1.log
 -rw-r--r--. 1 root root 0 Nov 14 17:55 2.log
@@ -393,7 +392,7 @@ drwxr-xr-x. 2 root root 6 Nov 14 18:16 4.log
 drwxr-xr-x. 2 root root 6 Nov 14 17:55 test
 [root@localhost home]# find -type f -mtime -1
 ./5.log
-[root@localhost home]# find -type f -mtime -1 -exec rm {} \;
+[root@localhost home]# find -type f -mtime -1 -exec rm {} <span style="color: #965000;">\;</span>
 [root@localhost home]# ls
 1.log  2.log  3.c  4.log  test
 </pre>
@@ -407,10 +406,10 @@ drwxr-xr-x. 2 root root 6 Nov 14 17:55 test
 查找当前目录下文件名以.log结尾且24小时内更改过的文件,并进行安全删除操作,即删除前会进行询问
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">#命令：
-find -name "*.log" -type f  -mtime -1 -ok rm {} \;
-#输出：
-[root@localhost home]# touch 6.c
+<pre class="src src-sh"><span style="color: #77604a;">#</span><span style="color: #77604a;">&#21629;&#20196;&#65306;
+</span>find -name <span style="color: #965000;">"*.log"</span> -type f  -mtime -1 -ok rm {} <span style="color: #965000;">\;</span>
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#36755;&#20986;&#65306;
+</span>[root@localhost home]# touch 6.c
 [root@localhost home]# touch 7.c
 [root@localhost home]# ls
 1.log  2.log  3.c  4.log  6.log  7.c  test
@@ -423,7 +422,7 @@ drwxr-xr-x. 2 root root 6 Nov 14 18:16 4.log
 -rw-r--r--. 1 root root 0 Nov 15 18:07 6.log
 -rw-r--r--. 1 root root 0 Nov 15 18:07 7.c
 drwxr-xr-x. 2 root root 6 Nov 14 17:55 test
-[root@localhost home]# find -name "*.log" -mtime -1 -ok rm {} \;
+[root@localhost home]# find -name <span style="color: #965000;">"*.log"</span> -mtime -1 -ok rm {} <span style="color: #965000;">\;</span>
 &lt; rm ... ./6.log &gt; ? y
 [root@localhost home]# ll
 total 0
@@ -446,30 +445,30 @@ drwxr-xr-x. 2 root root 6 Nov 14 17:55 test
 查找当前目录下的以.log结尾的文件或目录，并移动到test目录下
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">#命令：
-find -name "*.log" -exec mv {} test \;
-#输出：
-[root@localhost home]# tree
-.
-├── 1.log
-├── 2.log
-├── 3.c
-├── 4.log
-├── 7.c
-└── test
+<pre class="src src-sh"><span style="color: #77604a;">#</span><span style="color: #77604a;">&#21629;&#20196;&#65306;
+</span>find -name <span style="color: #965000;">"*.log"</span> -exec mv {} <span style="color: #1f6fbf;">test</span> <span style="color: #965000;">\;</span>
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#36755;&#20986;&#65306;
+</span>[root@localhost home]# tree
+<span style="color: #1f6fbf;">.</span>
+&#9500;&#9472;&#9472; 1.log
+&#9500;&#9472;&#9472; 2.log
+&#9500;&#9472;&#9472; 3.c
+&#9500;&#9472;&#9472; 4.log
+&#9500;&#9472;&#9472; 7.c
+&#9492;&#9472;&#9472; test
 
 2 directories, 4 files
-[root@localhost home]# find -name "*.log" -exec mv {} test \;
+[root@localhost home]# find -name <span style="color: #965000;">"*.log"</span> -exec mv {} <span style="color: #1f6fbf;">test</span> <span style="color: #965000;">\;</span>
 [root@localhost home]# ls
 3.c  7.c  test
 [root@localhost home]# tree
-.
-├── 3.c
-├── 7.c
-└── test
-├── 1.log
-├── 2.log
-└── 4.log
+<span style="color: #1f6fbf;">.</span>
+&#9500;&#9472;&#9472; 3.c
+&#9500;&#9472;&#9472; 7.c
+&#9492;&#9472;&#9472; test
+&#9500;&#9472;&#9472; 1.log
+&#9500;&#9472;&#9472; 2.log
+&#9492;&#9472;&#9472; 4.log
 
 2 directories, 4 files
 </pre>
@@ -481,7 +480,7 @@ find -name "*.log" -exec mv {} test \;
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

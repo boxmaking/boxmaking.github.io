@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>samba-安装与配置详细教程</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -110,7 +109,7 @@ Samba 是实现 Linux/Windows 跨平台文件共享的核心工具。本教程�
 <h3 id="orgc033f37"><span class="section-number-3">2.2.</span> 安装软件包</h3>
 <div class="outline-text-3" id="text-2-2">
 <div class="org-src-container">
-<pre class="src src-bash">$sudo apt install samba samba-common smbclient
+<pre class="src src-bash">$<span style="color: #1477b2;">sudo</span> apt install samba samba-common smbclient
 </pre>
 </div>
 </div>
@@ -142,22 +141,22 @@ Samba 是实现 Linux/Windows 跨平台文件共享的核心工具。本教程�
 <h3 id="org2f66e26"><span class="section-number-3">3.3.</span> 示例配置（添加到文件末尾）</h3>
 <div class="outline-text-3" id="text-3-3">
 <div class="org-src-container">
-<pre class="src src-conf">[myshare]
-   comment = My Shared Folder
-   path = /srv/samba/share
-   browseable = yes
-   # 关闭只读（等同于 writable = yes）
-   read only = no
-   # 允许写入
-   writable = yes          
-   # 新建文件权限
-   create mask = 0664
-   # 允许访问的用户/@组（需存在）
-   valid users = pengshaoshare pengshao   
-   write list = pengshaoshare pengshao
-   # 新建目录权限
-   create mask = 0775    
-   directory mask = 0775
+<pre class="src src-conf">[<span style="color: #805d00;">myshare</span>]
+   <span style="color: #1477b2;">comment</span> = My Shared Folder
+   <span style="color: #1477b2;">path</span> = /srv/samba/share
+   <span style="color: #1477b2;">browseable</span> = yes
+   <span style="color: #77604a;"># </span><span style="color: #77604a;">&#20851;&#38381;&#21482;&#35835;&#65288;&#31561;&#21516;&#20110; writable = yes&#65289;
+</span>   <span style="color: #1477b2;">read only</span> = no
+   <span style="color: #77604a;"># </span><span style="color: #77604a;">&#20801;&#35768;&#20889;&#20837;
+</span>   <span style="color: #1477b2;">writable</span> = yes          
+   <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26032;&#24314;&#25991;&#20214;&#26435;&#38480;
+</span>   <span style="color: #1477b2;">create mask</span> = 0664
+   <span style="color: #77604a;"># </span><span style="color: #77604a;">&#20801;&#35768;&#35775;&#38382;&#30340;&#29992;&#25143;/@&#32452;&#65288;&#38656;&#23384;&#22312;&#65289;
+</span>   <span style="color: #1477b2;">valid users</span> = pengshaoshare pengshao   
+   <span style="color: #1477b2;">write list</span> = pengshaoshare pengshao
+   <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26032;&#24314;&#30446;&#24405;&#26435;&#38480;
+</span>   <span style="color: #1477b2;">create mask</span> = 0775    
+   <span style="color: #1477b2;">directory mask</span> = 0775
 
 </pre>
 </div>
@@ -215,33 +214,33 @@ Samba 是实现 Linux/Windows 跨平台文件共享的核心工具。本教程�
 <h3 id="org17f3df1"><span class="section-number-3">5.2.</span> 设置开机自启</h3>
 <div class="outline-text-3" id="text-5-2">
 <div class="org-src-container">
-<pre class="src src-shell"><span class="linenr"> 1: </span>#设置开机自启
-<span class="linenr"> 2: </span>$sudo systemctl enable smbd.service 
-<span class="linenr"> 3: </span>$sudo systemctl enable  nmbd.service
-<span class="linenr"> 4: </span>#停止开机自启动
-<span class="linenr"> 5: </span>$sudo systemctl disable smbd.service
-<span class="linenr"> 6: </span>$sudo systemctl disable nmbd.service
-<span class="linenr"> 7: </span>#当前启动
-<span class="linenr"> 8: </span>$sudo systemctl start smbd.service
-<span class="linenr"> 9: </span>$sudo systemctl start nmbd.service
-<span class="linenr">10: </span>#当前停止
-<span class="linenr">11: </span>$sudo systemctl stop smbd.service
-<span class="linenr">12: </span>$sudo systemctl stop nmbd.service
-<span class="linenr">13: </span>#当前重启
-<span class="linenr">14: </span>$sudo systemctl restart smbd.service
-<span class="linenr">15: </span>$sudo systemctl restart nmbd.service
-<span class="linenr">16: </span>#列出所有系统服务单元文件及其当前的启用状态要查看开机启动的服务
-<span class="linenr">17: </span>#可结合grep过滤出已启用（enabled）的服务
-<span class="linenr">18: </span>$systemctl list-unit-files | grep enabled
-<span class="linenr">19: </span>#若要专门查看与 Samba 相关的开机启动服务，可进一步筛选：
-<span class="linenr">20: </span>$systemctl list-unit-files | grep enabled | grep samba
-<span class="linenr">21: </span>#如果你只想确认某个特定服务（如 Samba 的 smbd 和 nmbd 服务）是否开机启动,可以使用以下命令
-<span class="linenr">22: </span>$systemctl is-enabled smbd.service
-<span class="linenr">23: </span>$systemctl is-enabled nmbd.service
-<span class="linenr">24: </span>#查看当前信息服务状态
-<span class="linenr">25: </span>$systemctl status smbd.service
-<span class="linenr">26: </span>$systemctl status nmbd.service
-<span class="linenr">27: </span>$systemctl status smbd.service nmbd.service
+<pre class="src src-shell"><span class="linenr"> 1: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#35774;&#32622;&#24320;&#26426;&#33258;&#21551;
+<span class="linenr"> 2: </span></span>$<span style="color: #1477b2;">sudo</span> systemctl enable smbd.service 
+<span class="linenr"> 3: </span>$<span style="color: #1477b2;">sudo</span> systemctl enable  nmbd.service
+<span class="linenr"> 4: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#20572;&#27490;&#24320;&#26426;&#33258;&#21551;&#21160;
+<span class="linenr"> 5: </span></span>$<span style="color: #1477b2;">sudo</span> systemctl disable smbd.service
+<span class="linenr"> 6: </span>$<span style="color: #1477b2;">sudo</span> systemctl disable nmbd.service
+<span class="linenr"> 7: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#24403;&#21069;&#21551;&#21160;
+<span class="linenr"> 8: </span></span>$<span style="color: #1477b2;">sudo</span> systemctl start smbd.service
+<span class="linenr"> 9: </span>$<span style="color: #1477b2;">sudo</span> systemctl start nmbd.service
+<span class="linenr">10: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#24403;&#21069;&#20572;&#27490;
+<span class="linenr">11: </span></span>$<span style="color: #1477b2;">sudo</span> systemctl stop smbd.service
+<span class="linenr">12: </span>$<span style="color: #1477b2;">sudo</span> systemctl stop nmbd.service
+<span class="linenr">13: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#24403;&#21069;&#37325;&#21551;
+<span class="linenr">14: </span></span>$<span style="color: #1477b2;">sudo</span> systemctl restart smbd.service
+<span class="linenr">15: </span>$<span style="color: #1477b2;">sudo</span> systemctl restart nmbd.service
+<span class="linenr">16: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#21015;&#20986;&#25152;&#26377;&#31995;&#32479;&#26381;&#21153;&#21333;&#20803;&#25991;&#20214;&#21450;&#20854;&#24403;&#21069;&#30340;&#21551;&#29992;&#29366;&#24577;&#35201;&#26597;&#30475;&#24320;&#26426;&#21551;&#21160;&#30340;&#26381;&#21153;
+<span class="linenr">17: </span></span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#21487;&#32467;&#21512;grep&#36807;&#28388;&#20986;&#24050;&#21551;&#29992;&#65288;enabled&#65289;&#30340;&#26381;&#21153;
+<span class="linenr">18: </span></span>$<span style="color: #1477b2;">systemctl</span> list-unit-files | grep enabled
+<span class="linenr">19: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#33509;&#35201;&#19987;&#38376;&#26597;&#30475;&#19982; Samba &#30456;&#20851;&#30340;&#24320;&#26426;&#21551;&#21160;&#26381;&#21153;&#65292;&#21487;&#36827;&#19968;&#27493;&#31579;&#36873;&#65306;
+<span class="linenr">20: </span></span>$<span style="color: #1477b2;">systemctl</span> list-unit-files | grep enabled | grep samba
+<span class="linenr">21: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#22914;&#26524;&#20320;&#21482;&#24819;&#30830;&#35748;&#26576;&#20010;&#29305;&#23450;&#26381;&#21153;&#65288;&#22914; Samba &#30340; smbd &#21644; nmbd &#26381;&#21153;&#65289;&#26159;&#21542;&#24320;&#26426;&#21551;&#21160;,&#21487;&#20197;&#20351;&#29992;&#20197;&#19979;&#21629;&#20196;
+<span class="linenr">22: </span></span>$<span style="color: #1477b2;">systemctl</span> is-enabled smbd.service
+<span class="linenr">23: </span>$<span style="color: #1477b2;">systemctl</span> is-enabled nmbd.service
+<span class="linenr">24: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#26597;&#30475;&#24403;&#21069;&#20449;&#24687;&#26381;&#21153;&#29366;&#24577;
+<span class="linenr">25: </span></span>$<span style="color: #1477b2;">systemctl</span> status smbd.service
+<span class="linenr">26: </span>$<span style="color: #1477b2;">systemctl</span> status nmbd.service
+<span class="linenr">27: </span>$<span style="color: #1477b2;">systemctl</span> status smbd.service nmbd.service
 <span class="linenr">28: </span>
 <span class="linenr">29: </span>
 </pre>
@@ -307,11 +306,11 @@ Samba 是实现 Linux/Windows 跨平台文件共享的核心工具。本教程�
 <h3 id="org16947f7"><span class="section-number-3">7.1.</span> 匿名共享配置</h3>
 <div class="outline-text-3" id="text-7-1">
 <div class="org-src-container">
-<pre class="src src-conf">[public]
-   path = /srv/samba/public
-   guest ok = yes
-   read only = no
-   create mask = 0777
+<pre class="src src-conf">[<span style="color: #805d00;">public</span>]
+   <span style="color: #1477b2;">path</span> = /srv/samba/public
+   <span style="color: #1477b2;">guest ok</span> = yes
+   <span style="color: #1477b2;">read only</span> = no
+   <span style="color: #1477b2;">create mask</span> = 0777
 </pre>
 </div>
 </div>
@@ -320,10 +319,10 @@ Samba 是实现 Linux/Windows 跨平台文件共享的核心工具。本教程�
 <h3 id="org7ff2884"><span class="section-number-3">7.2.</span> 多用户权限管理</h3>
 <div class="outline-text-3" id="text-7-2">
 <div class="org-src-container">
-<pre class="src src-conf">[project]
-   valid users = @smbgroup
-   write list = manager
-   read list = staff
+<pre class="src src-conf">[<span style="color: #805d00;">project</span>]
+   <span style="color: #1477b2;">valid users</span> = @smbgroup
+   <span style="color: #1477b2;">write list</span> = manager
+   <span style="color: #1477b2;">read list</span> = staff
 </pre>
 </div>
 <p>
@@ -384,7 +383,7 @@ sudo usermod -aG smbgroup staff
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

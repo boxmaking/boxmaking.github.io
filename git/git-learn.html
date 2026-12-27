@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>git-学习笔记</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -91,8 +90,8 @@ git设置代理教程
 完善自己的用户名和信息
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$ git config --global user.name "pengshao"
-$ git config --global user.email "pengshao@gmail.com"
+<pre class="src src-shell">$ git config --global user.name <span style="color: #965000;">"pengshao"</span>
+$ git config --global user.email <span style="color: #965000;">"pengshao@gmail.com"</span>
 </pre>
 </div>
 <p>
@@ -126,7 +125,7 @@ Git 命令自定义别名
 <li><p>
 要添加一个别名， 一种方法是打开 ~/.gitconfig 文件并添加如下内容：
 </p>
-<pre class="example" id="org949b75c">
+<pre class="example" id="org51d2401">
 [alias]
 co = checkout
 cm = commit
@@ -151,8 +150,8 @@ remotes = remote -v
 </p>
 <div class="org-src-container">
 <pre class="src src-shell">$ git config --global alias.cm commit
-#指向多个命令的别名可以用引号来定义：
-$ git config --global alias.ac 'add -A . &amp;&amp; commit'
+<span style="color: #77604a;">#</span><span style="color: #77604a;">&#25351;&#21521;&#22810;&#20010;&#21629;&#20196;&#30340;&#21035;&#21517;&#21487;&#20197;&#29992;&#24341;&#21495;&#26469;&#23450;&#20041;&#65306;
+</span>$ git config --global alias.ac <span style="color: #965000;">'add -A . &amp;&amp; commit'</span>
 </pre>
 </div></li>
 
@@ -227,7 +226,7 @@ git init&#x2014;添加当前目录为git仓库
 </p>
 <div class="org-src-container">
 <pre class="src src-shell">git init
-Initialized empty Git repository in /home/pengshao/tmp/gitlearn/.git/
+Initialized empty Git repository<span style="color: #4250ef;"> in</span> /home/pengshao/tmp/gitlearn/.git/
 </pre>
 </div>
 </div>
@@ -256,7 +255,7 @@ git commit -m 'add readme.txt to my Git repository'
 </p>
 
 <div class="org-src-container">
-<pre class="src src-shell">pengshao@ps-debian:~/tmp/gitlearn$ git commit -m 'add 2.org file'
+<pre class="src src-shell">pengshao@ps-debian:~/tmp/gitlearn$ git commit -m <span style="color: #965000;">'add 2.org file'</span>
 
 [master 528d873] add 2.org file
 
@@ -289,7 +288,7 @@ git add 和 git commit 介绍
 <div class="org-src-container">
 <pre class="src src-shell">$ git add file1.txt
 $ git add file2.txt file3.txt
-$ git commit -m "add 3 files."
+$ git commit -m <span style="color: #965000;">"add 3 files."</span>
 </pre>
 </div></li>
 </ol>
@@ -308,12 +307,12 @@ git status&#x2013;命令
 <pre class="src src-shell">pengshao@ps-debian:~/tmp/gitlearn$ git status
 On branch master
 Changes not staged for commit:
-(use "git add &lt;file&gt;..." to update what will be committed)
-(use "git checkout -- &lt;file&gt;..." to discard changes in working directory)
+(use <span style="color: #965000;">"git add &lt;file&gt;..."</span> to update what will be committed)
+(use <span style="color: #965000;">"git checkout -- &lt;file&gt;..."</span> to discard changes<span style="color: #4250ef;"> in</span> working directory)
 
 modified:   2.org
 
-no changes added to commit (use "git add" and/or "git commit -a")
+no changes added to commit (use <span style="color: #965000;">"git add"</span> and/or <span style="color: #965000;">"git commit -a"</span>)
 pengshao@ps-debian:~/tmp/gitlearn$ 
 </pre>
 </div></li>
@@ -335,7 +334,7 @@ git diff&#x2014;查看文件的不同之处
 <div class="org-src-container">
 <pre class="src src-shell">pengshao@ps-debian:~/tmp/gitlearn$ git diff
 WARNING: terminal is not fully functional
--  (press RETURN)
+<span style="color: #065fff;">-</span>  (press RETURN)
 diff --git a/2.org b/2.org
 index 77a872f..dc92c40 100644
 --- a/2.org
@@ -343,7 +342,7 @@ index 77a872f..dc92c40 100644
 @@ -1 +1,2 @@
 -my git test
 +this is my git test file
-+我要继续学习git
++&#25105;&#35201;&#32487;&#32493;&#23398;&#20064;git
 pengshao@ps-debian:~/tmp/gitlearn$ 
 </pre>
 </div>
@@ -369,8 +368,8 @@ linux哲学,没有任何的输出
 git commit -m '我要继续学习git'
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">pengshao@ps-debian:~/tmp/gitlearn$ git commit -m '2.org-&gt;我要继续学习git字行'
-[master 197daf9] 2.org-&gt;我要继续学习git字行
+<pre class="src src-shell">pengshao@ps-debian:~/tmp/gitlearn$ git commit -m <span style="color: #965000;">'2.org-&gt;&#25105;&#35201;&#32487;&#32493;&#23398;&#20064;git&#23383;&#34892;'</span>
+[master 197daf9] 2.org-&gt;&#25105;&#35201;&#32487;&#32493;&#23398;&#20064;git&#23383;&#34892;
 your configuration file:
 
  git config --global --edit
@@ -416,8 +415,8 @@ HEAD^^: 上上一个版本就是
 HEAD~100: 回到第一百个版本
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$git reset --hard HEAD^
-HEAD is now at b0c58a0 这是我的第一个git文件
+<pre class="src src-shell">$<span style="color: #1477b2;">git</span> reset --hard HEAD^
+HEAD is now at b0c58a0 &#36825;&#26159;&#25105;&#30340;&#31532;&#19968;&#20010;git&#25991;&#20214;
 </pre>
 </div>
 </div>
@@ -440,9 +439,9 @@ HEAD is now at b0c58a0 这是我的第一个git文件
 <div class="outline-text-3" id="text-7-3">
 <div class="org-src-container">
 <pre class="src src-shell">pengshao@ps-debian:~/tmp/gitlearn$ git reflog
-b0c58a0 (HEAD -&gt; master) HEAD@{0}: reset: moving to HEAD^
-bcc625b HEAD@{1}: commit: 添加了记笔记的选项
-b0c58a0 (HEAD -&gt; master) HEAD@{2}: commit (initial): 这是我的第一个git文件
+<span style="color: #065fff;">b0c58a0</span> (HEAD -&gt; master) HEAD@{0}: reset: moving to HEAD^
+bcc625b HEAD@{1}: commit: &#28155;&#21152;&#20102;&#35760;&#31508;&#35760;&#30340;&#36873;&#39033;
+<span style="color: #065fff;">b0c58a0</span> (HEAD -&gt; master) HEAD@{2}: commit (initial): &#36825;&#26159;&#25105;&#30340;&#31532;&#19968;&#20010;git&#25991;&#20214;
 pengshao@ps-debian:~/tmp/gitlearn$ 
 </pre>
 </div>
@@ -510,7 +509,7 @@ git commit -m '<b><b>**</b></b>' 来提交到版本库中
 本地关联远程仓库
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$git remote add origin https://github.com/boxmaking/learngit-note.git
+<pre class="src src-shell">$<span style="color: #1477b2;">git</span> remote add origin https://github.com/boxmaking/learngit-note.git
 </pre>
 </div>
 <p>
@@ -522,7 +521,7 @@ git commit -m '<b><b>**</b></b>' 来提交到版本库中
 第一次推送master和所有内容
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$git push -u origin master
+<pre class="src src-shell">$<span style="color: #1477b2;">git</span> push -u origin master
 </pre>
 </div>
 <p>
@@ -537,7 +536,7 @@ Git不但会把本地的master分支内容推送的远程新的master分支
 推送最新的内容
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$git push origin master
+<pre class="src src-shell">$<span style="color: #1477b2;">git</span> push origin master
 </pre>
 </div>
 <p>
@@ -551,7 +550,7 @@ Git不但会把本地的master分支内容推送的远程新的master分支
 远程仓库比本地仓库提前一个版本
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$git pull origin master
+<pre class="src src-shell">$<span style="color: #1477b2;">git</span> pull origin master
 </pre>
 </div></li>
 </ol>
@@ -594,7 +593,7 @@ Git不但会把本地的master分支内容推送的远程新的master分支
 你可以用下面一条命令从工作区和索引中去除这些文件
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$ git rm $(git ls-files -d)
+<pre class="src src-shell">$ git rm $(<span style="color: #1f6fbf;">git ls-files -d</span>)
 </pre>
 </div>
 
@@ -608,9 +607,9 @@ Changes not staged for commit:
         deleted:    a
         deleted:    c
 
-$ git rm $(git ls-files -d)
-rm 'a'
-rm 'c'
+$ git rm $(<span style="color: #1f6fbf;">git ls-files -d</span>)
+rm <span style="color: #965000;">'a'</span>
+rm <span style="color: #965000;">'c'</span>
 
 $ git status
 On branch master
@@ -629,7 +628,7 @@ Changes to be committed:
 可以使用&#x2013;allow-empty选项强制创建一个没有任何改动的提交：
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$ git commit -m "Big-ass commit" --allow-empty
+<pre class="src src-shell">$ git commit -m <span style="color: #965000;">"Big-ass commit"</span> --allow-empty
 </pre>
 </div>
 
@@ -663,7 +662,7 @@ git status加上-sb选项:
 输入如下命令:
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$ git log --all --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)&lt;%an&gt;%Creset' --abbrev-commit --date=relative
+<pre class="src src-shell">$ git log --all --graph --pretty=format:<span style="color: #965000;">'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)&lt;%an&gt;%Creset'</span> --abbrev-commit --date=relative
 </pre>
 </div></li>
 </ul>
@@ -798,17 +797,17 @@ git stash push file1.txt file2.txt
 <h3 id="org6d4b261"><span class="section-number-3">17.5.</span> 示例代码块</h3>
 <div class="outline-text-3" id="text-17-5">
 <div class="org-src-container">
-<pre class="src src-shell"># 存储当前修改（包含未跟踪文件）  
-git stash save -u "紧急修复前的中间状态"  
+<pre class="src src-shell"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#23384;&#20648;&#24403;&#21069;&#20462;&#25913;&#65288;&#21253;&#21547;&#26410;&#36319;&#36394;&#25991;&#20214;&#65289;  
+</span>git stash save -u <span style="color: #965000;">"&#32039;&#24613;&#20462;&#22797;&#21069;&#30340;&#20013;&#38388;&#29366;&#24577;"</span>  
 
-# 查看存储列表  
-git stash list  
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#23384;&#20648;&#21015;&#34920;  
+</span>git stash list  
 
-# 恢复第二个存储并保留记录  
-git stash apply stash@{1}  
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#24674;&#22797;&#31532;&#20108;&#20010;&#23384;&#20648;&#24182;&#20445;&#30041;&#35760;&#24405;  
+</span>git stash apply stash@{1}  
 
-# 删除所有存储  
-git stash clear  
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#21024;&#38500;&#25152;&#26377;&#23384;&#20648;  
+</span>git stash clear  
 </pre>
 </div>
 
@@ -864,7 +863,7 @@ git stash clear
 <li>提交删除操作到仓库</li>
 </ol>
 <div class="org-src-container">
-<pre class="src src-bash"><span class="linenr">1: </span>git commit -m "移除对文件a的跟踪"
+<pre class="src src-bash"><span class="linenr">1: </span>git commit -m <span style="color: #965000;">"&#31227;&#38500;&#23545;&#25991;&#20214;a&#30340;&#36319;&#36394;"</span>
 <span class="linenr">2: </span>git push origin main
 </pre>
 </div>
@@ -885,7 +884,7 @@ git stash clear
 </ol>
 <div class="org-src-container">
 <pre class="src src-bash">git add .gitignore
-git commit -m "更新.gitignore忽略文件a"
+git commit -m <span style="color: #965000;">"&#26356;&#26032;.gitignore&#24573;&#30053;&#25991;&#20214;a"</span>
 git push origin main
 </pre>
 </div>
@@ -902,7 +901,7 @@ git push origin main
 <div class="org-src-container">
 <pre class="src src-bash"><span class="linenr">1: </span>Bash
 <span class="linenr">2: </span>git rm --cached a
-<span class="linenr">3: </span>git reset HEAD a  # 取消暂存区的删除操作
+<span class="linenr">3: </span>git reset HEAD a  <span style="color: #77604a;"># </span><span style="color: #77604a;">&#21462;&#28040;&#26242;&#23384;&#21306;&#30340;&#21024;&#38500;&#25805;&#20316;</span>
 </pre>
 </div>
 <p>
@@ -914,7 +913,7 @@ git push origin main
 如果 a 文件在本地已被修改但未提交，直接运行 git rm &#x2013;cached 会报错。此时需要强制操作：
 </p>
 <div class="org-src-container">
-<pre class="src src-bash"><span class="linenr">1: </span>git rm -f --cached a  # 强制移除
+<pre class="src src-bash"><span class="linenr">1: </span>git rm -f --cached a  <span style="color: #77604a;"># </span><span style="color: #77604a;">&#24378;&#21046;&#31227;&#38500;</span>
 </pre>
 </div>
 
@@ -923,7 +922,7 @@ git push origin main
 若误删了远程仓库的 a 文件，可通过历史提交恢复：
 </p>
 <div class="org-src-container">
-<pre class="src src-bash"><span class="linenr">1: </span>git checkout &lt;commit-hash&gt; -- a  # 从指定提交恢复
+<pre class="src src-bash"><span class="linenr">1: </span>git checkout &lt;commit-hash&gt; -- a  <span style="color: #77604a;"># </span><span style="color: #77604a;">&#20174;&#25351;&#23450;&#25552;&#20132;&#24674;&#22797;</span>
 </pre>
 </div>
 
@@ -959,7 +958,7 @@ Git 三区模型
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-03-14-073/Friday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

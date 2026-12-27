@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>debian安装xfce相关</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -48,9 +47,9 @@
 <h3 id="orgb0eb29e"><span class="section-number-3">1.1.</span> 如果希望完全删除 Gnome，可以依次运行以下命令：</h3>
 <div class="outline-text-3" id="text-1-1">
 <div class="org-src-container">
-<pre class="src src-shell">aptitude purge `dpkg --get-selections | grep gnome | cut -f 1`
+<pre class="src src-shell">aptitude purge <span style="color: #1f6fbf;">`dpkg --get-selections | grep gnome | cut -f 1`</span>
 aptitude -f install
-aptitude purge `dpkg --get-selections | grep deinstall | cut -f 1`
+aptitude purge <span style="color: #1f6fbf;">`dpkg --get-selections | grep deinstall | cut -f 1`</span>
 aptitude -f install
 </pre>
 </div>
@@ -96,7 +95,7 @@ XFCE 带有很多实用的工具，可以用以下命令安装：
 <p>
 对于 startx 在 ~/.xinitrc 里添加一行：
 </p>
-<pre class="example" id="org7c2cdaa">
+<pre class="example" id="org8eec8e0">
 exec ck-launch-session startxfce4
 </pre>
 
@@ -104,7 +103,7 @@ exec ck-launch-session startxfce4
 <p>
 对于 slim 在 /etc/slim.conf 里添加以下行：
 </p>
-<pre class="example" id="org222eba3">
+<pre class="example" id="orgb5f3058">
 login_cmd exec ck-launch-session /bin/bash -login /etc/X11/Xsession %session
 </pre>
 
@@ -126,7 +125,7 @@ login_cmd exec ck-launch-session /bin/bash -login /etc/X11/Xsession %session
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2020-04-22-113/Wednesday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>windows文件夹隐藏方式</title>
@@ -10,8 +10,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 <script>
   window.MathJax = {
     tex: {
@@ -226,7 +225,7 @@ if exist "I:\temp" (echo 正常名称)
 </pre>
 </div>
 
-<div class="TIP" id="org8c0a465">
+<div class="TIP" id="org1eb5117">
 <p>
 把 <code>I:\temp</code> 替换成自己的目标路径即可通用。所有 GUID 必须前后一致。
 </p>
@@ -248,44 +247,44 @@ if exist "I:\temp" (echo 正常名称)
 <li><a id="orgcac1e56"></a>隐藏.bat<br>
 <div class="outline-text-4" id="text-orgcac1e56">
 <div class="org-src-container">
-<pre class="src src-bat">@echo off
+<pre class="src src-bat">@<span style="color: #1f6fbf;">echo</span> off
 chcp 936 &gt;nul
-setlocal
-title 隐藏 I:\temp
-set "GUIDNAME=temp.{645FF040-5081-101B-9F08-00AA002F954E}"
+<span style="color: #1f6fbf;">setlocal</span>
+<span style="color: #1f6fbf;">title</span> &#38544;&#34255; I:\temp
+<span style="color: #1f6fbf;">set</span> <span style="color: #965000;">"GUIDNAME=temp.{645FF040-5081-101B-9F08-00AA002F954E}"</span>
 
-echo ============================================
-echo   隐藏 I:\temp  -^&gt;  伪装成回收站文件夹
-echo ============================================
-echo.
+<span style="color: #1f6fbf;">echo</span> ============================================
+<span style="color: #1f6fbf;">echo</span>   &#38544;&#34255; I:\temp  -^&gt;  &#20266;&#35013;&#25104;&#22238;&#25910;&#31449;&#25991;&#20214;&#22841;
+<span style="color: #1f6fbf;">echo</span> ============================================
+<span style="color: #1f6fbf;">echo</span>.
 
-if exist "I:\%GUIDNAME%\" (
-    echo [提示] I:\temp 当前已经是隐藏伪装状态，无需重复操作。
-    goto :done
+<span style="color: #4250ef;">if</span> <span style="color: #4250ef;">exist</span> <span style="color: #965000;">"I:\%GUIDNAME%\"</span> (
+    <span style="color: #1f6fbf;">echo</span> [&#25552;&#31034;] I:\temp &#24403;&#21069;&#24050;&#32463;&#26159;&#38544;&#34255;&#20266;&#35013;&#29366;&#24577;&#65292;&#26080;&#38656;&#37325;&#22797;&#25805;&#20316;&#12290;
+    <span style="color: #4250ef;">goto</span> <span style="color: #765040;">:done</span>
 )
 
-if not exist "I:\temp\" (
-    echo [错误] 未找到 I:\temp，请确认该目录是否存在。
-    goto :done
+<span style="color: #4250ef;">if</span> <span style="color: #4250ef;">not</span> <span style="color: #4250ef;">exist</span> <span style="color: #965000;">"I:\temp\"</span> (
+    <span style="color: #1f6fbf;">echo</span> [&#38169;&#35823;] &#26410;&#25214;&#21040; I:\temp&#65292;&#35831;&#30830;&#35748;&#35813;&#30446;&#24405;&#26159;&#21542;&#23384;&#22312;&#12290;
+    <span style="color: #4250ef;">goto</span> <span style="color: #765040;">:done</span>
 )
 
-echo 正在执行改名，请稍候...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Rename-Item -LiteralPath 'I:\temp' -NewName '%GUIDNAME%' -ErrorAction Stop"
+<span style="color: #1f6fbf;">echo</span> &#27491;&#22312;&#25191;&#34892;&#25913;&#21517;&#65292;&#35831;&#31245;&#20505;...
+powershell -<span style="color: #805d00;">NoProfile</span> -<span style="color: #805d00;">ExecutionPolicy</span> Bypass -<span style="color: #805d00;">Command</span> <span style="color: #965000;">"Rename-Item -</span><span style="color: #965000;">LiteralPath</span><span style="color: #965000;"> 'I:\temp' -</span><span style="color: #965000;">NewName</span><span style="color: #965000;"> '%GUIDNAME%' -</span><span style="color: #965000;">ErrorAction</span><span style="color: #965000;"> Stop"</span>
 
-if exist "I:\%GUIDNAME%\" (
-    echo.
-    echo [成功] 已隐藏 I:\temp
-    echo        当前名称: %GUIDNAME%
-    echo        双击打开会提示找不到文件，属于正常伪装效果。
-) else (
-    echo.
-    echo [失败] 改名未成功。
-    echo        可能原因: 有程序正在占用 I:\temp。
+<span style="color: #4250ef;">if</span> <span style="color: #4250ef;">exist</span> <span style="color: #965000;">"I:\%GUIDNAME%\"</span> (
+    <span style="color: #1f6fbf;">echo</span>.
+    <span style="color: #1f6fbf;">echo</span> [&#25104;&#21151;] &#24050;&#38544;&#34255; I:\temp
+    <span style="color: #1f6fbf;">echo</span>        &#24403;&#21069;&#21517;&#31216;: %<span style="color: #1477b2;">GUIDNAME</span>%
+    <span style="color: #1f6fbf;">echo</span>        &#21452;&#20987;&#25171;&#24320;&#20250;&#25552;&#31034;&#25214;&#19981;&#21040;&#25991;&#20214;&#65292;&#23646;&#20110;&#27491;&#24120;&#20266;&#35013;&#25928;&#26524;&#12290;
+) <span style="color: #4250ef;">else</span> (
+    <span style="color: #1f6fbf;">echo</span>.
+    <span style="color: #1f6fbf;">echo</span> [&#22833;&#36133;] &#25913;&#21517;&#26410;&#25104;&#21151;&#12290;
+    <span style="color: #1f6fbf;">echo</span>        &#21487;&#33021;&#21407;&#22240;: &#26377;&#31243;&#24207;&#27491;&#22312;&#21344;&#29992; I:\temp&#12290;
 ) 
 
-:done
-echo.
-pause
+<span style="font-weight: bold;">:done</span>
+<span style="color: #1f6fbf;">echo</span>.
+<span style="color: #1f6fbf;">pause</span>
 </pre>
 </div>
 </div>
@@ -293,40 +292,40 @@ pause
 <li><a id="org45cf340"></a>恢复.bat<br>
 <div class="outline-text-4" id="text-org45cf340">
 <div class="org-src-container">
-<pre class="src src-bat">@echo off
+<pre class="src src-bat">@<span style="color: #1f6fbf;">echo</span> off
 chcp 936 &gt;nul
-setlocal
-title 恢复 I:\temp
-set "GUIDNAME=temp.{645FF040-5081-101B-9F08-00AA002F954E}"
+<span style="color: #1f6fbf;">setlocal</span>
+<span style="color: #1f6fbf;">title</span> &#24674;&#22797; I:\temp
+<span style="color: #1f6fbf;">set</span> <span style="color: #965000;">"GUIDNAME=temp.{645FF040-5081-101B-9F08-00AA002F954E}"</span>
 
-echo ============================================
-echo   恢复 I:\temp  -^&gt;  取消隐藏伪装
-echo ============================================
-echo.
+<span style="color: #1f6fbf;">echo</span> ============================================
+<span style="color: #1f6fbf;">echo</span>   &#24674;&#22797; I:\temp  -^&gt;  &#21462;&#28040;&#38544;&#34255;&#20266;&#35013;
+<span style="color: #1f6fbf;">echo</span> ============================================
+<span style="color: #1f6fbf;">echo</span>.
 
-if not exist "I:\%GUIDNAME%\" (
-    if exist "I:\temp\" (
-        echo [提示] I:\temp 当前已是正常名称，无需恢复。
-    ) else (
-        echo [错误] 既未找到伪装目录，也未找到 I:\temp。
+<span style="color: #4250ef;">if</span> <span style="color: #4250ef;">not</span> <span style="color: #4250ef;">exist</span> <span style="color: #965000;">"I:\%GUIDNAME%\"</span> (
+    <span style="color: #4250ef;">if</span> <span style="color: #4250ef;">exist</span> <span style="color: #965000;">"I:\temp\"</span> (
+        <span style="color: #1f6fbf;">echo</span> [&#25552;&#31034;] I:\temp &#24403;&#21069;&#24050;&#26159;&#27491;&#24120;&#21517;&#31216;&#65292;&#26080;&#38656;&#24674;&#22797;&#12290;
+    ) <span style="color: #4250ef;">else</span> (
+        <span style="color: #1f6fbf;">echo</span> [&#38169;&#35823;] &#26082;&#26410;&#25214;&#21040;&#20266;&#35013;&#30446;&#24405;&#65292;&#20063;&#26410;&#25214;&#21040; I:\temp&#12290;
     )
-    goto :done
+    <span style="color: #4250ef;">goto</span> <span style="color: #765040;">:done</span>
 )
 
-echo 正在执行改名，请稍候...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Rename-Item -LiteralPath 'I:\%GUIDNAME%' -NewName 'temp' -ErrorAction Stop"
+<span style="color: #1f6fbf;">echo</span> &#27491;&#22312;&#25191;&#34892;&#25913;&#21517;&#65292;&#35831;&#31245;&#20505;...
+powershell -<span style="color: #805d00;">NoProfile</span> -<span style="color: #805d00;">ExecutionPolicy</span> Bypass -<span style="color: #805d00;">Command</span> <span style="color: #965000;">"Rename-Item -</span><span style="color: #965000;">LiteralPath</span><span style="color: #965000;"> 'I:\%GUIDNAME%' -</span><span style="color: #965000;">NewName</span><span style="color: #965000;"> 'temp' -</span><span style="color: #965000;">ErrorAction</span><span style="color: #965000;"> Stop"</span>
 
-if exist "I:\temp\" (
-    echo.
-    echo [成功] 已恢复为 I:\temp
-) else (
-    echo.
-    echo [失败] 恢复未成功，可能有程序正在占用该目录。
+<span style="color: #4250ef;">if</span> <span style="color: #4250ef;">exist</span> <span style="color: #965000;">"I:\temp\"</span> (
+    <span style="color: #1f6fbf;">echo</span>.
+    <span style="color: #1f6fbf;">echo</span> [&#25104;&#21151;] &#24050;&#24674;&#22797;&#20026; I:\temp
+) <span style="color: #4250ef;">else</span> (
+    <span style="color: #1f6fbf;">echo</span>.
+    <span style="color: #1f6fbf;">echo</span> [&#22833;&#36133;] &#24674;&#22797;&#26410;&#25104;&#21151;&#65292;&#21487;&#33021;&#26377;&#31243;&#24207;&#27491;&#22312;&#21344;&#29992;&#35813;&#30446;&#24405;&#12290;
 )
 
-:done
-echo.
-pause
+<span style="font-weight: bold;">:done</span>
+<span style="color: #1f6fbf;">echo</span>.
+<span style="color: #1f6fbf;">pause</span>
 </pre>
 </div>
 </div>
@@ -522,7 +521,7 @@ pause
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-17-048/Monday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

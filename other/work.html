@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>工作相关的一些常用计算公式</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 <script>
   window.MathJax = {
     tex: {
@@ -99,7 +98,7 @@
 <p>
 钢材热膨胀计算公式为：
 </p>
-<pre class="example" id="orgb78dfa2">
+<pre class="example" id="org8023da6">
 ΔL = L × α × ΔT
 </pre>
 <p>
@@ -125,7 +124,7 @@ L为钢材原始长度(单位：毫米).
 <p>
 将数值代入公式可得：
 </p>
-<pre class="example" id="orge5c2ba4">
+<pre class="example" id="org87204f9">
 ΔL = 20000 × 12 × 10⁻⁶ × 80 = 19.2（毫米）
 </pre>
 
@@ -159,7 +158,7 @@ L为钢材原始长度(单位：毫米).
 <p>
 在实际工程里，对于普通用途的钢丝绳，可借助经验公式对其拉断力进行估算:
 </p>
-<pre class="example" id="org9516641">
+<pre class="example" id="orgb6f8ab3">
 公式: T = 0.05 × d² / 安全系数
 </pre>
 <p>
@@ -172,13 +171,13 @@ L为钢材原始长度(单位：毫米).
 <li>此公式简单易用，不过仅适用于粗略估算，不能用于精确计算.</li>
 </ul>
 </div>
-<div id="outline-container-org2e350c2" class="outline-4">
-<h4 id="org2e350c2"><span class="section-number-4">2.1.1.</span> 示例计算</h4>
+<div id="outline-container-org09f218b" class="outline-4">
+<h4 id="org09f218b"><span class="section-number-4">2.1.1.</span> 示例计算</h4>
 <div class="outline-text-4" id="text-2-1-1">
 <p>
 假设有一根钢丝绳，直径 d = 20mm, 试计算其拉断力和拉断吨数.
 </p>
-<pre class="example" id="org2632209">
+<pre class="example" id="orgd259a88">
 T = 0.05 × d² = 0.05 × 20²  = 20T
 最后除以安全系数取值4
 T = 20 / 4 = 5(吨)
@@ -192,7 +191,7 @@ T = 20 / 4 = 5(吨)
 <p>
 精确计算时，要考虑钢丝绳的结构、钢丝强度等因素.
 </p>
-<pre class="example" id="orgf35b11e">
+<pre class="example" id="org32d7a3f">
 公式: Fb = K × π/4 × d² × σb
 </pre>
 <p>
@@ -212,7 +211,7 @@ T = 20 / 4 = 5(吨)
 <p>
 若要把拉断力 Fb (单位：N) 转换为拉断吨数 T (单位：吨), 可使用以下公式:
 </p>
-<pre class="example" id="org25135e1">
+<pre class="example" id="org92e99c6">
 公式: T = Fb / (g × 1000)
 </pre>
 <p>
@@ -223,13 +222,13 @@ T = 20 / 4 = 5(吨)
 </ul>
 </div>
 </div>
-<div id="outline-container-org09f218b" class="outline-4">
-<h4 id="org09f218b"><span class="section-number-4">2.2.2.</span> 示例计算</h4>
+<div id="outline-container-orgf5cf155" class="outline-4">
+<h4 id="orgf5cf155"><span class="section-number-4">2.2.2.</span> 示例计算</h4>
 <div class="outline-text-4" id="text-2-2-2">
 <p>
 假设有一根 6×19 结构的钢丝绳，直径 d = 20mm, 钢丝抗拉强度 σb = 1770MPa, 试计算其拉断力和拉断吨数.
 </p>
-<pre class="example" id="orgfff0edf">
+<pre class="example" id="orgfd07ae1">
 首先确定破断拉力换算系数 K = 0.85.
 然后依据精确计算公式算出拉断力 Fb:
 Fb = K × π/4 × d² × σb = 0.85 × π/4 × 20² × 1770 ≈ 472263N
@@ -256,7 +255,7 @@ T = 48.2/4 ≈ 12T
 <p>
 用 “直径×sin(180°/等分数)” 来平分圆的原理基于圆的内接正多边形的性质以及三角函数的定义.
 </p>
-<pre class="example" id="org700a356">
+<pre class="example" id="org20dea61">
 直径 × sin(180°/等分数)
 </pre>
 
@@ -275,7 +274,7 @@ T = 48.2/4 ≈ 12T
 过圆心作等腰三角形底边的垂线,这条垂线将等腰三角形分成两个直角三角形,顶角被平分.
 在其中一个直角三角形中,sin(180°/n)就是底边的一半与外接圆半径（即圆的半径，直径的一半）的比值.
 </p>
-<pre class="example" id="org4f67b28">
+<pre class="example" id="org26b19c1">
 正n边形边长一半/半径 = (sin180°/等分数)
 正n边形边长 = 2 * 半径 * (sin180°/等分数)
 </pre>
@@ -440,8 +439,8 @@ T = 48.2/4 ≈ 12T
 <li>练习参数系列的延伸计算(如扩展到0.1-100范围)</li>
 <li>参考标准文档:
 <ul class="org-ul">
-<li>ISO 3:1973 <a id="org5188fd6"></a></li>
-<li>GB/T 321-2005 <a id="org51374ca"></a></li>
+<li>ISO 3:1973 <a id="org51374ca"></a></li>
+<li>GB/T 321-2005 <a id="org46eef71"></a></li>
 </ul></li>
 </ul>
 <p>
@@ -457,7 +456,7 @@ T = 48.2/4 ≈ 12T
 <p>
 已知弦长 L=330mm，拱高 H=10mm，可通过直角三角形勾股定理直接计算直径，步骤如下：
 </p>
-<pre class="example" id="orge9ed088">
+<pre class="example" id="org167b63d">
 核心公式推导：
 弦长的一半（L/2）、半径与拱高的差值（r - H）、半径（r）构成直角三角形，
 满足 (L/2)² + (r - H)² = r²。
@@ -594,7 +593,7 @@ h = v₀ t + (1/2) g t²
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-04-03-093/Thursday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

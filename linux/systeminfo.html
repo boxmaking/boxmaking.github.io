@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>linux系统信息查询教程</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -89,7 +88,7 @@
 neofetch可以显示很酷的带图片的信息
 多用于分享使用
 </p>
-<pre class="example" id="org525b49d">
+<pre class="example" id="org5291961">
 
        _,met$$$$$gg.        pengshao@ps-debian 
     ,g$$$$$$$$$$$$$$$P.     ------------------ 
@@ -189,8 +188,8 @@ cat /proc/version
 使用 lscpu 命令或与它相近的 lshw 命令查看 CPU 的详细信息：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$lscpu
-$lshw -C cpu
+<pre class="src src-sh">$<span style="color: #1477b2;">lscpu</span>
+$<span style="color: #1477b2;">lshw</span> -C cpu
 </pre>
 </div>
 
@@ -204,7 +203,7 @@ $lshw -C cpu
 lshw -C cpu |grep-i product
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$sudo lshw -C cpu | grep -i product
+<pre class="src src-shell">$<span style="color: #1477b2;">sudo</span> lshw -C cpu | grep -i product
 product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 </pre>
 </div></li>
@@ -216,14 +215,14 @@ product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 仅查看 CPU 的速度（兆赫兹）:
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$lscpu|grep-i mhz
+<pre class="src src-sh">$<span style="color: #1477b2;">lscpu</span>|grep-i mhz
 </pre>
 </div>
 <p>
 或其 BogoMips 额定功率:
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$lscpu|grep-i bogo
+<pre class="src src-sh">$<span style="color: #1477b2;">lscpu</span>|grep-i bogo
 </pre>
 </div></li>
 
@@ -249,7 +248,7 @@ product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 <h3 id="orgd72cf6f"><span class="section-number-3">5.1.</span> 查看内存使用情况</h3>
 <div class="outline-text-3" id="text-5-1">
 <div class="org-src-container">
-<pre class="src src-sh">$free -m -h
+<pre class="src src-sh">$<span style="color: #1477b2;">free</span> -m -h
 </pre>
 </div>
 <p>
@@ -265,7 +264,7 @@ product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 使用 dmidecode 命令列出每根内存条和其容量：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$dmidecode -t memory | grep-i size
+<pre class="src src-sh">$<span style="color: #1477b2;">dmidecode</span> -t memory | grep-i size
 </pre>
 </div></li>
 
@@ -273,7 +272,7 @@ product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 使用以下命令获取系统内存更多的信息，包括类型、容量、速度和电压：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$lshw -short -C memory
+<pre class="src src-sh">$<span style="color: #1477b2;">lshw</span> -short -C memory
 </pre>
 </div></li>
 
@@ -281,7 +280,7 @@ product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 你肯定想知道的一件事是你的计算机可以安装的最大内存：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$dmidecode -t memory | grep-i max
+<pre class="src src-sh">$<span style="color: #1477b2;">dmidecode</span> -t memory | grep-i max
 </pre>
 </div></li>
 
@@ -289,7 +288,7 @@ product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 现在检查一下计算机是否有空闲的插槽可以插入额外的内存条。你可以通过使用命令在不打开计算机机箱的情况下就做到：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$lshw -short -C memory | grep-i empty
+<pre class="src src-sh">$<span style="color: #1477b2;">lshw</span> -short -C memory | grep-i empty
 </pre>
 </div>
 <p>
@@ -307,7 +306,7 @@ product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 使用 lspci 列出所有设备信息然后过滤出你想要的显卡设备信息:
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$lspci | grep -i vga
+<pre class="src src-sh">$<span style="color: #1477b2;">lspci</span> | grep -i vga
 </pre>
 </div></li>
 
@@ -315,7 +314,7 @@ product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 视频控制器的设备号输出信息通常如下：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$00:02.0 VGA compatible controller:IntelCorporation82Q35ExpressIntegratedGraphicsController(rev 02)
+<pre class="src src-sh">$<span style="color: #1477b2;">00</span>:02.0 VGA compatible controller:IntelCorporation82Q35ExpressIntegratedGraphicsController(rev 02)
 </pre>
 </div></li>
 
@@ -323,7 +322,7 @@ product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 现在再加上视频设备号重新运行 lspci 命令：
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$lspci -v -s 00:02.0
+<pre class="src src-sh">$<span style="color: #1477b2;">lspci</span> -v -s 00:02.0
 </pre>
 </div></li>
 
@@ -332,10 +331,10 @@ product: AMD Ryzen 3 2200G with Radeon Vega Graphics
 </p>
 <div class="org-src-container">
 <pre class="src src-sh">...
-Memory at f0100000 (32-bit, non-prefetchable)[size=512K]
-I/O ports at 1230[size=8]
-Memory at e0000000 (32-bit, prefetchable)[size=256M]
-Memory at f0000000 (32-bit, non-prefetchable)[size=1M]
+Memory at f0100000 (32-bit, non-prefetchable)[<span style="color: #1477b2;">size</span>=512K]
+I/O ports at 1230[<span style="color: #1477b2;">size</span>=8]
+Memory at e0000000 (32-bit, prefetchable)[<span style="color: #1477b2;">size</span>=256M]
+Memory at f0000000 (32-bit, non-prefetchable)[<span style="color: #1477b2;">size</span>=1M]
 ...
 </pre>
 </div></li>
@@ -350,8 +349,8 @@ Memory at f0000000 (32-bit, non-prefetchable)[size=1M]
 <h3 id="orgaebaa72"><span class="section-number-3">7.1.</span> ps -aux</h3>
 <div class="outline-text-3" id="text-7-1">
 <div class="org-src-container">
-<pre class="src src-sh">$ps -aux 
-$ps -ef
+<pre class="src src-sh">$<span style="color: #1477b2;">ps</span> -aux 
+$<span style="color: #1477b2;">ps</span> -ef
 </pre>
 </div>
 <p>
@@ -359,7 +358,7 @@ $ps -ef
 后面经常加入管道符号来
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$ps -aux | grep xfce
+<pre class="src src-sh">$<span style="color: #1477b2;">ps</span> -aux | grep xfce
 </pre>
 </div>
 </div>
@@ -376,7 +375,7 @@ $ps -ef
 可以杀死进程
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$kill -9 id 
+<pre class="src src-sh">$<span style="color: #1477b2;">kill</span> -9 id 
 </pre>
 </div></li>
 
@@ -384,7 +383,7 @@ $ps -ef
 全部杀死进程
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">$killall idname
+<pre class="src src-sh">$<span style="color: #1477b2;">killall</span> idname
 </pre>
 </div></li>
 </ol>
@@ -421,7 +420,7 @@ $ps -ef
 <h3 id="orgac49260"><span class="section-number-3">8.1.</span> 查看网卡硬件信息</h3>
 <div class="outline-text-3" id="text-8-1">
 <div class="org-src-container">
-<pre class="src src-sh">$lshw -C network
+<pre class="src src-sh">$<span style="color: #1477b2;">lshw</span> -C network
 </pre>
 </div>
 </div>
@@ -430,8 +429,8 @@ $ps -ef
 <h3 id="org6f6158a"><span class="section-number-3">8.2.</span> ifconfig</h3>
 <div class="outline-text-3" id="text-8-2">
 <div class="org-src-container">
-<pre class="src src-sh">$apt-get install net-tools
-$sudo ifconfig  # 现实当前激活的网络端口信息
+<pre class="src src-sh">$<span style="color: #1477b2;">apt</span>-get install net-tools
+$<span style="color: #1477b2;">sudo</span> ifconfig  <span style="color: #77604a;"># </span><span style="color: #77604a;">&#29616;&#23454;&#24403;&#21069;&#28608;&#27963;&#30340;&#32593;&#32476;&#31471;&#21475;&#20449;&#24687;</span>
 </pre>
 </div>
 </div>
@@ -565,9 +564,9 @@ $sudo ifconfig  # 现实当前激活的网络端口信息
 <h3 id="org4e56e2c"><span class="section-number-3">9.1.</span> 查看有多少个用户后</h3>
 <div class="outline-text-3" id="text-9-1">
 <div class="org-src-container">
-<pre class="src src-sh">cat /etc/passwd #查看passwd文件
-cut -d: -f1 /etc/passwd #查看所有用户名称
-cut -d: -f1 /etc/passwd | wc -l #用wc计算出有多少个用户
+<pre class="src src-sh">cat /etc/passwd <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26597;&#30475;passwd&#25991;&#20214;
+</span>cut -d: -f1 /etc/passwd <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26597;&#30475;&#25152;&#26377;&#29992;&#25143;&#21517;&#31216;
+</span>cut -d: -f1 /etc/passwd | wc -l <span style="color: #77604a;">#</span><span style="color: #77604a;">&#29992;wc&#35745;&#31639;&#20986;&#26377;&#22810;&#23569;&#20010;&#29992;&#25143;</span>
 </pre>
 </div>
 </div>
@@ -576,9 +575,9 @@ cut -d: -f1 /etc/passwd | wc -l #用wc计算出有多少个用户
 <h3 id="org39f7801"><span class="section-number-3">9.2.</span> 查看有多少个族群</h3>
 <div class="outline-text-3" id="text-9-2">
 <div class="org-src-container">
-<pre class="src src-sh">cat /etc/group #查看group文件
-cut -d: -f1 /etc/group #查看所有用户名称
-cut -d: -f1 /etc/group | wc -l #用wc计算出有多少个
+<pre class="src src-sh">cat /etc/group <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26597;&#30475;group&#25991;&#20214;
+</span>cut -d: -f1 /etc/group <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26597;&#30475;&#25152;&#26377;&#29992;&#25143;&#21517;&#31216;
+</span>cut -d: -f1 /etc/group | wc -l <span style="color: #77604a;">#</span><span style="color: #77604a;">&#29992;wc&#35745;&#31639;&#20986;&#26377;&#22810;&#23569;&#20010;</span>
 </pre>
 </div>
 </div>
@@ -645,40 +644,40 @@ lshw
 <h2 id="orgd7b6cd8"><span class="section-number-2">12.</span> 总结1</h2>
 <div class="outline-text-2" id="text-12">
 <div class="org-src-container">
-<pre class="src src-sh">uname -a # 查看内核/操作系统/CPU信息
-head -n 1 /etc/issue # 查看操作系统版本
-cat /proc/cpuinfo # 查看CPU信息
-hostname # 查看计算机名
-lspci -tv # 列出所有PCI设备
-lsusb -tv # 列出所有USB设备
-lsmod # 列出加载的内核模块
-env # 查看环境变量资源
-free -m # 查看内存使用量和交换区使用量
-df -h # 查看各分区使用情况
-du -sh &lt;目录名&gt; # 查看指定目录的大小
-grep MemTotal /proc/meminfo # 查看内存总量
-grep MemFree /proc/meminfo # 查看空闲内存量
-uptime # 查看系统运行时间、用户数、负载
-cat /proc/loadavg # 查看系统负载磁盘和分区
-mount | column -t # 查看挂接的分区状态
-fdisk -l # 查看所有分区
-swapon -s # 查看所有交换分区
-hdparm -i /dev/hda # 查看磁盘参数(仅适用于IDE设备)
-dmesg | grep IDE # 查看启动时IDE设备检测状况网络
-ifconfig # 查看所有网络接口的属性
-iptables -L # 查看防火墙设置
-route -n # 查看路由表
-netstat -lntp # 查看所有监听端口
-netstat -antp # 查看所有已经建立的连接
-netstat -s # 查看网络统计信息进程
-ps -ef # 查看所有进程
-top # 实时显示进程状态用户
-w # 查看活动用户
-id &lt;用户名&gt; # 查看指定用户信息
-last # 查看用户登录日志
-cut -d: -f1 /etc/passwd # 查看系统所有用户
-cut -d: -f1 /etc/group # 查看系统所有组
-rontab -l # 查看当前用户的计划任务服务
+<pre class="src src-sh">uname -a <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#20869;&#26680;/&#25805;&#20316;&#31995;&#32479;/CPU&#20449;&#24687;
+</span>head -n 1 /etc/issue <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#25805;&#20316;&#31995;&#32479;&#29256;&#26412;
+</span>cat /proc/cpuinfo <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;CPU&#20449;&#24687;
+</span>hostname <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#35745;&#31639;&#26426;&#21517;
+</span>lspci -tv <span style="color: #77604a;"># </span><span style="color: #77604a;">&#21015;&#20986;&#25152;&#26377;PCI&#35774;&#22791;
+</span>lsusb -tv <span style="color: #77604a;"># </span><span style="color: #77604a;">&#21015;&#20986;&#25152;&#26377;USB&#35774;&#22791;
+</span>lsmod <span style="color: #77604a;"># </span><span style="color: #77604a;">&#21015;&#20986;&#21152;&#36733;&#30340;&#20869;&#26680;&#27169;&#22359;
+</span>env <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#29615;&#22659;&#21464;&#37327;&#36164;&#28304;
+</span>free -m <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#20869;&#23384;&#20351;&#29992;&#37327;&#21644;&#20132;&#25442;&#21306;&#20351;&#29992;&#37327;
+</span>df -h <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#21508;&#20998;&#21306;&#20351;&#29992;&#24773;&#20917;
+</span>du -sh &lt;&#30446;&#24405;&#21517;&gt; <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#25351;&#23450;&#30446;&#24405;&#30340;&#22823;&#23567;
+</span>grep MemTotal /proc/meminfo <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#20869;&#23384;&#24635;&#37327;
+</span>grep MemFree /proc/meminfo <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#31354;&#38386;&#20869;&#23384;&#37327;
+</span>uptime <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#31995;&#32479;&#36816;&#34892;&#26102;&#38388;&#12289;&#29992;&#25143;&#25968;&#12289;&#36127;&#36733;
+</span>cat /proc/loadavg <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#31995;&#32479;&#36127;&#36733;&#30913;&#30424;&#21644;&#20998;&#21306;
+</span>mount | column -t <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#25346;&#25509;&#30340;&#20998;&#21306;&#29366;&#24577;
+</span>fdisk -l <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#25152;&#26377;&#20998;&#21306;
+</span>swapon -s <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#25152;&#26377;&#20132;&#25442;&#20998;&#21306;
+</span>hdparm -i /dev/hda <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#30913;&#30424;&#21442;&#25968;(&#20165;&#36866;&#29992;&#20110;IDE&#35774;&#22791;)
+</span>dmesg | grep IDE <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#21551;&#21160;&#26102;IDE&#35774;&#22791;&#26816;&#27979;&#29366;&#20917;&#32593;&#32476;
+</span>ifconfig <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#25152;&#26377;&#32593;&#32476;&#25509;&#21475;&#30340;&#23646;&#24615;
+</span>iptables -L <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#38450;&#28779;&#22681;&#35774;&#32622;
+</span>route -n <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#36335;&#30001;&#34920;
+</span>netstat -lntp <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#25152;&#26377;&#30417;&#21548;&#31471;&#21475;
+</span>netstat -antp <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#25152;&#26377;&#24050;&#32463;&#24314;&#31435;&#30340;&#36830;&#25509;
+</span>netstat -s <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#32593;&#32476;&#32479;&#35745;&#20449;&#24687;&#36827;&#31243;
+</span>ps -ef <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#25152;&#26377;&#36827;&#31243;
+</span>top <span style="color: #77604a;"># </span><span style="color: #77604a;">&#23454;&#26102;&#26174;&#31034;&#36827;&#31243;&#29366;&#24577;&#29992;&#25143;
+</span>w <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#27963;&#21160;&#29992;&#25143;
+</span>id &lt;&#29992;&#25143;&#21517;&gt; <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#25351;&#23450;&#29992;&#25143;&#20449;&#24687;
+</span>last <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#29992;&#25143;&#30331;&#24405;&#26085;&#24535;
+</span>cut -d: -f1 /etc/passwd <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#31995;&#32479;&#25152;&#26377;&#29992;&#25143;
+</span>cut -d: -f1 /etc/group <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#31995;&#32479;&#25152;&#26377;&#32452;
+</span>rontab -l <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;&#24403;&#21069;&#29992;&#25143;&#30340;&#35745;&#21010;&#20219;&#21153;&#26381;&#21153;</span>
 </pre>
 </div>
 </div>
@@ -687,28 +686,28 @@ rontab -l # 查看当前用户的计划任务服务
 <h2 id="orgc6a195c"><span class="section-number-2">13.</span> 总结2</h2>
 <div class="outline-text-2" id="text-13">
 <div class="org-src-container">
-<pre class="src src-sh">inxi -Fxz 或 hwinfo --short 或 lshw  -short #显示所有硬件信息	
-lscpu 或 lshw -C cpu  #CPU 信息
-lshw -C cpu | grep -i capabilities #  显示 CPU 功能（例如 PAE、SSE2）	
-lshw -C cpu | grep -i width  #报告 CPU 位数
-dmidecode -t memory | grep -i size 或 lshw -short -C memory  #  显示当前内存大小和配置
-dmidecode -t memory | grep -i max # 显示硬件支持的最大内存	
-lshw -short -C memory | grep -i empty #（输出为空表示没有可用插确定是否有空闲内存插槽槽）
-lspci | grep -i vga 然后指定设备号再次使用；    # 确定显卡内存数量	
-例如：lspci -v -s 00:02.0 显卡内存数量就是 prefetchable 的值
-free -m 或 top  #显示当前内存使用情况
-lshw -short -C disk  #列出磁盘驱动器
-hdparm -i /dev/sda（需要的话替换掉 sda）  #显示指定磁盘驱动器的详细信息
-lsblk（简单） 或 fdisk -l（详细）  #列出磁盘和分区信息
-blkid  #列出分区 ID（UUID）	  
-df -m  # 列出已挂载文件系统挂载点以及已用和可用空间
-lsusb # 列出 USB 设备
-lspci # 列出 PCI 设备
-lshw -C network # 显示网卡详细信息
-ifconfig -a 或 ip link show 或 netstat -i # 显示网络接口
-ip route | column -t 或 netstat -r # 显示路由表
-dmidecode -t bios # 显示 UEFI/BIOS 信息
-uname -a  #显示内核版本网络主机名等
+<pre class="src src-sh">inxi -Fxz &#25110; hwinfo --short &#25110; lshw  -short <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26174;&#31034;&#25152;&#26377;&#30828;&#20214;&#20449;&#24687;   
+</span>lscpu &#25110; lshw -C cpu  <span style="color: #77604a;">#</span><span style="color: #77604a;">CPU &#20449;&#24687;
+</span>lshw -C cpu | grep -i capabilities <span style="color: #77604a;">#  </span><span style="color: #77604a;">&#26174;&#31034; CPU &#21151;&#33021;&#65288;&#20363;&#22914; PAE&#12289;SSE2&#65289;    
+</span>lshw -C cpu | grep -i width  <span style="color: #77604a;">#</span><span style="color: #77604a;">&#25253;&#21578; CPU &#20301;&#25968;
+</span>dmidecode -t memory | grep -i size &#25110; lshw -short -C memory  <span style="color: #77604a;">#  </span><span style="color: #77604a;">&#26174;&#31034;&#24403;&#21069;&#20869;&#23384;&#22823;&#23567;&#21644;&#37197;&#32622;
+</span>dmidecode -t memory | grep -i max <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26174;&#31034;&#30828;&#20214;&#25903;&#25345;&#30340;&#26368;&#22823;&#20869;&#23384; 
+</span>lshw -short -C memory | grep -i empty <span style="color: #77604a;">#</span><span style="color: #77604a;">&#65288;&#36755;&#20986;&#20026;&#31354;&#34920;&#31034;&#27809;&#26377;&#21487;&#29992;&#25554;&#30830;&#23450;&#26159;&#21542;&#26377;&#31354;&#38386;&#20869;&#23384;&#25554;&#27133;&#27133;&#65289;
+</span>lspci | grep -i vga &#28982;&#21518;&#25351;&#23450;&#35774;&#22791;&#21495;&#20877;&#27425;&#20351;&#29992;&#65307;    <span style="color: #77604a;"># </span><span style="color: #77604a;">&#30830;&#23450;&#26174;&#21345;&#20869;&#23384;&#25968;&#37327;      
+</span>&#20363;&#22914;&#65306;lspci -v -s 00:02.0 &#26174;&#21345;&#20869;&#23384;&#25968;&#37327;&#23601;&#26159; prefetchable &#30340;&#20540;
+free -m &#25110; top  <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26174;&#31034;&#24403;&#21069;&#20869;&#23384;&#20351;&#29992;&#24773;&#20917;
+</span>lshw -short -C disk  <span style="color: #77604a;">#</span><span style="color: #77604a;">&#21015;&#20986;&#30913;&#30424;&#39537;&#21160;&#22120;
+</span>hdparm -i /dev/sda&#65288;&#38656;&#35201;&#30340;&#35805;&#26367;&#25442;&#25481; sda&#65289;  <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26174;&#31034;&#25351;&#23450;&#30913;&#30424;&#39537;&#21160;&#22120;&#30340;&#35814;&#32454;&#20449;&#24687;
+</span>lsblk&#65288;&#31616;&#21333;&#65289; &#25110; fdisk -l&#65288;&#35814;&#32454;&#65289;  <span style="color: #77604a;">#</span><span style="color: #77604a;">&#21015;&#20986;&#30913;&#30424;&#21644;&#20998;&#21306;&#20449;&#24687;
+</span>blkid  <span style="color: #77604a;">#</span><span style="color: #77604a;">&#21015;&#20986;&#20998;&#21306; ID&#65288;UUID&#65289;     
+</span>df -m  <span style="color: #77604a;"># </span><span style="color: #77604a;">&#21015;&#20986;&#24050;&#25346;&#36733;&#25991;&#20214;&#31995;&#32479;&#25346;&#36733;&#28857;&#20197;&#21450;&#24050;&#29992;&#21644;&#21487;&#29992;&#31354;&#38388;
+</span>lsusb <span style="color: #77604a;"># </span><span style="color: #77604a;">&#21015;&#20986; USB &#35774;&#22791;
+</span>lspci <span style="color: #77604a;"># </span><span style="color: #77604a;">&#21015;&#20986; PCI &#35774;&#22791;
+</span>lshw -C network <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26174;&#31034;&#32593;&#21345;&#35814;&#32454;&#20449;&#24687;
+</span>ifconfig -a &#25110; ip link show &#25110; netstat -i <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26174;&#31034;&#32593;&#32476;&#25509;&#21475;
+</span>ip route | column -t &#25110; netstat -r <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26174;&#31034;&#36335;&#30001;&#34920;
+</span>dmidecode -t bios <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26174;&#31034; UEFI/BIOS &#20449;&#24687;
+</span>uname -a  <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26174;&#31034;&#20869;&#26680;&#29256;&#26412;&#32593;&#32476;&#20027;&#26426;&#21517;&#31561;</span>
 </pre>
 </div>
 </div>
@@ -717,7 +716,7 @@ uname -a  #显示内核版本网络主机名等
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2020-04-22-113/Wednesday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

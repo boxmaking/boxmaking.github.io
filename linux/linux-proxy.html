@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>linux的代理设置</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -36,7 +35,7 @@
 <h2 id="orgae83389"><span class="section-number-2">1.</span> 在终端中直接运行命令</h2>
 <div class="outline-text-2" id="text-1">
 <div class="org-src-container">
-<pre class="src src-sh">export http_proxy=http://proxyAddress:port 
+<pre class="src src-sh"><span style="color: #1f6fbf;">export</span> <span style="color: #1477b2;">http_proxy</span>=http://proxyAddress:port 
 </pre>
 </div>
 
@@ -49,7 +48,7 @@
 如果你用的是ss代理，在当前终端运行以下命令，那么wget curl 这类网络命令都会经过ss代理
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">export ALL_PROXY=socks5://127.0.0.1:1080
+<pre class="src src-shell"><span style="color: #1f6fbf;">export</span> <span style="color: #1477b2;">ALL_PROXY</span>=socks5://127.0.0.1:1080
 </pre>
 </div>
 </div>
@@ -63,8 +62,8 @@
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">export http_proxy="http://localhost:port"
-export https_proxy="http://localhost:port"
+<pre class="src src-sh"><span style="color: #1f6fbf;">export</span> <span style="color: #1477b2;">http_proxy</span>=<span style="color: #965000;">"http://localhost:port"</span>
+<span style="color: #1f6fbf;">export</span> <span style="color: #1477b2;">https_proxy</span>=<span style="color: #965000;">"http://localhost:port"</span>
 </pre>
 </div></li>
 
@@ -73,8 +72,8 @@ export https_proxy="http://localhost:port"
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">export http_proxy="socks5://127.0.0.1:1080"
-export https_proxy="socks5://127.0.0.1:1080"
+<pre class="src src-sh"><span style="color: #1f6fbf;">export</span> <span style="color: #1477b2;">http_proxy</span>=<span style="color: #965000;">"socks5://127.0.0.1:1080"</span>
+<span style="color: #1f6fbf;">export</span> <span style="color: #1477b2;">https_proxy</span>=<span style="color: #965000;">"socks5://127.0.0.1:1080"</span>
 </pre>
 </div></li>
 
@@ -83,7 +82,7 @@ export https_proxy="socks5://127.0.0.1:1080"
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">export ALL_PROXY=socks5://127.0.0.1:1080
+<pre class="src src-sh"><span style="color: #1f6fbf;">export</span> <span style="color: #1477b2;">ALL_PROXY</span>=socks5://127.0.0.1:1080
 </pre>
 </div>
 
@@ -96,7 +95,7 @@ localhost就是一个域名，域名默认指向 127.0.0.1，两者是一样的�
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">source ~/.bashrc
+<pre class="src src-sh"><span style="color: #1f6fbf;">source</span> ~/.bashrc
 </pre>
 </div>
 
@@ -109,9 +108,9 @@ localhost就是一个域名，域名默认指向 127.0.0.1，两者是一样的�
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">alias setproxy="export ALL_PROXY=socks5://127.0.0.1:1080"
-alias unsetproxy="unset ALL_PROXY"
-alias ip="curl -i http://ip.cn"
+<pre class="src src-sh"><span style="color: #1f6fbf;">alias</span> <span style="color: #1477b2;">setproxy</span>=<span style="color: #965000;">"export ALL_PROXY=socks5://127.0.0.1:1080"</span>
+<span style="color: #1f6fbf;">alias</span> <span style="color: #1477b2;">unsetproxy</span>=<span style="color: #965000;">"unset ALL_PROXY"</span>
+<span style="color: #1f6fbf;">alias</span> <span style="color: #1477b2;">ip</span>=<span style="color: #965000;">"curl -i http://ip.cn"</span>
 </pre>
 </div></li>
 </ul>
@@ -132,7 +131,7 @@ apt的代理设置
 在文件末尾加入下面这行
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">Acquire::http::Proxy "http://proxyAddress:port"
+<pre class="src src-sh">Acquire::http::Proxy <span style="color: #965000;">"http://proxyAddress:port"</span>
 </pre>
 </div>
 <p>
@@ -150,7 +149,7 @@ apt的代理设置
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

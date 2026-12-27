@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>VirtualBox Debian12 虚拟机流量走 Windows 主机 WireGuard 完整教程</title>
@@ -12,8 +12,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 <script>
   window.MathJax = {
     tex: {
@@ -242,9 +241,9 @@ C:\Program Files\WireGuard\Data\Configurations\
 <h2 id="org222e097">方案A：NAT模式 + WireGuard全局隧道【简单，优先测试】</h2>
 <div class="outline-text-2" id="text-org222e097">
 </div>
-<div id="outline-container-org770cad7" class="outline-3">
-<h3 id="org770cad7">适用场景</h3>
-<div class="outline-text-3" id="text-org770cad7">
+<div id="outline-container-orgaeba6b6" class="outline-3">
+<h3 id="orgaeba6b6">适用场景</h3>
+<div class="outline-text-3" id="text-orgaeba6b6">
 <p>
 愿意让 Windows 宿主机本身也全部走 WireGuard，虚拟机跟随主机路由一起进隧道，部署最简单。
 </p>
@@ -288,10 +287,10 @@ C:\Program Files\WireGuard\Data\Configurations\
 <li>Debian 内部测试命令</li>
 </ol>
 <div class="org-src-container">
-<pre class="src src-bash"># 查看IPv4出口公网IP
-curl -4 ifconfig.me
-# 查看IPv6出口公网IP（开启IPv6时使用）
-curl -6 ifconfig.me
+<pre class="src src-bash"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;IPv4&#20986;&#21475;&#20844;&#32593;IP
+</span>curl -4 ifconfig.me
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#26597;&#30475;IPv6&#20986;&#21475;&#20844;&#32593;IP&#65288;&#24320;&#21551;IPv6&#26102;&#20351;&#29992;&#65289;
+</span>curl -6 ifconfig.me
 </pre>
 </div>
 <p>
@@ -299,9 +298,9 @@ curl -6 ifconfig.me
 </p>
 </div>
 </div>
-<div id="outline-container-orgf85ad1c" class="outline-3">
-<h3 id="orgf85ad1c">优缺点</h3>
-<div class="outline-text-3" id="text-orgf85ad1c">
+<div id="outline-container-org67c9df7" class="outline-3">
+<h3 id="org67c9df7">优缺点</h3>
+<div class="outline-text-3" id="text-org67c9df7">
 <ul class="org-ul">
 <li>优点：零额外配置、不需要改Windows注册表、不需要配置Debian静态IP、上手最快</li>
 <li>缺点：宿主机所有程序全部走WireGuard，宿主机无法直连国内网络</li>
@@ -313,9 +312,9 @@ curl -6 ifconfig.me
 <h2 id="orgfc31d0c">方案B：Host-Only + Windows IP转发 + NAT【仅虚拟机走WG，宿主机正常上网】</h2>
 <div class="outline-text-2" id="text-orgfc31d0c">
 </div>
-<div id="outline-container-orgaeba6b6" class="outline-3">
-<h3 id="orgaeba6b6">适用场景</h3>
-<div class="outline-text-3" id="text-orgaeba6b6">
+<div id="outline-container-org2082a66" class="outline-3">
+<h3 id="org2082a66">适用场景</h3>
+<div class="outline-text-3" id="text-org2082a66">
 <p>
 宿主机保持原有上网路线，只有Debian虚拟机流量单独走WireGuard隧道，隔离度高。
 &gt; 这个方案 WireGuard 不能写 AllowedIPs = 0.0.0.0/0！
@@ -366,8 +365,8 @@ Debian12 默认使用 netplan，编辑yaml
 </p>
 <div class="org-src-container">
 <pre class="src src-bash">sudo netplan apply
-# 可选：适配WireGuard MTU
-ip link set enp0s3 mtu 1420
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#21487;&#36873;&#65306;&#36866;&#37197;WireGuard MTU
+</span>ip link set enp0s3 mtu 1420
 </pre>
 </div>
 </div>
@@ -425,9 +424,9 @@ curl -4 ifconfig.me
 </div>
 </div>
 </div>
-<div id="outline-container-org67c9df7" class="outline-3">
-<h3 id="org67c9df7">优缺点</h3>
-<div class="outline-text-3" id="text-org67c9df7">
+<div id="outline-container-org467aa8b" class="outline-3">
+<h3 id="org467aa8b">优缺点</h3>
+<div class="outline-text-3" id="text-org467aa8b">
 <ul class="org-ul">
 <li>优点：宿主机、虚拟机网络互相隔离，宿主机不受隧道影响</li>
 <li>缺点：配置繁琐、Windows NAT重启容易丢失、需要防火墙放行网段</li>
@@ -443,7 +442,7 @@ curl -4 ifconfig.me
 Debian 配置环境变量：
 </p>
 <div class="org-src-container">
-<pre class="src src-bash">export ALL_PROXY=socks5://192.168.56.1:1080
+<pre class="src src-bash"><span style="color: #1f6fbf;">export</span> <span style="color: #1477b2;">ALL_PROXY</span>=socks5://192.168.56.1:1080
 curl ifconfig.me
 </pre>
 </div>
@@ -518,7 +517,7 @@ curl ifconfig.me
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2026-10-21-294/Wednesday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

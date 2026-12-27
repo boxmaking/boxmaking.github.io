@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Org-mode Capture 完全指南</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -110,8 +109,8 @@
 <h3 id="org8a340ca"><span class="section-number-3">2.1.</span> 1. 启用 Capture 功能</h3>
 <div class="outline-text-3" id="text-2-1">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(require 'org-capture)  ; 确保加载模块
-(setq org-capture-templates nil)  ; 清空默认模板
+<pre class="src src-emacs-lisp">(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">org-capture</span>)  <span style="color: #77604a;">; </span><span style="color: #77604a;">&#30830;&#20445;&#21152;&#36733;&#27169;&#22359;
+</span>(<span style="color: #4250ef;">setq</span> org-capture-templates nil)  <span style="color: #77604a;">; </span><span style="color: #77604a;">&#28165;&#31354;&#40664;&#35748;&#27169;&#26495;</span>
 </pre>
 </div>
 </div>
@@ -120,7 +119,7 @@
 <h3 id="orgfeb28ca"><span class="section-number-3">2.2.</span> 2. 全局快捷键配置</h3>
 <div class="outline-text-3" id="text-2-2">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(global-set-key (kbd "C-c c") 'org-capture)  ; 推荐快捷键
+<pre class="src src-emacs-lisp">(global-set-key (kbd <span style="color: #965000;">"C-c c"</span>) 'org-capture)  <span style="color: #77604a;">; </span><span style="color: #77604a;">&#25512;&#33616;&#24555;&#25463;&#38190;</span>
 </pre>
 </div>
 </div>
@@ -134,9 +133,9 @@
 <h3 id="orgb0c69e0"><span class="section-number-3">3.1.</span> 基础模板语法</h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq org-capture-templates
-      '(("key" "Description" entry (file+headline "file.org" "Node")
-         "* %?\n %i\n %a")))
+<pre class="src src-emacs-lisp">(<span style="color: #4250ef;">setq</span> org-capture-templates
+      '((<span style="color: #965000;">"key"</span> <span style="color: #965000;">"Description"</span> entry (file+headline <span style="color: #965000;">"file.org"</span> <span style="color: #965000;">"Node"</span>)
+         <span style="color: #965000;">"* %?\n %i\n %a"</span>)))
 </pre>
 </div>
 </div>
@@ -195,8 +194,8 @@
 <h4 id="org24f57b5"><span class="section-number-4">3.3.1.</span> 通用任务模板</h4>
 <div class="outline-text-4" id="text-3-3-1">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">("t" "Todo" entry (file+headline "~/org/gtd.org" "Inbox")
-"* TODO %?\n %i\n %a\n SCHEDULED: %t")
+<pre class="src src-emacs-lisp">(<span style="color: #965000;">"t"</span> <span style="color: #965000;">"Todo"</span> entry (file+headline <span style="color: #965000;">"~/org/gtd.org"</span> <span style="color: #965000;">"Inbox"</span>)
+<span style="color: #965000;">"* TODO %?\n %i\n %a\n SCHEDULED: %t"</span>)
 </pre>
 </div>
 </div>
@@ -205,8 +204,8 @@
 <h4 id="orgc3dbdab"><span class="section-number-4">3.3.2.</span> 会议记录模板</h4>
 <div class="outline-text-4" id="text-3-3-2">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">("m" "Meeting" entry (file+headline "~/org/notes.org" "Meetings")
-"* %^{Meeting Title} %T\n%?\n** Attendees\n- \n** Action Items\n- ")
+<pre class="src src-emacs-lisp">(<span style="color: #965000;">"m"</span> <span style="color: #965000;">"Meeting"</span> entry (file+headline <span style="color: #965000;">"~/org/notes.org"</span> <span style="color: #965000;">"Meetings"</span>)
+<span style="color: #965000;">"* %^{Meeting Title} %T\n%?\n** Attendees\n- \n** Action Items\n- "</span>)
 </pre>
 </div>
 </div>
@@ -215,8 +214,8 @@
 <h4 id="orge14873b"><span class="section-number-4">3.3.3.</span> 快速笔记模板</h4>
 <div class="outline-text-4" id="text-3-3-3">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">("n" "Note" entry (file "~/org/notes.org")
-"* %^{Title}\n%T\n%?\n%i")
+<pre class="src src-emacs-lisp">(<span style="color: #965000;">"n"</span> <span style="color: #965000;">"Note"</span> entry (file <span style="color: #965000;">"~/org/notes.org"</span>)
+<span style="color: #965000;">"* %^{Title}\n%T\n%?\n%i"</span>)
 </pre>
 </div>
 </div>
@@ -231,8 +230,8 @@
 <h3 id="orge0a67ee"><span class="section-number-3">4.1.</span> 1. 动态路径选择</h3>
 <div class="outline-text-3" id="text-4-1">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">("p" "Project" entry (file+headline (org-capture-select-target) "Tasks")
-"* TODO %?\n %i")  ; 按 C-c C-c 选择目标文件
+<pre class="src src-emacs-lisp">(<span style="color: #965000;">"p"</span> <span style="color: #965000;">"Project"</span> entry (file+headline (org-capture-select-target) <span style="color: #965000;">"Tasks"</span>)
+<span style="color: #965000;">"* TODO %?\n %i"</span>)  <span style="color: #77604a;">; </span><span style="color: #77604a;">&#25353; C-c C-c &#36873;&#25321;&#30446;&#26631;&#25991;&#20214;</span>
 </pre>
 </div>
 </div>
@@ -241,8 +240,8 @@
 <h3 id="orgee51b0c"><span class="section-number-3">4.2.</span> 2. 自动添加标签</h3>
 <div class="outline-text-3" id="text-4-2">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">("c" "Code" entry (file+headline "~/org/tech.org" "Snippets")
-"* %? :code:\n#+BEGIN_SRC %^{Language}\n\n#+END_SRC")
+<pre class="src src-emacs-lisp">(<span style="color: #965000;">"c"</span> <span style="color: #965000;">"Code"</span> entry (file+headline <span style="color: #965000;">"~/org/tech.org"</span> <span style="color: #965000;">"Snippets"</span>)
+<span style="color: #965000;">"* %? :code:\n#+BEGIN_SRC %^{Language}\n\n#+END_SRC"</span>)
 </pre>
 </div>
 </div>
@@ -292,8 +291,8 @@
 <h3 id="org604b878"><span class="section-number-3">4.4.</span> 4. 附件支持</h3>
 <div class="outline-text-3" id="text-4-4">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">("a" "Attachment" entry (file "~/org/attachments.org")
-"* %^{Description}\n%T\n%i\n%(org-attach-attach)")
+<pre class="src src-emacs-lisp">(<span style="color: #965000;">"a"</span> <span style="color: #965000;">"Attachment"</span> entry (file <span style="color: #965000;">"~/org/attachments.org"</span>)
+<span style="color: #965000;">"* %^{Description}\n%T\n%i\n%(org-attach-attach)"</span>)
 </pre>
 </div>
 </div>
@@ -343,10 +342,10 @@
 <h3 id="orgcdd551e"><span class="section-number-3">5.2.</span> 2. 自动归档配置</h3>
 <div class="outline-text-3" id="text-5-2">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; 自动归档到每日笔记
-(setq org-capture-templates
-      '(("d" "Daily" entry (file+datetree "~/org/diary.org")
-        "* %?\n%T\n%i")))
+<pre class="src src-emacs-lisp"><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#33258;&#21160;&#24402;&#26723;&#21040;&#27599;&#26085;&#31508;&#35760;
+</span>(<span style="color: #4250ef;">setq</span> org-capture-templates
+      '((<span style="color: #965000;">"d"</span> <span style="color: #965000;">"Daily"</span> entry (file+datetree <span style="color: #965000;">"~/org/diary.org"</span>)
+        <span style="color: #965000;">"* %?\n%T\n%i"</span>)))
 </pre>
 </div>
 </div>
@@ -355,8 +354,8 @@
 <h3 id="org31c6035"><span class="section-number-3">5.3.</span> 3. 与 Agenda 集成</h3>
 <div class="outline-text-3" id="text-5-3">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; 自动刷新 Agenda 缓存
-(add-hook 'org-capture-after-finalize-hook 'org-agenda-redo-all)
+<pre class="src src-emacs-lisp"><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#33258;&#21160;&#21047;&#26032; Agenda &#32531;&#23384;
+</span>(add-hook 'org-capture-after-finalize-hook 'org-agenda-redo-all)
 </pre>
 </div>
 </div>
@@ -379,8 +378,8 @@
 <h3 id="orgfbfa178"><span class="section-number-3">6.2.</span> 问题2：时间戳格式异常</h3>
 <div class="outline-text-3" id="text-6-2">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq org-time-stamp-custom-formats  ; 自定义时间格式
-      '("&lt;%Y-%m-%d %a&gt;" . "&lt;%Y-%m-%d %a %H:%M&gt;"))
+<pre class="src src-emacs-lisp">(<span style="color: #4250ef;">setq</span> org-time-stamp-custom-formats  <span style="color: #77604a;">; </span><span style="color: #77604a;">&#33258;&#23450;&#20041;&#26102;&#38388;&#26684;&#24335;
+</span>      '(<span style="color: #965000;">"&lt;%Y-%m-%d %a&gt;"</span> . <span style="color: #965000;">"&lt;%Y-%m-%d %a %H:%M&gt;"</span>))
 </pre>
 </div>
 </div>
@@ -389,8 +388,8 @@
 <h3 id="org5ed78cf"><span class="section-number-3">6.3.</span> 问题3：中文乱码</h3>
 <div class="outline-text-3" id="text-6-3">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq org-capture-templates
-      '(("c" "中文模板" entry [...])))  ; 确保使用 utf-8 编码
+<pre class="src src-emacs-lisp">(<span style="color: #4250ef;">setq</span> org-capture-templates
+      '((<span style="color: #965000;">"c"</span> <span style="color: #965000;">"&#20013;&#25991;&#27169;&#26495;"</span> entry [...])))  <span style="color: #77604a;">; </span><span style="color: #77604a;">&#30830;&#20445;&#20351;&#29992; utf-8 &#32534;&#30721;</span>
 </pre>
 </div>
 </div>
@@ -404,13 +403,13 @@
 <h3 id="org2391b40"><span class="section-number-3">7.1.</span> 完整 GTD 工作流配置</h3>
 <div class="outline-text-3" id="text-7-1">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq org-capture-templates
-      '(("t" "待办事项" entry (file+headline "~/org/gtd.org" "Inbox")
-        "* TODO %?\n %i\n %a\n SCHEDULED: %t")
-        ("m" "会议记录" entry (file+headline "~/org/meetings.org" "Records")
-         "* %^{主题} %T\n%?\n** 参会人\n- \n** 决议事项\n- ")
-        ("j" "日记" entry (file+datetree "~/org/diary.org")
-         "* %?\n%T\n%i\n%U")))
+<pre class="src src-emacs-lisp">(<span style="color: #4250ef;">setq</span> org-capture-templates
+      '((<span style="color: #965000;">"t"</span> <span style="color: #965000;">"&#24453;&#21150;&#20107;&#39033;"</span> entry (file+headline <span style="color: #965000;">"~/org/gtd.org"</span> <span style="color: #965000;">"Inbox"</span>)
+        <span style="color: #965000;">"* TODO %?\n %i\n %a\n SCHEDULED: %t"</span>)
+        (<span style="color: #965000;">"m"</span> <span style="color: #965000;">"&#20250;&#35758;&#35760;&#24405;"</span> entry (file+headline <span style="color: #965000;">"~/org/meetings.org"</span> <span style="color: #965000;">"Records"</span>)
+         <span style="color: #965000;">"* %^{&#20027;&#39064;} %T\n%?\n** &#21442;&#20250;&#20154;\n- \n** &#20915;&#35758;&#20107;&#39033;\n- "</span>)
+        (<span style="color: #965000;">"j"</span> <span style="color: #965000;">"&#26085;&#35760;"</span> entry (file+datetree <span style="color: #965000;">"~/org/diary.org"</span>)
+         <span style="color: #965000;">"* %?\n%T\n%i\n%U"</span>)))
 </pre>
 </div>
 </div>
@@ -456,7 +455,7 @@
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-15/Saturday 23:36:42&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

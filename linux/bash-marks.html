@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>为bsah添加书签-实现目录快速跳转</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -54,37 +53,37 @@
 
 <div class="org-src-container">
 <pre class="src src-shell"><span class="linenr"> 1: </span>
-<span class="linenr"> 2: </span>export MARKPATH=$HOME/.marks
+<span class="linenr"> 2: </span><span style="color: #1f6fbf;">export</span> <span style="color: #1477b2;">MARKPATH</span>=$<span style="color: #1477b2;">HOME</span>/.marks
 <span class="linenr"> 3: </span>
-<span class="linenr"> 4: </span>#使用 jump 书签名 跳转到书签指向的目录;
-<span class="linenr"> 5: </span>function jump { 
-<span class="linenr"> 6: </span>    cd -P "$MARKPATH/$1" 2&gt;/dev/null || echo "No such mark: $1"
+<span class="linenr"> 4: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#20351;&#29992; jump &#20070;&#31614;&#21517; &#36339;&#36716;&#21040;&#20070;&#31614;&#25351;&#21521;&#30340;&#30446;&#24405;;
+<span class="linenr"> 5: </span></span><span style="color: #4250ef;">function</span> <span style="color: #065fff;">jump</span> { 
+<span class="linenr"> 6: </span>    <span style="color: #1f6fbf;">cd</span> -P <span style="color: #965000;">"$MARKPATH/$1"</span> 2&gt;/dev/null || <span style="color: #1f6fbf;">echo</span> <span style="color: #965000;">"No such mark: $1"</span>
 <span class="linenr"> 7: </span>}
 <span class="linenr"> 8: </span>
-<span class="linenr"> 9: </span>#使用 mark 书签名 将当前目录加为书签;
-<span class="linenr">10: </span>function mark { 
-<span class="linenr">11: </span>    mkdir -p "$MARKPATH"; ln -s "$(pwd)" "$MARKPATH/$1"
+<span class="linenr"> 9: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#20351;&#29992; mark &#20070;&#31614;&#21517; &#23558;&#24403;&#21069;&#30446;&#24405;&#21152;&#20026;&#20070;&#31614;;
+<span class="linenr">10: </span></span><span style="color: #4250ef;">function</span> <span style="color: #065fff;">mark</span> { 
+<span class="linenr">11: </span>    mkdir -p <span style="color: #965000;">"$MARKPATH"</span>; ln -s <span style="color: #965000;">"$(</span><span style="color: #1f6fbf;">pwd</span><span style="color: #965000;">)"</span> <span style="color: #965000;">"$MARKPATH/$1"</span>
 <span class="linenr">12: </span>}
 <span class="linenr">13: </span>
-<span class="linenr">14: </span>#使用 unmark 书签名 删除掉指定的书签.
-<span class="linenr">15: </span>function unmark { 
-<span class="linenr">16: </span>    rm -i "$MARKPATH/$1"
+<span class="linenr">14: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#20351;&#29992; unmark &#20070;&#31614;&#21517; &#21024;&#38500;&#25481;&#25351;&#23450;&#30340;&#20070;&#31614;.
+<span class="linenr">15: </span></span><span style="color: #4250ef;">function</span> <span style="color: #065fff;">unmark</span> { 
+<span class="linenr">16: </span>    rm -i <span style="color: #965000;">"$MARKPATH/$1"</span>
 <span class="linenr">17: </span>}
 <span class="linenr">18: </span>
-<span class="linenr">19: </span>#使用 marks 会列出所有的书签及其所指向的目录;
-<span class="linenr">20: </span>function marks {
-<span class="linenr">21: </span>    ls -l "$MARKPATH" | sed 's/  / /g' | cut -d' ' -f9- | sed 's/ -/\t-/g' &amp;&amp; echo
+<span class="linenr">19: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#20351;&#29992; marks &#20250;&#21015;&#20986;&#25152;&#26377;&#30340;&#20070;&#31614;&#21450;&#20854;&#25152;&#25351;&#21521;&#30340;&#30446;&#24405;;
+<span class="linenr">20: </span></span><span style="color: #4250ef;">function</span> <span style="color: #065fff;">marks</span> {
+<span class="linenr">21: </span>    ls -l <span style="color: #965000;">"$MARKPATH"</span> | sed <span style="color: #965000;">'s/  / /g'</span> | cut -d<span style="color: #965000;">' '</span> -f9- | sed <span style="color: #965000;">'s/ -/\t-/g'</span> &amp;&amp; <span style="color: #1f6fbf;">echo</span>
 <span class="linenr">22: </span>}
 <span class="linenr">23: </span>
-<span class="linenr">24: </span>#自动补全
-<span class="linenr">25: </span>_completemarks() {
-<span class="linenr">26: </span>    local curw=${COMP_WORDS[COMP_CWORD]}
-<span class="linenr">27: </span>    local wordlist=$(find $MARKPATH -type l -printf "%f\n")
-<span class="linenr">28: </span>    COMPREPLY=($(compgen -W '${wordlist[@]}' -- "$curw"))
-<span class="linenr">29: </span>    return 0
+<span class="linenr">24: </span><span style="color: #77604a;">#</span><span style="color: #77604a;">&#33258;&#21160;&#34917;&#20840;
+<span class="linenr">25: </span></span><span style="color: #065fff;">_completemarks</span>() {
+<span class="linenr">26: </span>    <span style="color: #1f6fbf;">local</span> <span style="color: #1477b2;">curw</span>=${<span style="color: #1477b2;">COMP_WORDS</span>[COMP_CWORD]}
+<span class="linenr">27: </span>    <span style="color: #1f6fbf;">local</span> <span style="color: #1477b2;">wordlist</span>=$(<span style="color: #1f6fbf;">find $MARKPATH -type l -printf "%f\n"</span>)
+<span class="linenr">28: </span>    <span style="color: #1477b2;">COMPREPLY</span>=($(<span style="color: #1f6fbf;">compgen -W '${wordlist[@]}' -- "$curw"</span>))
+<span class="linenr">29: </span>    <span style="color: #4250ef;">return</span> 0
 <span class="linenr">30: </span>}
 <span class="linenr">31: </span>
-<span class="linenr">32: </span>complete -F _completemarks jump unmark
+<span class="linenr">32: </span><span style="color: #1f6fbf;">complete</span> -F _completemarks jump unmark
 </pre>
 </div>
 
@@ -97,7 +96,7 @@
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-11/Tuesday 19:46:57&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

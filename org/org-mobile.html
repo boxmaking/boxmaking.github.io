@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>设置MobileOrg,让org如影随形</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -74,11 +73,11 @@ MobileOrg是iOS端管理Org文件的工具，支持WebDAV同步。本文档提�
 <h4 id="org4eb6797"><span class="section-number-4">2.2.1.</span> 文件目录设置</h4>
 <div class="outline-text-4" id="text-2-2-1">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; 设置主Org目录(需先创建目录)
-(setq org-directory "~/Documents/org/")
+<pre class="src src-emacs-lisp"><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#35774;&#32622;&#20027;Org&#30446;&#24405;(&#38656;&#20808;&#21019;&#24314;&#30446;&#24405;)
+</span>(<span style="color: #4250ef;">setq</span> org-directory <span style="color: #965000;">"~/Documents/org/"</span>)
 
-;; 移动端同步收件箱路径
-(setq org-mobile-inbox-for-pull "~/Documents/org/from-mobile.org")
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">&#31227;&#21160;&#31471;&#21516;&#27493;&#25910;&#20214;&#31665;&#36335;&#24452;
+</span>(<span style="color: #4250ef;">setq</span> org-mobile-inbox-for-pull <span style="color: #965000;">"~/Documents/org/from-mobile.org"</span>)
 </pre>
 </div>
 </div>
@@ -87,12 +86,12 @@ MobileOrg是iOS端管理Org文件的工具，支持WebDAV同步。本文档提�
 <h4 id="org72aee08"><span class="section-number-4">2.2.2.</span> WebDAV同步配置</h4>
 <div class="outline-text-4" id="text-2-2-2">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; WebDAV挂载点设置(MacOS示例)
-(setq org-mobile-directory "/Volumes/nakkaya.com/org/")
+<pre class="src src-emacs-lisp"><span style="color: #77604a;">;; </span><span style="color: #77604a;">WebDAV&#25346;&#36733;&#28857;&#35774;&#32622;(MacOS&#31034;&#20363;)
+</span>(<span style="color: #4250ef;">setq</span> org-mobile-directory <span style="color: #965000;">"/Volumes/nakkaya.com/org/"</span>)
 
-;; 或使用SCP同步(需自行实现钩子函数)
-;; (add-hook 'org-mobile-pre-push-hook 'my-scp-push)
-;; (add-hook 'org-mobile-post-pull-hook 'my-scp-pull)
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">&#25110;&#20351;&#29992;SCP&#21516;&#27493;(&#38656;&#33258;&#34892;&#23454;&#29616;&#38057;&#23376;&#20989;&#25968;)
+</span><span style="color: #77604a;">;; </span><span style="color: #77604a;">(add-hook 'org-mobile-pre-push-hook 'my-scp-push)
+</span><span style="color: #77604a;">;; </span><span style="color: #77604a;">(add-hook 'org-mobile-post-pull-hook 'my-scp-pull)</span>
 </pre>
 </div>
 </div>
@@ -102,8 +101,8 @@ MobileOrg是iOS端管理Org文件的工具，支持WebDAV同步。本文档提�
 <h3 id="orgaf436e3"><span class="section-number-3">2.3.</span> 同步文件配置</h3>
 <div class="outline-text-3" id="text-2-3">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; 指定需要同步的文件列表
-(setq org-mobile-files '("gtd.org" "notes.org"))
+<pre class="src src-emacs-lisp"><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#25351;&#23450;&#38656;&#35201;&#21516;&#27493;&#30340;&#25991;&#20214;&#21015;&#34920;
+</span>(<span style="color: #4250ef;">setq</span> org-mobile-files '(<span style="color: #965000;">"gtd.org"</span> <span style="color: #965000;">"notes.org"</span>))
 </pre>
 </div>
 </div>
@@ -112,12 +111,12 @@ MobileOrg是iOS端管理Org文件的工具，支持WebDAV同步。本文档提�
 <h3 id="org119e18c"><span class="section-number-3">2.4.</span> 属性抽屉处理</h3>
 <div class="outline-text-3" id="text-2-4">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; 禁用自动生成ID(注意可能影响子任务识别)
-(setq org-mobile-force-id-on-agenda-items nil)
+<pre class="src src-emacs-lisp"><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#31105;&#29992;&#33258;&#21160;&#29983;&#25104;ID(&#27880;&#24847;&#21487;&#33021;&#24433;&#21709;&#23376;&#20219;&#21153;&#35782;&#21035;)
+</span>(<span style="color: #4250ef;">setq</span> org-mobile-force-id-on-agenda-items nil)
 </pre>
 </div>
 
-<div class="WARNING" id="org05b197f">
+<div class="WARNING" id="org01d65cc">
 <p>
 警告：禁用属性抽屉后，具有相同标题的嵌套子任务可能无法正确识别！
 建议保留ID生成功能，除非文件结构简单无重复标题
@@ -134,14 +133,14 @@ MobileOrg是iOS端管理Org文件的工具，支持WebDAV同步。本文档提�
 <h4 id="orgd2ab9e8"><span class="section-number-4">2.5.1.</span> 自定义议程视图</h4>
 <div class="outline-text-4" id="text-2-5-1">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq org-agenda-custom-commands
-      '(("w" todo "TODO")
-        ("h" agenda "" ((org-agenda-show-all-dates nil)))
-        ("W" agenda "" ((org-agenda-ndays 21)
+<pre class="src src-emacs-lisp">(<span style="color: #4250ef;">setq</span> org-agenda-custom-commands
+      '((<span style="color: #965000;">"w"</span> todo <span style="color: #965000;">"TODO"</span>)
+        (<span style="color: #965000;">"h"</span> agenda <span style="color: #965000;">""</span> ((org-agenda-show-all-dates nil)))
+        (<span style="color: #965000;">"W"</span> agenda <span style="color: #965000;">""</span> ((org-agenda-ndays 21)
                         (org-agenda-show-all-dates nil)))
-        ("A" agenda ""
+        (<span style="color: #965000;">"A"</span> agenda <span style="color: #965000;">""</span>
          ((org-agenda-ndays 1)
-          (org-agenda-overriding-header "Today")))))
+          (org-agenda-overriding-header <span style="color: #965000;">"Today"</span>)))))
 </pre>
 </div>
 </div>
@@ -150,8 +149,8 @@ MobileOrg是iOS端管理Org文件的工具，支持WebDAV同步。本文档提�
 <h4 id="org3435f4b"><span class="section-number-4">2.5.2.</span> 优化显示设置</h4>
 <div class="outline-text-4" id="text-2-5-2">
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; 过滤空日期提升可读性
-(setq org-agenda-show-all-dates nil)
+<pre class="src src-emacs-lisp"><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#36807;&#28388;&#31354;&#26085;&#26399;&#25552;&#21319;&#21487;&#35835;&#24615;
+</span>(<span style="color: #4250ef;">setq</span> org-agenda-show-all-dates nil)
 </pre>
 </div>
 </div>
@@ -189,7 +188,7 @@ mkdir -p /Volumes/nakkaya.com/org/
 建议配合版本控制使用:
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">cd ~/Documents/org &amp;&amp; git init
+<pre class="src src-shell"><span style="color: #1f6fbf;">cd</span> ~/Documents/org &amp;&amp; git init
 </pre>
 </div></li>
 </ul>
@@ -210,7 +209,7 @@ mkdir -p /Volumes/nakkaya.com/org/
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-15/Saturday 21:57:15&gt;</p>
 <p class="author">&#20316;&#32773;: nakkayadotcom</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

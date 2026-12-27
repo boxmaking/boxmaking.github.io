@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>date-强大的日历相关命令</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -129,7 +128,7 @@ date命令的 &#x2013;date 参数
 <p>
 下面这段说明摘自 man date
 </p>
-<pre class="example" id="orgcbb25bc">
+<pre class="example" id="orgbe4af9e">
 DATE STRING
        The --date=STRING is a mostly free format human readable date string such as "Sun, 29 Feb 2004 16:21:42  -0800"
        or  "2004-02-29  16:21:42"  or even "next Thursday".  A date string may contain items indicating calendar date,
@@ -146,7 +145,7 @@ DATE STRING
 计算2018年11月22日再过60天是什么时候
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">date --date '2018-11-22 + 60 days' +'%Y-%m-%d'
+<pre class="src src-shell">date --date <span style="color: #965000;">'2018-11-22 + 60 days'</span> +<span style="color: #965000;">'%Y-%m-%d'</span>
 
 2019-01-21
 
@@ -156,7 +155,7 @@ DATE STRING
 计算2018年11月22日，前50天是什么时候
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">date --date '2018-11-22 - 50 days' +'%Y-%m-%d'
+<pre class="src src-shell">date --date <span style="color: #965000;">'2018-11-22 - 50 days'</span> +<span style="color: #965000;">'%Y-%m-%d'</span>
 
 2018-10-03
 
@@ -167,9 +166,9 @@ DATE STRING
 还可以加上时分秒
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">date --date '2018-11-22 01:02:03 HKT +12 days +12 hours +15 minutes'
+<pre class="src src-shell">date --date <span style="color: #965000;">'2018-11-22 01:02:03 HKT +12 days +12 hours +15 minutes'</span>
 
-2018年 12月 04日 星期二 13:17:03 HKT
+2018&#24180; 12&#26376; 04&#26085; &#26143;&#26399;&#20108; 13:17:03 HKT
 
 </pre>
 </div>
@@ -179,7 +178,7 @@ DATE STRING
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

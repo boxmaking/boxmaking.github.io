@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>emacs+stardict做一个单词本</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -125,88 +124,88 @@
 
 
 <div class="org-src-container">
-<pre class="src src-lisp"><span class="linenr"> 1: </span>;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-<span class="linenr"> 2: </span>;; -*- coding: utf-8; lexical-binding: t -*-
-<span class="linenr"> 3: </span>;;pengshao-translate.el emacs调用sdcv来翻译单词和英文短语
-<span class="linenr"> 4: </span>;;&lt;2025-03-12-071/Wednesday&gt;
-<span class="linenr"> 5: </span>;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-<span class="linenr"> 6: </span>
+<pre class="src src-lisp"><span class="linenr"> 1: </span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+<span class="linenr"> 2: </span></span><span style="color: #77604a;">;; </span><span style="color: #77604a;">-*- coding: utf-8; lexical-binding: t -*-
+<span class="linenr"> 3: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">pengshao-translate.el emacs&#35843;&#29992;sdcv&#26469;&#32763;&#35793;&#21333;&#35789;&#21644;&#33521;&#25991;&#30701;&#35821;
+<span class="linenr"> 4: </span></span><span style="color: #77604a;">;;</span><span style="color: #77604a;">&lt;2025-03-12-071/Wednesday&gt;
+<span class="linenr"> 5: </span></span><span style="color: #77604a;">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span><span style="color: #77604a;">
+<span class="linenr"> 6: </span></span>
 <span class="linenr"> 7: </span>
-<span class="linenr"> 8: </span>;; 设置单词本和短语本的 org 文件路径
-<span class="linenr"> 9: </span>
-<span class="linenr">10: </span>;; 定义文件路径
-<span class="linenr">11: </span>(defvar pengshao-english-file "~/personal_note/pengshao-english.org"
-<span class="linenr">12: </span>  "File path for storing English vocabulary.")
+<span class="linenr"> 8: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#35774;&#32622;&#21333;&#35789;&#26412;&#21644;&#30701;&#35821;&#26412;&#30340; org &#25991;&#20214;&#36335;&#24452;
+<span class="linenr"> 9: </span></span>
+<span class="linenr">10: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#23450;&#20041;&#25991;&#20214;&#36335;&#24452;
+<span class="linenr">11: </span></span>(<span style="color: #4250ef;">defvar</span> <span style="color: #1477b2;">pengshao-english-file</span> <span style="color: #965000;">"~/personal_note/pengshao-english.org"</span>
+<span class="linenr">12: </span>  <span style="color: #506fa0;">"File path for storing English vocabulary."</span>)
 <span class="linenr">13: </span>
-<span class="linenr">14: </span>;; 确保文件存在并初始化基本结构
-<span class="linenr">15: </span>(defun pengshao-english-init-file ()
-<span class="linenr">16: </span>  "Initialize the vocabulary org file if it doesn't exist."
-<span class="linenr">17: </span>  (unless (file-exists-p pengshao-english-file)
-<span class="linenr">18: </span>    (with-current-buffer (find-file-noselect pengshao-english-file)
-<span class="linenr">19: </span>      (insert "#+STARTUP: show2levels\n* word\n* line\n")
-<span class="linenr">20: </span>      (set-buffer-file-coding-system 'utf-8)  ; 明确指定 UTF-8 编码
-<span class="linenr">21: </span>      (save-buffer))))
+<span class="linenr">14: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#30830;&#20445;&#25991;&#20214;&#23384;&#22312;&#24182;&#21021;&#22987;&#21270;&#22522;&#26412;&#32467;&#26500;
+<span class="linenr">15: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao-english-init-file</span> ()
+<span class="linenr">16: </span>  <span style="color: #506fa0;">"Initialize the vocabulary org file if it doesn't exist."</span>
+<span class="linenr">17: </span>  (<span style="color: #4250ef;">unless</span> (file-exists-p pengshao-english-file)
+<span class="linenr">18: </span>    (<span style="color: #4250ef;">with-current-buffer</span> (find-file-noselect pengshao-english-file)
+<span class="linenr">19: </span>      (insert <span style="color: #965000;">"#+STARTUP: show2levels\n* word\n* line\n"</span>)
+<span class="linenr">20: </span>      (set-buffer-file-coding-system 'utf-8)  <span style="color: #77604a;">; &#26126;&#30830;&#25351;&#23450; UTF-8 &#32534;&#30721;
+<span class="linenr">21: </span></span>      (save-buffer))))
 <span class="linenr">22: </span>
-<span class="linenr">23: </span>;; 添加单个单词
-<span class="linenr">24: </span>(defun pengshao-english-add-word (word)
-<span class="linenr">25: </span>  "Add a single word to the vocabulary with its translation."
-<span class="linenr">26: </span>  (interactive "sEnter word to translate: ")
+<span class="linenr">23: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#28155;&#21152;&#21333;&#20010;&#21333;&#35789;
+<span class="linenr">24: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao-english-add-word</span> (word)
+<span class="linenr">25: </span>  <span style="color: #506fa0;">"Add a single word to the vocabulary with its translation."</span>
+<span class="linenr">26: </span>  (interactive <span style="color: #965000;">"sEnter word to translate: "</span>)
 <span class="linenr">27: </span>  (pengshao-english-init-file)
-<span class="linenr">28: </span>  (let* ((translation (shell-command-to-string 
-<span class="linenr">29: </span>                       (format "sdcv -n --utf8-output %s " 
+<span class="linenr">28: </span>  (<span style="color: #4250ef;">let*</span> ((translation (shell-command-to-string 
+<span class="linenr">29: </span>                       (format <span style="color: #965000;">"sdcv -n --utf8-output %s "</span> 
 <span class="linenr">30: </span>                               (shell-quote-argument word))))
-<span class="linenr">31: </span>         (current-date (format-time-string "%Y-%m-%d")))
-<span class="linenr">32: </span>    (with-current-buffer (find-file-noselect pengshao-english-file)
-<span class="linenr">33: </span>      (set-buffer-file-coding-system 'utf-8)  ; 确保缓冲区使用 UTF-8
-<span class="linenr">34: </span>      (goto-char (point-min))
-<span class="linenr">35: </span>      (search-forward "* word")
+<span class="linenr">31: </span>         (current-date (format-time-string <span style="color: #965000;">"%Y-%m-%d"</span>)))
+<span class="linenr">32: </span>    (<span style="color: #4250ef;">with-current-buffer</span> (find-file-noselect pengshao-english-file)
+<span class="linenr">33: </span>      (set-buffer-file-coding-system 'utf-8)  <span style="color: #77604a;">; &#30830;&#20445;&#32531;&#20914;&#21306;&#20351;&#29992; UTF-8
+<span class="linenr">34: </span></span>      (goto-char (point-min))
+<span class="linenr">35: </span>      (search-forward <span style="color: #965000;">"* word"</span>)
 <span class="linenr">36: </span>      (org-end-of-subtree)
-<span class="linenr">37: </span>      (insert (format "\n** %s\n:PROPERTIES:\n:ADDED: %s\n:END:\n%s\n"
+<span class="linenr">37: </span>      (insert (format <span style="color: #965000;">"\n** %s\n:PROPERTIES:\n:ADDED: %s\n:END:\n%s\n"</span>
 <span class="linenr">38: </span>                      word current-date translation))
 <span class="linenr">39: </span>      (org-back-to-heading)
-<span class="linenr">40: </span>      (org-set-tags ":VOCAB:")
-<span class="linenr">41: </span>      (org-schedule nil "+1d")
-<span class="linenr">42: </span>      (org-deadline nil "+7d")
-<span class="linenr">43: </span>      (org-content 2)  ; 只显示一级和二级标题
-<span class="linenr">44: </span>      (save-buffer))))
+<span class="linenr">40: </span>      (org-set-tags <span style="color: #965000;">":VOCAB:"</span>)
+<span class="linenr">41: </span>      (org-schedule nil <span style="color: #965000;">"+1d"</span>)
+<span class="linenr">42: </span>      (org-deadline nil <span style="color: #965000;">"+7d"</span>)
+<span class="linenr">43: </span>      (org-content 2)  <span style="color: #77604a;">; &#21482;&#26174;&#31034;&#19968;&#32423;&#21644;&#20108;&#32423;&#26631;&#39064;
+<span class="linenr">44: </span></span>      (save-buffer))))
 <span class="linenr">45: </span>
-<span class="linenr">46: </span>;; 添加短语并分解单词
-<span class="linenr">47: </span>(defun pengshao-english-add-phrase (phrase)
-<span class="linenr">48: </span>  "Add a phrase and break it down into individual words with translations."
-<span class="linenr">49: </span>  (interactive "sEnter phrase to translate: ")
+<span class="linenr">46: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#28155;&#21152;&#30701;&#35821;&#24182;&#20998;&#35299;&#21333;&#35789;
+<span class="linenr">47: </span></span>(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao-english-add-phrase</span> (phrase)
+<span class="linenr">48: </span>  <span style="color: #506fa0;">"Add a phrase and break it down into individual words with translations."</span>
+<span class="linenr">49: </span>  (interactive <span style="color: #965000;">"sEnter phrase to translate: "</span>)
 <span class="linenr">50: </span>  (pengshao-english-init-file)
-<span class="linenr">51: </span>  (let* ((words (split-string phrase "[^[:alnum:]]+" t))
-<span class="linenr">52: </span>         (current-date (format-time-string "%Y-%m-%d")))
-<span class="linenr">53: </span>    (with-current-buffer (find-file-noselect pengshao-english-file)
-<span class="linenr">54: </span>      (set-buffer-file-coding-system 'utf-8)  ; 确保缓冲区使用 UTF-8
-<span class="linenr">55: </span>      (goto-char (point-min))
-<span class="linenr">56: </span>      (search-forward "* line")
+<span class="linenr">51: </span>  (<span style="color: #4250ef;">let*</span> ((words (split-string phrase <span style="color: #965000;">"[</span><span style="color: #965000;">^</span><span style="color: #965000;">[:alnum:]]+"</span> t))
+<span class="linenr">52: </span>         (current-date (format-time-string <span style="color: #965000;">"%Y-%m-%d"</span>)))
+<span class="linenr">53: </span>    (<span style="color: #4250ef;">with-current-buffer</span> (find-file-noselect pengshao-english-file)
+<span class="linenr">54: </span>      (set-buffer-file-coding-system 'utf-8)  <span style="color: #77604a;">; &#30830;&#20445;&#32531;&#20914;&#21306;&#20351;&#29992; UTF-8
+<span class="linenr">55: </span></span>      (goto-char (point-min))
+<span class="linenr">56: </span>      (search-forward <span style="color: #965000;">"* line"</span>)
 <span class="linenr">57: </span>      (org-end-of-subtree)
-<span class="linenr">58: </span>      (insert (format "\n** %s\n:PROPERTIES:\n:ADDED: %s\n:END:\n"
+<span class="linenr">58: </span>      (insert (format <span style="color: #965000;">"\n** %s\n:PROPERTIES:\n:ADDED: %s\n:END:\n"</span>
 <span class="linenr">59: </span>                      phrase current-date))
-<span class="linenr">60: </span>      (dolist (word words)
-<span class="linenr">61: </span>        (let ((translation (shell-command-to-string 
-<span class="linenr">62: </span>                           (format "sdcv -n --utf8-output  %s "
+<span class="linenr">60: </span>      (<span style="color: #4250ef;">dolist</span> (word words)
+<span class="linenr">61: </span>        (<span style="color: #4250ef;">let</span> ((translation (shell-command-to-string 
+<span class="linenr">62: </span>                           (format <span style="color: #965000;">"sdcv -n --utf8-output  %s "</span>
 <span class="linenr">63: </span>                                   (shell-quote-argument word))))
 <span class="linenr">64: </span>              (clean-word (downcase word)))
-<span class="linenr">65: </span>          (insert (format "*** %s\n%s\n" clean-word translation))))
+<span class="linenr">65: </span>          (insert (format <span style="color: #965000;">"*** %s\n%s\n"</span> clean-word translation))))
 <span class="linenr">66: </span>      (org-back-to-heading)
-<span class="linenr">67: </span>      (org-set-tags ":PHRASE:")
-<span class="linenr">68: </span>      (org-schedule nil "+1d")
-<span class="linenr">69: </span>      (org-deadline nil "+7d")
-<span class="linenr">70: </span>      (org-content 2)  ; 只显示一级和二级标题
-<span class="linenr">71: </span>      (save-buffer))))
+<span class="linenr">67: </span>      (org-set-tags <span style="color: #965000;">":PHRASE:"</span>)
+<span class="linenr">68: </span>      (org-schedule nil <span style="color: #965000;">"+1d"</span>)
+<span class="linenr">69: </span>      (org-deadline nil <span style="color: #965000;">"+7d"</span>)
+<span class="linenr">70: </span>      (org-content 2)  <span style="color: #77604a;">; &#21482;&#26174;&#31034;&#19968;&#32423;&#21644;&#20108;&#32423;&#26631;&#39064;
+<span class="linenr">71: </span></span>      (save-buffer))))
 <span class="linenr">72: </span>
 <span class="linenr">73: </span>
 <span class="linenr">74: </span>
-<span class="linenr">75: </span>;; 定义全局快捷键
-<span class="linenr">76: </span>(global-set-key (kbd "C-c m e") 'pengshao-english-add-word)
-<span class="linenr">77: </span>(global-set-key (kbd "C-c m l") 'pengshao-english-add-phrase)
+<span class="linenr">75: </span><span style="color: #77604a;">;; </span><span style="color: #77604a;">&#23450;&#20041;&#20840;&#23616;&#24555;&#25463;&#38190;
+<span class="linenr">76: </span></span>(global-set-key (kbd <span style="color: #965000;">"C-c m e"</span>) 'pengshao-english-add-word)
+<span class="linenr">77: </span>(global-set-key (kbd <span style="color: #965000;">"C-c m l"</span>) 'pengshao-english-add-phrase)
 <span class="linenr">78: </span>
 <span class="linenr">79: </span>
-<span class="linenr">80: </span>(provide 'pengshao-translate)
+<span class="linenr">80: </span>(<span style="color: #4250ef;">provide</span> '<span style="color: #765040;">pengshao-translate</span>)
 <span class="linenr">81: </span>
-<span class="linenr">82: </span>;;; pengshao-english.el ends here
+<span class="linenr">82: </span><span style="color: #77604a;">;;; </span><span style="color: #77604a;">pengshao-english.el ends here</span>
 </pre>
 </div>
 
@@ -265,7 +264,7 @@
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-03-16-075/Sunday&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

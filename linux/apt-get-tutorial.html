@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>apt-get教程使用</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -41,7 +40,7 @@
 <h2 id="org0f63d01"><span class="section-number-2">1.</span> 查看软件包的详细网址和各种依赖情况</h2>
 <div class="outline-text-2" id="text-1">
 <div class="org-src-container">
-<pre class="src src-shell">$apt-cache show programname
+<pre class="src src-shell">$<span style="color: #1477b2;">apt</span>-cache show programname
 </pre>
 </div>
 </div>
@@ -59,9 +58,9 @@ Ctrl+c/z中断后
 解决方法
 </p>
 <div class="org-src-container">
-<pre class="src src-shell">$sudo killall apt-get
-$sudo killall dpkg
-$sudo dpkg --configure -a
+<pre class="src src-shell">$<span style="color: #1477b2;">sudo</span> killall apt-get
+$<span style="color: #1477b2;">sudo</span> killall dpkg
+$<span style="color: #1477b2;">sudo</span> dpkg --configure -a
 </pre>
 </div>
 </div>
@@ -80,10 +79,10 @@ $sudo dpkg --configure -a
 <h2 id="org71a1b57"><span class="section-number-2">3.</span> dpkg安装和卸载软件教程</h2>
 <div class="outline-text-2" id="text-3">
 <div class="org-src-container">
-<pre class="src src-shell">$sudo dpkg -i ***.deb #安装
-$sudo apt-get install -f #一般会出现依赖关系,直接这样安装即可
-$sudo dpkg -l  #查看所有的软件包名称
-$sudo dpkg --remove ***  #卸载软件包
+<pre class="src src-shell">$<span style="color: #1477b2;">sudo</span> dpkg -i ***.deb <span style="color: #77604a;">#</span><span style="color: #77604a;">&#23433;&#35013;
+</span>$<span style="color: #1477b2;">sudo</span> apt-get install -f <span style="color: #77604a;">#</span><span style="color: #77604a;">&#19968;&#33324;&#20250;&#20986;&#29616;&#20381;&#36182;&#20851;&#31995;,&#30452;&#25509;&#36825;&#26679;&#23433;&#35013;&#21363;&#21487;
+</span>$<span style="color: #1477b2;">sudo</span> dpkg -l  <span style="color: #77604a;">#</span><span style="color: #77604a;">&#26597;&#30475;&#25152;&#26377;&#30340;&#36719;&#20214;&#21253;&#21517;&#31216;
+</span>$<span style="color: #1477b2;">sudo</span> dpkg --remove ***  <span style="color: #77604a;">#</span><span style="color: #77604a;">&#21368;&#36733;&#36719;&#20214;&#21253;</span>
 </pre>
 </div>
 </div>
@@ -95,7 +94,7 @@ $sudo dpkg --remove ***  #卸载软件包
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-09/Sunday 21:05:41&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

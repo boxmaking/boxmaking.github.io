@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-27 Fri 21:41 -->
+<!-- 2026-12-27 Sun 20:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>img2ascii+img2txt完全教程与字符渲染原理解析</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 <script>
   window.MathJax = {
     tex: {
@@ -93,7 +92,7 @@
 <code>img2ascii</code> 是一款兼顾「零依赖可移植性」与「像素级画质还原」的字符画生成工具。其完整处理流水线如下：
 </p>
 
-<pre class="example" id="org7e4812e">
+<pre class="example" id="orgfdd93f7">
 输入图像 (PNG/JPG/WEBP/...)
    │
    ▼
@@ -132,7 +131,7 @@
 </p>
 
 <div class="org-src-container">
-<pre class="src src-text">输出行数 = round(输出列数 × (原图高度 / 原图宽度) × aspect)
+<pre class="src src-text">&#36755;&#20986;&#34892;&#25968; = round(&#36755;&#20986;&#21015;&#25968; &#215; (&#21407;&#22270;&#39640;&#24230; / &#21407;&#22270;&#23485;&#24230;) &#215; aspect)
 </pre>
 </div>
 
@@ -161,7 +160,7 @@
 程序先利用 ITU-R BT.709 感知亮度公式计算像素灰度：
 </p>
 <div class="org-src-container">
-<pre class="src src-text">Luma = (R × 2126 + G × 7152 + B × 722) / 10000
+<pre class="src src-text">Luma = (R &#215; 2126 + G &#215; 7152 + B &#215; 722) / 10000
 </pre>
 </div>
 <p>
@@ -269,7 +268,7 @@ Unicode 在 <code>U+2800</code> 到 <code>U+28FF</code> 区间共定义了 256 �
 每个子像素对应固定的二进制位权：
 </p>
 
-<pre class="example" id="org7ba8984">
+<pre class="example" id="org4186ef8">
 +---------+---------+
 |  (0,0)  |  (1,0)  |   左列自上而下: 0x01, 0x02, 0x04, 0x40
 |  0x01   |  0x08   |   右列自上而下: 0x08, 0x10, 0x20, 0x80
@@ -575,21 +574,21 @@ Unicode 在 <code>U+2800</code> 到 <code>U+28FF</code> 区间共定义了 256 �
 <h2 id="org387ca0f"><span class="section-number-2">6.</span> 进阶命令行与批量处理示例</h2>
 <div class="outline-text-2" id="text-6">
 <div class="org-src-container">
-<pre class="src src-bash"># 1. 一键把目录下所有 JPG 转为 50% 比例的白底高清盲文文本
-for f in *.jpg; do
-    ./img2ascii.py "$f" -m braille --scale 50 --invert --dither \
-        --autocontrast --braille-threshold auto --sharpen 0.3 \
-        -o "${f%.jpg}_braille.txt"
-done
+<pre class="src src-bash"><span style="color: #77604a;"># </span><span style="color: #77604a;">1. &#19968;&#38190;&#25226;&#30446;&#24405;&#19979;&#25152;&#26377; JPG &#36716;&#20026; 50% &#27604;&#20363;&#30340;&#30333;&#24213;&#39640;&#28165;&#30450;&#25991;&#25991;&#26412;
+</span><span style="color: #4250ef;">for</span> f<span style="color: #4250ef;"> in</span> *.jpg; <span style="color: #4250ef;">do</span>
+    ./img2ascii.py <span style="color: #965000;">"$f"</span> -m braille --scale 50 --invert --dither <span style="color: #965000;">\</span>
+        --autocontrast --braille-threshold auto --sharpen 0.3 <span style="color: #965000;">\</span>
+        -o <span style="color: #965000;">"${f%.jpg}_braille.txt"</span>
+<span style="color: #4250ef;">done</span>
 
-# 2. 生成高质量 HTML 画廊页面（180 列，微锐化 + 自动色阶）
-./img2ascii.py wallpaper.png -m halfblock -w 180 --autocontrast --sharpen 0.2 -o gallery.html
+<span style="color: #77604a;"># </span><span style="color: #77604a;">2. &#29983;&#25104;&#39640;&#36136;&#37327; HTML &#30011;&#24266;&#39029;&#38754;&#65288;180 &#21015;&#65292;&#24494;&#38160;&#21270; + &#33258;&#21160;&#33394;&#38454;&#65289;
+</span>./img2ascii.py wallpaper.png -m halfblock -w 180 --autocontrast --sharpen 0.2 -o gallery.html
 
-# 3. 限制最大宽度与高度，防止超长竖图刷屏
-./img2ascii.py tall_comic.jpg -m quad --color --max-width 90 --max-height 45
+<span style="color: #77604a;"># </span><span style="color: #77604a;">3. &#38480;&#21046;&#26368;&#22823;&#23485;&#24230;&#19982;&#39640;&#24230;&#65292;&#38450;&#27490;&#36229;&#38271;&#31446;&#22270;&#21047;&#23631;
+</span>./img2ascii.py tall_comic.jpg -m quad --color --max-width 90 --max-height 45
 
-# 4. 256 色模式导出（兼容老旧 SSH 终端或 tmux 环境）
-./img2ascii.py photo.jpg -m halfblock --color-mode 256 --fit &gt; legacy.ansi
+<span style="color: #77604a;"># </span><span style="color: #77604a;">4. 256 &#33394;&#27169;&#24335;&#23548;&#20986;&#65288;&#20860;&#23481;&#32769;&#26087; SSH &#32456;&#31471;&#25110; tmux &#29615;&#22659;&#65289;
+</span>./img2ascii.py photo.jpg -m halfblock --color-mode 256 --fit &gt; legacy.ansi
 </pre>
 </div>
 </div>
@@ -614,7 +613,7 @@ done
 <b>基本语法：</b>
 </p>
 <div class="org-src-container">
-<pre class="src src-bash">img2txt [选项] &lt;图片路径&gt;
+<pre class="src src-bash">img2txt [&#36873;&#39033;] &lt;&#22270;&#29255;&#36335;&#24452;&gt;
 </pre>
 </div></li>
 
@@ -656,7 +655,7 @@ img2txt -f html image.jpg &gt; output.html
 </p>
 <div class="org-src-container">
 <pre class="src src-bash">file image.jpg
-# 输出示例：image.jpg: JPEG image data, ..., 1920x1080, components 3
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#36755;&#20986;&#31034;&#20363;&#65306;image.jpg: JPEG image data, ..., 1920x1080, components 3</span>
 </pre>
 </div></li>
 
@@ -666,8 +665,8 @@ img2txt -f html image.jpg &gt; output.html
 </p>
 <div class="org-src-container">
 <pre class="src src-bash">identify image.jpg
-# 仅输出宽x高：
-identify -format "%wx%h\n" image.jpg
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#20165;&#36755;&#20986;&#23485;x&#39640;&#65306;
+</span>identify -format <span style="color: #965000;">"%wx%h\n"</span> image.jpg
 </pre>
 </div></li>
 
@@ -684,7 +683,7 @@ identify -format "%wx%h\n" image.jpg
 </div>
 <div id="postamble" class="status">
 <p class="author">&#20316;&#32773;: img2ascii img2txt Documentation</p>
-<p class="date">Created: 2026-11-27 Fri 21:41</p>
+<p class="date">Created: 2026-12-27 Sun 20:28</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

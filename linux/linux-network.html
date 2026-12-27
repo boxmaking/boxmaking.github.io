@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-11-15 Sun 21:59 -->
+<!-- 2026-12-27 Sun 20:29 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Linux-net相关命令</title>
@@ -11,8 +11,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="../css/org.css" />
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<span id="busuanzi_container_page_pv">所有文章阅读量<span id="busuanzi_value_page_pv"></span>次</span>
+<script defer src="/js/visitor-stats.js"></script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -87,8 +86,8 @@
 <h3 id="org3ae6cee"><span class="section-number-3">2.1.</span> 1. 查看所有网络接口的 IP 地址</h3>
 <div class="outline-text-3" id="text-2-1">
 <div class="org-src-container">
-<pre class="src src-bash">$ip addr show      # 简写: ip a
-$ip addr show
+<pre class="src src-bash">$<span style="color: #1477b2;">ip</span> addr show      <span style="color: #77604a;"># </span><span style="color: #77604a;">&#31616;&#20889;: ip a
+</span>$<span style="color: #1477b2;">ip</span> addr show
 1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -114,7 +113,7 @@ $ip addr show
 <h3 id="org13b7ee0"><span class="section-number-3">2.2.</span> 2. 查看特定网络接口的 IP 地址</h3>
 <div class="outline-text-3" id="text-2-2">
 <div class="org-src-container">
-<pre class="src src-bash">$ip addr show eth0   # 替换 eth0 为你的接口名
+<pre class="src src-bash">$<span style="color: #1477b2;">ip</span> addr show eth0   <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26367;&#25442; eth0 &#20026;&#20320;&#30340;&#25509;&#21475;&#21517;</span>
 </pre>
 </div>
 </div>
@@ -123,7 +122,7 @@ $ip addr show
 <h3 id="org820e6ec"><span class="section-number-3">2.3.</span> 3. 查看所有网络接口的状态（启用/禁用）</h3>
 <div class="outline-text-3" id="text-2-3">
 <div class="org-src-container">
-<pre class="src src-bash">$ip link show       # 简写: ip l
+<pre class="src src-bash">$<span style="color: #1477b2;">ip</span> link show       <span style="color: #77604a;"># </span><span style="color: #77604a;">&#31616;&#20889;: ip l</span>
 </pre>
 </div>
 </div>
@@ -137,7 +136,7 @@ $ip addr show
 <h3 id="org8f58626"><span class="section-number-3">3.1.</span> 1. 为接口添加 IP 地址</h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="org-src-container">
-<pre class="src src-bash">$sudo ip addr add 192.168.1.100/24 dev eth0
+<pre class="src src-bash">$<span style="color: #1477b2;">sudo</span> ip addr add 192.168.1.100/24 dev eth0
 </pre>
 </div>
 </div>
@@ -146,7 +145,7 @@ $ip addr show
 <h3 id="org6267564"><span class="section-number-3">3.2.</span> 2. 删除接口的 IP 地址</h3>
 <div class="outline-text-3" id="text-3-2">
 <div class="org-src-container">
-<pre class="src src-bash">$sudo ip addr del 192.168.1.100/24 dev eth0
+<pre class="src src-bash">$<span style="color: #1477b2;">sudo</span> ip addr del 192.168.1.100/24 dev eth0
 </pre>
 </div>
 </div>
@@ -155,8 +154,8 @@ $ip addr show
 <h3 id="org90f4300"><span class="section-number-3">3.3.</span> 3. 启用/禁用网络接口</h3>
 <div class="outline-text-3" id="text-3-3">
 <div class="org-src-container">
-<pre class="src src-bash">$sudo ip link set eth0 up     # 启用接口
-$sudo ip link set eth0 down   # 禁用接口
+<pre class="src src-bash">$<span style="color: #1477b2;">sudo</span> ip link set eth0 up     <span style="color: #77604a;"># </span><span style="color: #77604a;">&#21551;&#29992;&#25509;&#21475;
+</span>$<span style="color: #1477b2;">sudo</span> ip link set eth0 down   <span style="color: #77604a;"># </span><span style="color: #77604a;">&#31105;&#29992;&#25509;&#21475;</span>
 </pre>
 </div>
 </div>
@@ -195,21 +194,21 @@ network:
 <h3 id="orgc34342b"><span class="section-number-3">4.2.</span> 2. CentOS/RHEL 系统（NetworkManager）</h3>
 <div class="outline-text-3" id="text-4-2">
 <div class="org-src-container">
-<pre class="src src-bash"># 编辑 /etc/sysconfig/network-scripts/ifcfg-eth0
-DEVICE=eth0
-BOOTPROTO=static
-IPADDR=192.168.1.100
-NETMASK=255.255.255.0
-GATEWAY=192.168.1.1
-DNS1=8.8.8.8
-ONBOOT=yes
+<pre class="src src-bash"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#32534;&#36753; /etc/sysconfig/network-scripts/ifcfg-eth0
+</span><span style="color: #1477b2;">DEVICE</span>=eth0
+<span style="color: #1477b2;">BOOTPROTO</span>=static
+<span style="color: #1477b2;">IPADDR</span>=192.168.1.100
+<span style="color: #1477b2;">NETMASK</span>=255.255.255.0
+<span style="color: #1477b2;">GATEWAY</span>=192.168.1.1
+<span style="color: #1477b2;">DNS1</span>=8.8.8.8
+<span style="color: #1477b2;">ONBOOT</span>=yes
 </pre>
 </div>
 <p>
 重启网络服务：
 </p>
 <div class="org-src-container">
-<pre class="src src-bash">$sudo systemctl restart NetworkManager
+<pre class="src src-bash">$<span style="color: #1477b2;">sudo</span> systemctl restart NetworkManager
 </pre>
 </div>
 </div>
@@ -223,7 +222,7 @@ ONBOOT=yes
 <h3 id="org30241c2"><span class="section-number-3">5.1.</span> 1. 查看路由表</h3>
 <div class="outline-text-3" id="text-5-1">
 <div class="org-src-container">
-<pre class="src src-bash">$ip route show     # 简写: ip r
+<pre class="src src-bash">$<span style="color: #1477b2;">ip</span> route show     <span style="color: #77604a;"># </span><span style="color: #77604a;">&#31616;&#20889;: ip r</span>
 </pre>
 </div>
 </div>
@@ -232,7 +231,7 @@ ONBOOT=yes
 <h3 id="org22b865f"><span class="section-number-3">5.2.</span> 2. 添加静态路由</h3>
 <div class="outline-text-3" id="text-5-2">
 <div class="org-src-container">
-<pre class="src src-bash">$sudo ip route add 10.0.0.0/24 via 192.168.1.1 dev eth0
+<pre class="src src-bash">$<span style="color: #1477b2;">sudo</span> ip route add 10.0.0.0/24 via 192.168.1.1 dev eth0
 </pre>
 </div>
 </div>
@@ -241,7 +240,7 @@ ONBOOT=yes
 <h3 id="org7a38024"><span class="section-number-3">5.3.</span> 3. 删除路由</h3>
 <div class="outline-text-3" id="text-5-3">
 <div class="org-src-container">
-<pre class="src src-bash">$sudo ip route del 10.0.0.0/24
+<pre class="src src-bash">$<span style="color: #1477b2;">sudo</span> ip route del 10.0.0.0/24
 </pre>
 </div>
 </div>
@@ -255,7 +254,7 @@ ONBOOT=yes
 <h3 id="orga135abf"><span class="section-number-3">6.1.</span> 1. 查看 ARP 缓存表</h3>
 <div class="outline-text-3" id="text-6-1">
 <div class="org-src-container">
-<pre class="src src-bash">$ip neigh show
+<pre class="src src-bash">$<span style="color: #1477b2;">ip</span> neigh show
 </pre>
 </div>
 </div>
@@ -264,7 +263,7 @@ ONBOOT=yes
 <h3 id="org9169fc5"><span class="section-number-3">6.2.</span> 2. 监控网络统计信息</h3>
 <div class="outline-text-3" id="text-6-2">
 <div class="org-src-container">
-<pre class="src src-bash">$ip -s link show eth0   # 显示接口统计信息
+<pre class="src src-bash">$<span style="color: #1477b2;">ip</span> -s link show eth0   <span style="color: #77604a;"># </span><span style="color: #77604a;">&#26174;&#31034;&#25509;&#21475;&#32479;&#35745;&#20449;&#24687;</span>
 </pre>
 </div>
 </div>
@@ -281,8 +280,8 @@ ONBOOT=yes
 </ol>
 
 <div class="org-src-container">
-<pre class="src src-bash"># 通用配置文件备份命令
-$sudo cp /etc/netplan/*.yaml /etc/netplan/*.yaml.bak
+<pre class="src src-bash"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#36890;&#29992;&#37197;&#32622;&#25991;&#20214;&#22791;&#20221;&#21629;&#20196;
+</span>$<span style="color: #1477b2;">sudo</span> cp /etc/netplan/*.yaml /etc/netplan/*.yaml.bak
 </pre>
 </div>
 </div>
@@ -291,8 +290,8 @@ $sudo cp /etc/netplan/*.yaml /etc/netplan/*.yaml.bak
 <h2 id="org6a0b24f"><span class="section-number-2">8.</span> 如果想了解系统的公网 IP 地址，可以使用前面提到的curl命令访问外部服务来查询</h2>
 <div class="outline-text-2" id="text-8">
 <div class="org-src-container">
-<pre class="src src-sh">$curl ifconfig.me
-$curl ifconfig.me
+<pre class="src src-sh">$<span style="color: #1477b2;">curl</span> ifconfig.me
+$<span style="color: #1477b2;">curl</span> ifconfig.me
 </pre>
 </div>
 </div>
@@ -301,7 +300,7 @@ $curl ifconfig.me
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-10/Monday 17:44:36&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-11-15 Sun 21:59</p>
+<p class="date">Created: 2026-12-27 Sun 20:29</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
