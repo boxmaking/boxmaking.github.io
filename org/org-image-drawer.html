@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 2027-01-01 Fri 23:57 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emacs Org-mode 日记图片抽屉自动插入与按需懒加载完整教程</title>
+<meta name="author" content="pengshao" />
+<meta name="keywords" content="emacs org-mode image drawer lazy-load" />
+<meta name="generator" content="Org Mode" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/org.css" />
+<script defer src="/js/visitor-stats.js"></script>
+</head>
+<body>
+<div id="org-div-home-and-up">
+ <a accesskey="h" href="../index.html"> UP </a>
+ |
+ <a accesskey="H" href="../index.html"> HOME </a>
+</div><div id="content" class="content">
+<header>
+<h1 class="title">Emacs Org-mode 日记图片抽屉自动插入与按需懒加载完整教程</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&#30446;&#24405;</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orge40a47d">1. 一、背景与需求设计</a>
+<ul>
+<li><a href="#org65b82aa">1.1. 目录结构示意</a></li>
+</ul>
+</li>
+<li><a href="#org07a6eed">2. 二、环境检查与前期排查</a>
+<ul>
+<li><a href="#orgb42770f">2.1. 1. 检查快捷键 <code>C-c m p</code> 是否被占用</a></li>
+<li><a href="#org75b0d6e">2.2. 2. 检查 Emacs 的图片格式支持（HEIC 问题）</a></li>
+</ul>
+</li>
+<li><a href="#orgf05bc61">3. 三、实现原理拆解</a>
+<ul>
+<li><a href="#orge61a18e">3.1. 1. 大小写不敏感匹配日期文件</a></li>
+<li><a href="#orge2070c5">3.2. 2. 自动计算相对路径与显示尺寸控制</a></li>
+<li><a href="#orgca12ea9">3.3. 3. 交互菜单（=t= / <code>s</code> / <code>f</code> / =q=）</a></li>
+<li><a href="#org3a019fe">3.4. 4. 仅在日记目录关闭启动预加载</a></li>
+<li><a href="#org119497b">3.5. 5. 展开 <code>:IMAGE:</code> 抽屉时懒加载，折叠时释放内存</a></li>
+</ul>
+</li>
+<li><a href="#orgf19e229">4. 四、完整代码配置</a>
+<ul>
+<li><a href="#org6cf1608">4.1. 1. 新建 <code>~/.emacs.d/loadfile/pengshao-image.el</code></a></li>
+<li><a href="#orgde7e0a5">4.2. 2. 在 <code>~/.emacs.d/init.el</code> 中加载模块</a></li>
+<li><a href="#orgaa21d9d">4.3. 3. 让配置立即生效</a></li>
+</ul>
+</li>
+<li><a href="#org8815c67">5. 五、详细使用教程</a>
+<ul>
+<li><a href="#org7e8bd27">5.1. 场景 1：插入今天全部图片（=C-c m p= → <code>t</code> 或回车）</a></li>
+<li><a href="#org8c1c0c4">5.2. 场景 2：补写昨天或指定日期全部图片（=C-c m p= → =s=）</a></li>
+<li><a href="#org5f41dcc">5.3. 场景 3：只挑具体某几张图片（=C-c m p= → =f=）</a></li>
+<li><a href="#org06d658d">5.4. 场景 4：日常查看、修改与常用操作</a></li>
+<li><a href="#org40b82a3">5.5. 单张调整宽度示例</a></li>
+</ul>
+</li>
+<li><a href="#org435c16f">6. 六、实测验证记录</a></li>
+<li><a href="#org6de21d2">7. 七、注意事项与常见坑</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-orge40a47d" class="outline-2">
+<h2 id="orge40a47d"><span class="section-number-2">1.</span> 一、背景与需求设计</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+从 2027 年开始，希望在 Emacs Org-mode 日记中记录每天的照片，并同时满足以下需求：
+</p>
+
+<ol class="org-ol">
+<li>*目录分离*：日记放在 =~/life-note/=（Git 仓库），图片放在仓库外的 =~/image/camera2027/=，避免大体积照片撑爆 Git 历史。</li>
+<li>*相对路径引用*：日记文件按月组织（如 =~/life-note/2027-01.org=），插入的图片链接使用相对路径，形如 =../image/camera2027/2027-01-01_0001.jpg=。</li>
+<li>*一键插入抽屉*：使用未占用的快捷键 =C-c m p=，提供多个操作选项：
+<ul class="org-ul">
+<li>=t=（或直接回车）：插入*今天*的全部图片；</li>
+<li>=s=：弹出日历选择某一天（补写昨天或前几天的日记），插入*该日*的全部图片；</li>
+<li>=f=：先选日期（回车默认今天），再手动*多选具体几张*图片；</li>
+<li>=q=（或 =C-g=）：取消操作。</li>
+</ul></li>
+<li>*按需懒加载*：打开 <code>~/life-note/</code> 下的日记文件时，*不预解码*整月图片，只有把光标移到 <code>:IMAGE:</code> 抽屉上按 <code>TAB</code> 展开时，才立即加载并内联显示该抽屉内的图片；折叠时自动释放覆盖层内存。</li>
+<li>*不影响其他笔记*：=~/public_note/=、=~/personal_note/= 等其他目录仍保持启动时自动显示图片（=(setq org-startup-with-inline-images t)=）。</li>
+<li>*跨年自动切换*：2027 年读取 <code>~/image/camera2027/=，2028 年建好 =~/image/camera2028/</code> 后自动切换，无需修改配置。</li>
+</ol>
+</div>
+<div id="outline-container-org65b82aa" class="outline-3">
+<h3 id="org65b82aa"><span class="section-number-3">1.1.</span> 目录结构示意</h3>
+<div class="outline-text-3" id="text-1-1">
+<pre class="example" id="org4e68cd1">
+~/
+├── .emacs.d/
+│   ├── init.el
+│   └── loadfile/
+│       └── pengshao-image.el        # 本文新增的独立配置模块
+├── life-note/                       # 日记仓库（Git 管理）
+│   └── 2027-01.org                  # 按月一个 Org 文件
+└── image/
+    └── camera2027/                  # 当年照片目录（不在 Git 仓库内）
+        ├── 2027-01-01_0001.jpg
+        ├── 2027-01-01_0002.jpg
+        ├── 2027-01-01_0003.jpg
+        └── 2027-01-01_0004.jpg
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org07a6eed" class="outline-2">
+<h2 id="org07a6eed"><span class="section-number-2">2.</span> 二、环境检查与前期排查</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-orgb42770f" class="outline-3">
+<h3 id="orgb42770f"><span class="section-number-3">2.1.</span> 1. 检查快捷键 <code>C-c m p</code> 是否被占用</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+在配置前，先排查自己的 <code>~/.emacs.d/</code> 以及 Emacs / Org-mode 默认键位：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash">grep -rn <span style="color: #965000;">"C-c m\|\\\\C-cm"</span> ~/.emacs.d/init.el ~/.emacs.d/loadfile/
+emacs --batch --eval <span style="color: #965000;">'(progn (require (quote org)) (princ (lookup-key global-map (kbd "C-c m p"))) (princ "\n") (princ (lookup-key org-mode-map (kbd "C-c m p"))) (princ "\n"))'</span>
+</pre>
+</div>
+
+<p>
+<code>lookup-key</code> 返回数字 <code>2</code> 表示前缀 <code>C-c m</code> 在默认键位中未绑定（无冲突）。
+</p>
+
+<p>
+在本机配置中，已占用的 <code>C-c m</code> 组合如下，=C-c m p= 完全空闲：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">快捷键</th>
+<th scope="col" class="org-left">功能</th>
+<th scope="col" class="org-left">所在文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>C-c m t/d/m/y</code></td>
+<td class="org-left">插入时间、日期、年月、年度进度</td>
+<td class="org-left"><code>pengshao-insert-date.el</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c m w/o/n/j/c/s</code></td>
+<td class="org-left">天气、月相、农历、抽屉</td>
+<td class="org-left"><code>pengshao-openweather.el</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c m e/l</code></td>
+<td class="org-left">英语单词/短语翻译记录</td>
+<td class="org-left"><code>pengshao-translate.el</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c m h</code></td>
+<td class="org-left">打开最近文件 <code>recentf</code></td>
+<td class="org-left"><code>pengshao-default.el</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>C-c m p</code></td>
+<td class="org-left">插入日记图片抽屉（新增）</td>
+<td class="org-left"><code>pengshao-image.el</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org75b0d6e" class="outline-3">
+<h3 id="org75b0d6e"><span class="section-number-3">2.2.</span> 2. 检查 Emacs 的图片格式支持（HEIC 问题）</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+在终端查看当前 Emacs 支持的内联图片格式与 ImageMagick 支持情况：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash">emacs --batch --eval <span style="color: #965000;">'(progn (princ (format "image-types: %S\n" image-types)) (princ (format "imagemagick-types: %S\n" (and (fboundp (quote imagemagick-types)) (imagemagick-types)))))'</span>
+magick identify -list format | grep -iE <span style="color: #965000;">'heic|heif|webp'</span>
+</pre>
+</div>
+
+<p>
+在 Debian 13 + GNU Emacs 30.1 上实测结果：
+</p>
+
+<ul class="org-ul">
+<li>Emacs 内置 <code>image-types</code> 为 <code>(svg webp png gif tiff jpeg xpm xbm pbm)=，=imagemagick-types</code> 为 <code>nil=（官方打包未编入 ImageMagick）。因此 *Org-mode 无法直接内联显示 =.heic</code> / =.heif=*。</li>
+<li>系统已安装 <code>ImageMagick 7.1.1</code> 与 =libheif1=（支持 =HEIC rw+=、=HEIF rw+=），所以只需把 iPhone 拍的 HEIC 提前转成 JPG 即可。</li>
+</ul>
+
+<p>
+转换单张或批量 HEIC 为 JPG 的常用命令：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash"><span style="color: #77604a;"># </span><span style="color: #77604a;">&#21333;&#24352;&#36716;&#25442;&#65306;
+</span><span style="color: #77604a;">#   </span><span style="color: #77604a;">[0] &#34920;&#31034;&#21482;&#25552;&#21462;&#20027;&#22270;&#65292;&#36991;&#20813;&#23454;&#20917;&#29031;&#29255;/&#20154;&#20687;/HDR &#22686;&#30410;&#22270;&#34987;&#25286;&#25104;&#22810;&#24352; -0.jpg/-1.jpg
+</span><span style="color: #77604a;">#   </span><span style="color: #77604a;">-auto-orient &#26681;&#25454; EXIF &#33258;&#21160;&#25670;&#27491;&#31446;&#25293;&#29031;&#29255;
+</span><span style="color: #77604a;">#   </span><span style="color: #77604a;">-resize '1600x1600&gt;' &#38271;&#36793;&#36229;&#36807; 1600px &#25165;&#31561;&#27604;&#32553;&#23567;&#65288;&#19981;&#25918;&#22823;&#21407;&#26412;&#30340;&#23567;&#22270;&#65289;
+</span>magick <span style="color: #965000;">"input.heic[0]"</span> -auto-orient -resize <span style="color: #965000;">'1600x1600&gt;'</span> -quality 85 <span style="color: #965000;">"2027-01-01_0001.jpg"</span>
+
+<span style="color: #77604a;"># </span><span style="color: #77604a;">&#25209;&#37327;&#36716;&#25442;&#24403;&#21069;&#30446;&#24405;&#19979;&#25152;&#26377; .heic/.HEIC
+</span><span style="color: #4250ef;">for</span> f<span style="color: #4250ef;"> in</span> *.heic *.HEIC; <span style="color: #4250ef;">do</span>
+  [ -e <span style="color: #965000;">"$f"</span> ] || <span style="color: #4250ef;">continue</span>
+  magick <span style="color: #965000;">"${f}[0]"</span> -auto-orient -resize <span style="color: #965000;">'1600x1600&gt;'</span> -quality 85 <span style="color: #965000;">"${f%.*}.jpg"</span>
+<span style="color: #4250ef;">done</span>
+</pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf05bc61" class="outline-2">
+<h2 id="orgf05bc61"><span class="section-number-2">3.</span> 三、实现原理拆解</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+整个功能由 <code>~/.emacs.d/loadfile/pengshao-image.el</code> 独立实现，拆成 5 个核心环节：
+</p>
+</div>
+<div id="outline-container-orge61a18e" class="outline-3">
+<h3 id="orge61a18e"><span class="section-number-3">3.1.</span> 1. 大小写不敏感匹配日期文件</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+*踩坑点*：在 Linux 下，Emacs 的 <code>(directory-files dir t match)</code> 的正则匹配忽略 <code>case-fold-search=，直接传正则会漏掉 iPhone 常见的大写后缀 =.JPG</code> / =.HEIC=。
+</p>
+
+<p>
+因此先用 <code>(directory-files dir t)</code> 列出文件，再配合 <code>seq-filter</code> + <code>(let ((case-fold-search t)) (string-match-p ...))</code> 过滤：
+</p>
+
+<ul class="org-ul">
+<li>同时支持 =YYYY-MM-DD=（如 =2027-01-01_0001.jpg=）与 =YYYYMMDD=（如 =20270101001.jpg=）；</li>
+<li>在 <code>YYYY-MM-DD</code> 后增加边界约束 <code>\(?:[^0-9].*\)\?=，防止 =2027-01-01</code> 误匹配到 =2027-01-010.jpg=；</li>
+<li>额外检测同日期未转换的 <code>.heic</code> / =.heif=，在回显区提示用户先转格式。</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp">(<span style="color: #4250ef;">let*</span> ((iso (format-time-string <span style="color: #965000;">"%Y-%m-%d"</span> time))
+       (compact (format-time-string <span style="color: #965000;">"%Y%m%d"</span> time))
+       (pattern (concat <span style="color: #965000;">"^</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">(?:</span><span style="color: #965000;">"</span>
+                        (regexp-quote iso) <span style="color: #965000;">"</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">(?:</span><span style="color: #965000;">[</span><span style="color: #965000;">^</span><span style="color: #965000;">0-9].*</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">)</span><span style="color: #965000;">?</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">"</span>
+                        (regexp-quote compact) <span style="color: #965000;">".*</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">)</span><span style="color: #965000;">"</span>
+                        <span style="color: #965000;">"\\."</span> ext-regexp <span style="color: #965000;">"$"</span>)))
+  (sort
+   (seq-filter
+    (<span style="color: #4250ef;">lambda</span> (f)
+      (<span style="color: #4250ef;">let</span> ((case-fold-search t))
+        (<span style="color: #4250ef;">and</span> (file-regular-p f)
+             (string-match-p pattern (file-name-nondirectory f)))))
+    (directory-files dir t))
+   #'string&lt;))
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orge2070c5" class="outline-3">
+<h3 id="orge2070c5"><span class="section-number-3">3.2.</span> 2. 自动计算相对路径与显示尺寸控制</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+使用 <code>(file-relative-name img base-dir)</code> 动态计算相对路径，即使以后移动日记到更深子目录也能正确生成链接。
+</p>
+
+<p>
+同时需要注意两个 Org 规则：
+</p>
+
+<ol class="org-ol">
+<li>链接必须是*没有描述文字的裸 <code>file:</code> 链接*（即 <code>[[file:../image/camera2027/2027-01-01_0001.jpg]]=）。如果写成 =[[file:...][描述]]=，=org-display-inline-images</code> 默认不会将其内联显示。</li>
+<li>必须设置 <code>(setq org-image-actual-width '(500))=。加上括号列表 ='(500)</code> 表示：默认按 500px 宽显示（适配 <code>133×40</code> 窗口，竖图约 500×667、横图约 500×375），但仍允许单张图片通过 <code>#+ATTR_ORG: :width 800</code> 单独覆盖宽度。</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgca12ea9" class="outline-3">
+<h3 id="orgca12ea9"><span class="section-number-3">3.3.</span> 3. 交互菜单（=t= / <code>s</code> / <code>f</code> / =q=）</h3>
+<div class="outline-text-3" id="text-3-3">
+<ul class="org-ul">
+<li>使用内置的 <code>read-char-choice</code> 读取单字符选项，按下即响应，不需要再按回车；</li>
+<li><code>s</code> 和 <code>f</code> 复用 Org 自带的 <code>org-read-date=（配合已开启的 =(setq org-popup-calendar-for-date-prompt t)</code> 弹出可视化日历，支持鼠标点选、=Shift+方向键= 和 <code>-1</code> 表示昨天）；</li>
+<li><code>f</code> 选项使用内置的 <code>completing-read-multiple=，无需额外安装插件，支持 =TAB</code> 补全和英文逗号 <code>,</code> 分隔多选，最后按原目录排序顺序插入。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org3a019fe" class="outline-3">
+<h3 id="org3a019fe"><span class="section-number-3">3.4.</span> 4. 仅在日记目录关闭启动预加载</h3>
+<div class="outline-text-3" id="text-3-4">
+<p>
+在 Org 9.7.11 源码（=org.el=）中，=org-mode= 启动时会直接检查 <code>org-startup-with-inline-images</code> 并调用 <code>(org-display-inline-images)=，这发生在 =org-mode-hook</code> 和 <code>hack-dir-local-variables</code> 之前。
+</p>
+
+<p>
+为了既避免整月日记在打开时解码上百张原图，又*不破坏* <code>public_note/</code> 和 <code>personal_note/</code> 的自动显示图片行为，这里给 <code>org-mode</code> 加上一个轻量的 <code>:around</code> advice：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp">(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao--diary-file-p</span> ()
+  <span style="color: #506fa0;">"&#21028;&#26029;&#24403;&#21069;&#32531;&#20914;&#21306;&#25991;&#20214;&#26159;&#21542;&#20301;&#20110; `</span><span style="color: #765040;">pengshao-diary-dir</span><span style="color: #506fa0;">' &#19979;&#12290;"</span>
+  (<span style="color: #4250ef;">let</span> ((file (buffer-file-name (buffer-base-buffer))))
+    (<span style="color: #4250ef;">and</span> file
+         (file-in-directory-p file pengshao-diary-dir))))
+
+(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao--org-mode-lazy-images</span> (orig-fun <span style="color: #805d00;">&amp;rest</span> args)
+  <span style="color: #506fa0;">"&#22312;&#26085;&#35760;&#30446;&#24405;&#19979;&#36339;&#36807;&#21551;&#21160;&#26102;&#20840;&#37327;&#21152;&#36733;&#20869;&#32852;&#22270;&#29255;&#65288;&#19981;&#24433;&#21709; public_note &#31561;&#20854;&#20182;&#30446;&#24405;&#65289;&#12290;"</span>
+  (<span style="color: #4250ef;">if</span> (pengshao--diary-file-p)
+      (<span style="color: #4250ef;">let</span> ((org-startup-with-inline-images nil))
+        (apply orig-fun args))
+    (apply orig-fun args)))
+
+(advice-add 'org-mode <span style="color: #1f6fbf;">:around</span> #'pengshao--org-mode-lazy-images)
+</pre>
+</div>
+
+<p>
+这种方式也不需要在 <code>~/life-note/</code> Git 仓库里额外塞入 =.dir-locals.el=。
+</p>
+</div>
+</div>
+<div id="outline-container-org119497b" class="outline-3">
+<h3 id="org119497b"><span class="section-number-3">3.5.</span> 5. 展开 <code>:IMAGE:</code> 抽屉时懒加载，折叠时释放内存</h3>
+<div class="outline-text-3" id="text-3-5">
+<p>
+在 Org 9.7.11 中，按 <code>TAB</code> 展开或折叠抽屉会调用 <code>org-fold-hide-drawer-toggle=。通过给它加 =:around</code> advice 实现精确的抽屉级懒加载：
+</p>
+
+<ol class="org-ol">
+<li>在调用原函数*之前*先捕获元素 =el=（避免原函数移动光标到别处后重新获取元素出错）；</li>
+<li>原函数执行成功（返回非 <code>nil=）后，检查是否为名为 =IMAGE</code> 的抽屉（忽略大小写）；</li>
+<li>通过 <code>(org-fold-folded-p start 'drawer)</code> 判断切换后的状态：
+<ul class="org-ul">
+<li>*现在是展开状态*：只对 <code>cbeg..cend</code> 区间调用 =(org-display-inline-images nil t cbeg cend)=；</li>
+<li>*现在是折叠状态*：只对 <code>cbeg..cend</code> 区间调用 =(org-remove-inline-images cbeg cend)=，移除图片覆盖层释放内存；</li>
+</ul></li>
+<li>其他抽屉（例如 <code>:SCRATCH:=、</code>:PROPERTIES:=）完全不受影响。</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf19e229" class="outline-2">
+<h2 id="orgf19e229"><span class="section-number-2">4.</span> 四、完整代码配置</h2>
+<div class="outline-text-2" id="text-4">
+</div>
+<div id="outline-container-org6cf1608" class="outline-3">
+<h3 id="org6cf1608"><span class="section-number-3">4.1.</span> 1. 新建 <code>~/.emacs.d/loadfile/pengshao-image.el</code></h3>
+<div class="outline-text-3" id="text-4-1">
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><span style="color: #77604a;">;; </span><span style="color: #77604a;">-*- coding: utf-8; lexical-binding: t -*-
+</span><span style="color: #77604a;">;; </span><span style="color: #77604a;">pengshao-image.el --- &#26085;&#35760;&#22270;&#29255;&#25277;&#23625;&#33258;&#21160;&#25554;&#20837;&#19982;&#25353;&#38656;&#25042;&#21152;&#36733;&#26174;&#31034;&#37197;&#32622;
+</span>
+(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">org</span>)
+(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">org-element</span>)
+(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">org-fold</span>)
+(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">seq</span>)
+
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">&#38480;&#21046;&#20869;&#32852;&#22270;&#29255;&#26174;&#31034;&#23485;&#24230;&#20026; 500px&#65288;&#20173;&#21487;&#22312;&#21333;&#24352;&#22270;&#29255;&#19978;&#26041;&#20889; #+ATTR_ORG: :width 800 &#35206;&#30422;&#65289;
+</span>(<span style="color: #4250ef;">setq</span> org-image-actual-width '(500))
+
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">2027 -&gt; ~/image/camera2027/&#65292;2028 -&gt; ~/image/camera2028/
+</span>(<span style="color: #4250ef;">defvar</span> <span style="color: #1477b2;">pengshao-image-dir-format</span> <span style="color: #965000;">"~/image/camera%s/"</span>
+  <span style="color: #506fa0;">"&#25353;&#24180;&#20221;&#23384;&#25918;&#26085;&#35760;&#22270;&#29255;&#30340;&#30446;&#24405;&#26684;&#24335;&#12290;"</span>)
+
+(<span style="color: #4250ef;">defvar</span> <span style="color: #1477b2;">pengshao-diary-dir</span> <span style="color: #965000;">"~/life-note/"</span>
+  <span style="color: #506fa0;">"&#21551;&#29992;&#21551;&#21160;&#26102;&#19981;&#39044;&#21152;&#36733;&#22270;&#29255;&#12289;&#20165;&#23637;&#24320; :IMAGE: &#25277;&#23625;&#26102;&#25353;&#38656;&#21152;&#36733;&#30340;&#26085;&#35760;&#30446;&#24405;&#12290;"</span>)
+
+(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao--list-day-images</span> (dir time ext-regexp)
+  <span style="color: #506fa0;">"&#22312; DIR &#20013;&#22823;&#23567;&#20889;&#19981;&#25935;&#24863;&#22320;&#21305;&#37197; TIME &#23545;&#24212;&#26085;&#26399;&#30340;&#22270;&#29255;&#25991;&#20214;&#12290;
+&#21516;&#26102;&#25903;&#25345; YYYY-MM-DD&#65288;&#22914; 2027-01-01_0001.jpg&#65289;&#21644; YYYYMMDD &#20004;&#31181;&#21069;&#32512;&#12290;"</span>
+  (<span style="color: #4250ef;">when</span> (file-directory-p dir)
+    (<span style="color: #4250ef;">let*</span> ((iso (format-time-string <span style="color: #965000;">"%Y-%m-%d"</span> time))
+           (compact (format-time-string <span style="color: #965000;">"%Y%m%d"</span> time))
+           (pattern (concat <span style="color: #965000;">"^</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">(?:</span><span style="color: #965000;">"</span>
+                            (regexp-quote iso) <span style="color: #965000;">"</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">(?:</span><span style="color: #965000;">[</span><span style="color: #965000;">^</span><span style="color: #965000;">0-9].*</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">)</span><span style="color: #965000;">?</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">"</span>
+                            (regexp-quote compact) <span style="color: #965000;">".*</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">)</span><span style="color: #965000;">"</span>
+                            <span style="color: #965000;">"\\."</span> ext-regexp <span style="color: #965000;">"$"</span>)))
+      (sort
+       (seq-filter
+        (<span style="color: #4250ef;">lambda</span> (f)
+          (<span style="color: #4250ef;">let</span> ((case-fold-search t))
+            (<span style="color: #4250ef;">and</span> (file-regular-p f)
+                 (string-match-p pattern (file-name-nondirectory f)))))
+        (directory-files dir t))
+       #'string&lt;))))
+
+(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao--insert-image-drawer-paths</span> (paths date-str <span style="color: #805d00;">&amp;optional</span> heics)
+  <span style="color: #506fa0;">"&#23558; PATHS &#37324;&#30340;&#22270;&#29255;&#20197;&#30456;&#23545;&#36335;&#24452;&#25554;&#20837; :IMAGE: &#25277;&#23625;&#24182;&#31435;&#21363;&#20869;&#32852;&#26174;&#31034;&#12290;"</span>
+  (<span style="color: #4250ef;">let</span> ((base-dir (<span style="color: #4250ef;">if</span> buffer-file-name
+                      (file-name-directory buffer-file-name)
+                    default-directory)))
+    <span style="color: #77604a;">;; </span><span style="color: #77604a;">&#19982; insert-scratch-content-drawer &#19968;&#33268;&#65292;&#30830;&#20445;&#25277;&#23625;&#20174;&#26032;&#34892;&#24320;&#22987;
+</span>    (<span style="color: #4250ef;">unless</span> (bolp)
+      (insert <span style="color: #965000;">"\n"</span>))
+    (<span style="color: #4250ef;">let</span> ((beg (point)))
+      (insert <span style="color: #965000;">":IMAGE:\n"</span>)
+      (<span style="color: #4250ef;">dolist</span> (img paths)
+        <span style="color: #77604a;">;; </span><span style="color: #77604a;">&#24517;&#39035;&#26159;&#26080;&#25551;&#36848;&#25991;&#23383;&#30340;&#35064; file &#38142;&#25509;&#65292;Org &#25165;&#20250;&#40664;&#35748;&#20869;&#32852;&#26174;&#31034;
+</span>        (insert (format <span style="color: #965000;">"[[file:%s]]\n"</span> (file-relative-name img base-dir))))
+      (insert <span style="color: #965000;">":END:\n"</span>)
+      (org-display-inline-images nil t beg (point)))
+    (<span style="color: #4250ef;">if</span> heics
+        (message <span style="color: #965000;">"&#24050;&#25554;&#20837; %d &#24352; %s &#30340;&#22270;&#29255;&#65288;&#21478;&#26377; %d &#24352;&#26410;&#36716;&#25442;&#30340; HEIC/HEIF &#24050;&#36339;&#36807;&#65289;&#12290;"</span>
+                 (length paths) date-str (length heics))
+      (message <span style="color: #965000;">"&#24050;&#25554;&#20837; %d &#24352; %s &#30340;&#22270;&#29255;&#12290;"</span> (length paths) date-str))))
+
+(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao--insert-image-drawer-for-time</span> (time <span style="color: #805d00;">&amp;optional</span> select-files)
+  <span style="color: #506fa0;">"&#23558; TIME &#23545;&#24212;&#26085;&#26399;&#30340;&#22270;&#29255;&#25554;&#20837; :IMAGE: &#25277;&#23625;&#12290;
+SELECT-FILES &#38750;&#31354;&#26102;&#35753;&#29992;&#25143;&#25163;&#21160;&#22810;&#36873;&#20855;&#20307;&#22270;&#29255;&#65307;&#21542;&#21017;&#25554;&#20837;&#35813;&#26085;&#20840;&#37096;&#22270;&#29255;&#12290;"</span>
+  (<span style="color: #4250ef;">let*</span> ((year (format-time-string <span style="color: #965000;">"%Y"</span> time))
+         (date-str (format-time-string <span style="color: #965000;">"%Y-%m-%d"</span> time))
+         (img-dir (expand-file-name (format pengshao-image-dir-format year)))
+         (imgs (pengshao--list-day-images img-dir time <span style="color: #965000;">"</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">(</span><span style="color: #965000;">jpe?g</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">png</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">webp</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">|</span><span style="color: #965000;">gif</span><span style="color: #506fa0;">\\</span><span style="color: #4250ef;">)</span><span style="color: #965000;">"</span>))
+         (heics (pengshao--list-day-images img-dir time <span style="color: #965000;">"hei[cf]"</span>)))
+    (<span style="color: #4250ef;">cond</span>
+     ((not (file-directory-p img-dir))
+      (message <span style="color: #965000;">"&#22270;&#29255;&#30446;&#24405;&#19981;&#23384;&#22312;&#65306;%s"</span> img-dir))
+     ((null imgs)
+      (<span style="color: #4250ef;">if</span> heics
+          (message <span style="color: #965000;">"&#22312; %s &#25214;&#21040; %d &#24352; %s &#30340; HEIC/HEIF&#65292;Emacs &#26080;&#27861;&#30452;&#25509;&#26174;&#31034;&#65292;&#35831;&#20808;&#36716;&#20026; JPG&#12290;"</span>
+                   img-dir (length heics) date-str)
+        (message <span style="color: #965000;">"&#22312; %s &#20013;&#26410;&#25214;&#21040;&#26085;&#26399; %s &#30340;&#22270;&#29255;&#12290;"</span> img-dir date-str)))
+     (select-files
+      (<span style="color: #4250ef;">let*</span> ((names (mapcar #'file-name-nondirectory imgs))
+             (picked (completing-read-multiple
+                      (format <span style="color: #965000;">"&#36873;&#25321; %s &#30340;&#22270;&#29255; (&#20849;%d&#24352;&#65292;TAB&#34917;&#20840;&#65292;&#33521;&#25991;&#36887;&#21495;&#20998;&#38548;&#22810;&#36873;&#65292;&#30041;&#31354;&#21462;&#28040;): "</span>
+                              date-str (length names))
+                      names nil t))
+             (selected-paths
+              (seq-filter (<span style="color: #4250ef;">lambda</span> (p)
+                            (member (file-name-nondirectory p) picked))
+                          imgs)))
+        (<span style="color: #4250ef;">if</span> (null selected-paths)
+            (message <span style="color: #965000;">"&#26410;&#36873;&#25321;&#20219;&#20309;&#22270;&#29255;&#65292;&#24050;&#21462;&#28040;&#12290;"</span>)
+          (pengshao--insert-image-drawer-paths selected-paths date-str heics))))
+     (t
+      (pengshao--insert-image-drawer-paths imgs date-str heics)))))
+
+(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao-insert-image-drawer</span> ()
+  <span style="color: #506fa0;">"&#24555;&#25463;&#38190; C-c m p&#65306;&#25554;&#20837;&#26085;&#35760;&#22270;&#29255;&#30340; :IMAGE: &#25277;&#23625;&#12290;
+  t / &#22238;&#36710; -&gt; &#25554;&#20837;&#20170;&#22825;&#20840;&#37096;&#22270;&#29255;&#65288;&#40664;&#35748;&#65289;
+  s        -&gt; &#24377;&#20986;&#26085;&#21382;&#36873;&#25321;&#26085;&#26399;&#65292;&#25554;&#20837;&#35813;&#26085;&#20840;&#37096;&#22270;&#29255;
+  f        -&gt; &#20808;&#36873;&#26085;&#26399;&#65288;&#22238;&#36710;=&#20170;&#22825;&#65289;&#65292;&#20877;&#25163;&#21160;&#22810;&#36873;&#20855;&#20307;&#22270;&#29255;
+  q / C-g  -&gt; &#21462;&#28040;"</span>
+  (<span style="color: #4250ef;">interactive</span>)
+  (<span style="color: #4250ef;">let</span> ((choice (read-char-choice
+                 <span style="color: #965000;">"&#25554;&#20837;&#22270;&#29255;: [t]&#20170;&#22825;&#20840;&#37096; (&#40664;&#35748;/&#22238;&#36710;)  [s]&#36873;&#26085;&#26399;&#20840;&#37096;  [f]&#25361;&#20855;&#20307;&#20960;&#24352;  [q]&#21462;&#28040;: "</span>
+                 '(?t ?T ?s ?S ?f ?F ?\r ?q ?Q))))
+    (<span style="color: #4250ef;">pcase</span> choice
+      ((<span style="color: #4250ef;">or</span> ?q ?Q)
+       (message <span style="color: #965000;">"&#24050;&#21462;&#28040;&#25554;&#20837;&#22270;&#29255;&#12290;"</span>))
+      ((<span style="color: #4250ef;">or</span> ?s ?S)
+       (<span style="color: #4250ef;">let</span> ((time (org-read-date nil t nil
+                                  <span style="color: #965000;">"&#36873;&#25321;&#22270;&#29255;&#26085;&#26399; (&#28857;&#36873;&#26085;&#21382;&#65292;&#25110;&#36755;&#20837; -1 &#34920;&#31034;&#26152;&#22825;): "</span>)))
+         (pengshao--insert-image-drawer-for-time time nil)))
+      ((<span style="color: #4250ef;">or</span> ?f ?F)
+       (<span style="color: #4250ef;">let</span> ((time (org-read-date nil t nil
+                                  <span style="color: #965000;">"&#36873;&#25321;&#22270;&#29255;&#25152;&#23646;&#26085;&#26399; (&#30452;&#25509;&#22238;&#36710;=&#20170;&#22825;&#65292;&#28857;&#36873;&#26085;&#21382;&#65292;&#25110; -1=&#26152;&#22825;): "</span>)))
+         (pengshao--insert-image-drawer-for-time time t)))
+      (_
+       (pengshao--insert-image-drawer-for-time (current-time) nil)))))
+
+<span style="color: #77604a;">;;; </span><span style="color: #77604a;">&#25353;&#38656;&#25042;&#21152;&#36733;&#65306;&#22312; ~/life-note/ &#20013;&#25171;&#24320;&#25991;&#20214;&#26102;&#19981;&#39044;&#35299;&#30721;&#22270;&#29255;&#65292;&#23637;&#24320; :IMAGE: &#25277;&#23625;&#26102;&#25165;&#21152;&#36733;
+</span>
+(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao--diary-file-p</span> ()
+  <span style="color: #506fa0;">"&#21028;&#26029;&#24403;&#21069;&#32531;&#20914;&#21306;&#25991;&#20214;&#26159;&#21542;&#20301;&#20110; `</span><span style="color: #765040;">pengshao-diary-dir</span><span style="color: #506fa0;">' &#19979;&#12290;"</span>
+  (<span style="color: #4250ef;">let</span> ((file (buffer-file-name (buffer-base-buffer))))
+    (<span style="color: #4250ef;">and</span> file
+         (file-in-directory-p file pengshao-diary-dir))))
+
+(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao--org-mode-lazy-images</span> (orig-fun <span style="color: #805d00;">&amp;rest</span> args)
+  <span style="color: #506fa0;">"&#22312;&#26085;&#35760;&#30446;&#24405;&#19979;&#36339;&#36807;&#21551;&#21160;&#26102;&#20840;&#37327;&#21152;&#36733;&#20869;&#32852;&#22270;&#29255;&#65288;&#19981;&#24433;&#21709; public_note &#31561;&#20854;&#20182;&#30446;&#24405;&#65289;&#12290;"</span>
+  (<span style="color: #4250ef;">if</span> (pengshao--diary-file-p)
+      (<span style="color: #4250ef;">let</span> ((org-startup-with-inline-images nil))
+        (apply orig-fun args))
+    (apply orig-fun args)))
+
+(<span style="color: #4250ef;">defun</span> <span style="color: #065fff;">pengshao--drawer-toggle-lazy-images</span> (orig-fun <span style="color: #805d00;">&amp;optional</span> force no-error element)
+  <span style="color: #506fa0;">"&#23637;&#24320; :IMAGE: &#25277;&#23625;&#26102;&#31435;&#21363;&#21152;&#36733;&#35813;&#25277;&#23625;&#20869;&#30340;&#22270;&#29255;&#65307;&#25240;&#21472;&#26102;&#31227;&#38500;&#35206;&#30422;&#23618;&#20197;&#37322;&#25918;&#20869;&#23384;&#12290;"</span>
+  (<span style="color: #4250ef;">let*</span> ((el (<span style="color: #4250ef;">or</span> element (<span style="color: #4250ef;">ignore-errors</span> (org-element-at-point))))
+         (res (funcall orig-fun force no-error element)))
+    (<span style="color: #4250ef;">when</span> (<span style="color: #4250ef;">and</span> res
+               el
+               (eq (org-element-type el) 'drawer)
+               (string-equal-ignore-case
+                (<span style="color: #4250ef;">or</span> (org-element-property <span style="color: #1f6fbf;">:drawer-name</span> el) <span style="color: #965000;">""</span>)
+                <span style="color: #965000;">"IMAGE"</span>))
+      (<span style="color: #4250ef;">let*</span> ((post (org-element-post-affiliated el))
+             (start (<span style="color: #4250ef;">save-excursion</span>
+                      (goto-char post)
+                      (line-end-position)))
+             (cbeg (org-element-property <span style="color: #1f6fbf;">:contents-begin</span> el))
+             (cend (org-element-property <span style="color: #1f6fbf;">:contents-end</span> el)))
+        (<span style="color: #4250ef;">when</span> (<span style="color: #4250ef;">and</span> cbeg cend)
+          (<span style="color: #4250ef;">if</span> (org-fold-folded-p start 'drawer)
+              (org-remove-inline-images cbeg cend)
+            (org-display-inline-images nil t cbeg cend)))))
+    res))
+
+(advice-add 'org-mode <span style="color: #1f6fbf;">:around</span> #'pengshao--org-mode-lazy-images)
+(advice-add 'org-fold-hide-drawer-toggle <span style="color: #1f6fbf;">:around</span> #'pengshao--drawer-toggle-lazy-images)
+
+<span style="color: #77604a;">;; </span><span style="color: #77604a;">&#20165;&#22312; org-mode &#19979;&#32465;&#23450;&#65292;&#19982; pengshao-openweather.el &#30340; C-c m c / C-c m s &#19968;&#33268;
+</span>(add-hook 'org-mode-hook
+          (<span style="color: #4250ef;">lambda</span> ()
+            (local-set-key (kbd <span style="color: #965000;">"C-c m p"</span>) #'pengshao-insert-image-drawer)))
+
+(<span style="color: #4250ef;">provide</span> '<span style="color: #765040;">pengshao-image</span>)
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgde7e0a5" class="outline-3">
+<h3 id="orgde7e0a5"><span class="section-number-3">4.2.</span> 2. 在 <code>~/.emacs.d/init.el</code> 中加载模块</h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+在 <code>(require 'pengshao-org-mode)</code> 之后添加一行：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp">(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">pengshao-org-mode</span>)
+(<span style="color: #4250ef;">require</span> '<span style="color: #765040;">pengshao-image</span>)
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgaa21d9d" class="outline-3">
+<h3 id="orgaa21d9d"><span class="section-number-3">4.3.</span> 3. 让配置立即生效</h3>
+<div class="outline-text-3" id="text-4-3">
+<ul class="org-ul">
+<li>*方式 A*：直接重启 Emacs；</li>
+<li>*方式 B*：不重启，按 <code>F3</code> 打开 <code>~/.emacs.d/init.el=，光标放到 =(require 'pengshao-image)</code> 行尾按 =C-x C-e=，然后重新打开日记文件（如 =~/life-note/2027-01.org=）。</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org8815c67" class="outline-2">
+<h2 id="org8815c67"><span class="section-number-2">5.</span> 五、详细使用教程</h2>
+<div class="outline-text-2" id="text-5">
+</div>
+<div id="outline-container-org7e8bd27" class="outline-3">
+<h3 id="org7e8bd27"><span class="section-number-3">5.1.</span> 场景 1：插入今天全部图片（=C-c m p= → <code>t</code> 或回车）</h3>
+<div class="outline-text-3" id="text-5-1">
+<ol class="org-ol">
+<li>打开 =~/life-note/2027-01.org=，把光标放到当天正文下方要插抽屉的位置。</li>
+<li>按 <code>C-c m p=，底部出现提示：
+   =插入图片: [t]今天全部 (默认/回车)  [s]选日期全部  [f]挑具体几张  [q]取消:</code></li>
+<li>按 <code>t</code> 或直接按 *回车*，立即生成并内联显示：</li>
+</ol>
+
+<pre class="example" id="org2d0928f">
+:IMAGE:
+[[file:../image/camera2027/2027-01-01_0001.jpg]]
+[[file:../image/camera2027/2027-01-01_0002.jpg]]
+[[file:../image/camera2027/2027-01-01_0003.jpg]]
+[[file:../image/camera2027/2027-01-01_0004.jpg]]
+:END:
+</pre>
+</div>
+</div>
+<div id="outline-container-org8c1c0c4" class="outline-3">
+<h3 id="org8c1c0c4"><span class="section-number-3">5.2.</span> 场景 2：补写昨天或指定日期全部图片（=C-c m p= → =s=）</h3>
+<div class="outline-text-3" id="text-5-2">
+<ol class="org-ol">
+<li>把光标移到目标日期标题下方。</li>
+<li>按 =C-c m p=，再按 =s=。</li>
+<li>在弹出的日历中，可用以下任一方式选定日期：
+<ul class="org-ul">
+<li>*最快补昨天*：直接输入 <code>-1</code> 回车（=-2= 表示前天，以此类推）；</li>
+<li>*鼠标点选*：直接点击日历窗口里的目标日期；</li>
+<li>*键盘移动*：=Shift + ←/→/↑/↓= 移动后回车；</li>
+<li>*直接输日期*：输入 <code>2027-01-01</code> 或 <code>01-01</code> 回车。</li>
+</ul></li>
+<li>自动到对应年份目录抓取该日全部图片，插入 <code>:IMAGE:</code> 抽屉并立即显示。</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org5f41dcc" class="outline-3">
+<h3 id="org5f41dcc"><span class="section-number-3">5.3.</span> 场景 3：只挑具体某几张图片（=C-c m p= → =f=）</h3>
+<div class="outline-text-3" id="text-5-3">
+<p>
+适合某天拍了很多张、只想选几张放进日记的情况：
+</p>
+
+<ol class="org-ol">
+<li>按 =C-c m p=，再按 =f=。</li>
+<li>先选择图片所属日期：直接按 <b>回车</b> 默认今天；补写昨天输入 <code>-1</code> 回车（或点选日历）。</li>
+<li>底部出现多选提示（可按 <code>TAB</code> 查看并补全所有候选文件名），用*英文逗号 <code>,</code> *分隔多个文件名，例如：</li>
+</ol>
+
+<pre class="example" id="org2670aec">
+2027-01-01_0001.jpg,2027-01-01_0003.jpg
+</pre>
+
+<ol class="org-ol">
+<li>回车后按原顺序仅插入选中的这 2 张图片（直接留空回车会取消插入）。</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org06d658d" class="outline-3">
+<h3 id="org06d658d"><span class="section-number-3">5.4.</span> 场景 4：日常查看、修改与常用操作</h3>
+<div class="outline-text-3" id="text-5-4">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">操作</th>
+<th scope="col" class="org-left">按键 / 写法</th>
+<th scope="col" class="org-left">效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">展开/折叠图片抽屉</td>
+<td class="org-left">光标在 <code>:IMAGE:</code> 行按 <code>TAB</code></td>
+<td class="org-left">展开时按需加载图片；折叠时自动释放内存</td>
+</tr>
+
+<tr>
+<td class="org-left">用系统看图器看原图</td>
+<td class="org-left">光标在图片链接上按 <code>C-c C-o</code></td>
+<td class="org-left">打开高清原图查看细节</td>
+</tr>
+
+<tr>
+<td class="org-left">手动刷新/开关全文件图片</td>
+<td class="org-left"><code>C-c C-x C-v</code></td>
+<td class="org-left">一键显示/隐藏当前文件内所有图片</td>
+</tr>
+
+<tr>
+<td class="org-left">删掉日记中的某张图</td>
+<td class="org-left">展开后删掉对应的 <code>[[file:...]]</code> 行</td>
+<td class="org-left">不会删除磁盘上的原图</td>
+</tr>
+
+<tr>
+<td class="org-left">补拍新照片后重生成</td>
+<td class="org-left">删除旧 <code>:IMAGE: ... :END:</code> 后重按 <code>C-c m p</code></td>
+<td class="org-left">按最新文件列表重新插入</td>
+</tr>
+
+<tr>
+<td class="org-left">单独调整某张图宽度</td>
+<td class="org-left">在链接上一行加 <code>#+ATTR_ORG: :width 800</code></td>
+<td class="org-left">仅覆盖该张图的显示宽度</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org40b82a3" class="outline-3">
+<h3 id="org40b82a3"><span class="section-number-3">5.5.</span> 单张调整宽度示例</h3>
+<div class="outline-text-3" id="text-5-5">
+<pre class="example" id="org9b7e9a1">
+:IMAGE:
+#+ATTR_ORG: :width 800
+[[file:../image/camera2027/2027-01-01_0004.jpg]]
+:END:
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org435c16f" class="outline-2">
+<h2 id="org435c16f"><span class="section-number-2">6.</span> 六、实测验证记录</h2>
+<div class="outline-text-2" id="text-6">
+<p>
+已在 GNU Emacs 30.1 / Org 9.7.11 环境下完成以下验证：
+</p>
+
+<ul class="org-ul">
+<li><code>byte-compile-file</code> 编译 =pengshao-image.el=：零错误、零警告；</li>
+<li><code>init.el</code> 语法解析通过；</li>
+<li>模拟打开 =~/life-note/2027-01-test.org=：启动阶段图片加载调用为 =nil=（零预加载）；</li>
+<li>模拟打开 =~/public_note/test.org=：启动阶段仍正常触发 =org-display-inline-images=；</li>
+<li>对真实目录 <code>~/image/camera2027/</code> 匹配 <code>2027-01-01</code> 生成 4 条 <code>../image/camera2027/2027-01-01_000X.jpg</code> 相对链接；</li>
+<li>折叠 <code>:IMAGE:</code> 抽屉触发 =org-remove-inline-images=（仅限该抽屉区间），再次展开触发 =org-display-inline-images=（仅限该抽屉区间）；</li>
+<li>折叠/展开 <code>:SCRATCH:</code> 抽屉不触发任何图片加载/移除操作；</li>
+<li>模拟 <code>f</code> 选项选中 <code>2027-01-01_0002.jpg</code> 与 =2027-01-01_0004.jpg=，仅插入这 2 张；</li>
+<li>边界文件名测试：=2027-01-01.jpg=、大写 <code>.JPG=、=20270101001.png</code> 正常匹配；=2027-01-010.jpg= 与 <code>2027-01-02_0001.jpg</code> 不会被误匹配。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org6de21d2" class="outline-2">
+<h2 id="org6de21d2"><span class="section-number-2">7.</span> 七、注意事项与常见坑</h2>
+<div class="outline-text-2" id="text-7">
+<ol class="org-ol">
+<li>*相对路径不要漏掉目录名*：日记在 <code>~/life-note/2027-01.org=，图片在 =~/image/camera2027/=，所以相对路径是 =../image/camera2027/xxx.jpg=，不是 =../xxx.jpg=。代码已通过 =file-relative-name</code> 自动计算。</li>
+<li>*不要给图片链接加描述文字*：写成 <code>[[file:../image/camera2027/a.jpg][描述]]</code> 后，Org 默认不会内联显示。</li>
+<li>*Linux 下 <code>directory-files</code> 区分大小写*：千万不要直接用 <code>(directory-files dir t "\\.jpg$")=，否则会漏掉 iPhone 导出的大写 =.JPG</code> / =.HEIC=。</li>
+<li>*Emacs 不支持直接显示 HEIC*：如果发现某天有照片却提示“未找到图片”或“已跳过”，检查是不是 <code>.heic</code> / <code>.heif</code> 格式，先用 <code>magick</code> 转为 JPG。</li>
+<li>*注意原图体积与备份*：
+<ul class="org-ul">
+<li>手机直出 JPG 单张通常 3–4 MB，虽然已开启按需懒加载，但如果希望打开抽屉也秒开，建议把原始大图另存备份，展示目录保留缩放后的 JPG（如长边 1600px、质量 85）。</li>
+<li><p>
+<code>~/life-note/</code> 是 Git 仓库，图片放在仓库外的 =~/image/camera2027/=，记得单独做增量备份（推荐 =rsync=，不要像文本那样每天打整包 =tar.gz=）：
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">rsync -av --progress ~/image/camera2027/ /&#20320;&#30340;&#22791;&#20221;&#30446;&#24405;/camera2027/
+</pre>
+</div></li>
+</ul></li>
+<li>*=f= 多选请用英文逗号分隔*：=completing-read-multiple= 默认分隔符是英文逗号 <code>,=，输入中文逗号 =，</code> 会导致无法识别文件名。</li>
+<li>*关于 <code>S-TAB</code> 全局展开*：=S-TAB= 直接调用 <code>org-fold-show-all=，不经过 =org-fold-hide-drawer-toggle=；如果用 =S-TAB</code> 展开全篇后想看某个抽屉里的图，可在该 <code>:IMAGE:</code> 上按两次 <code>TAB</code> 或直接按 =C-c C-x C-v=。</li>
+<li>*抽屉格式要求*：=:IMAGE:= 和 <code>:END:</code> 必须各自独立占一行、行首顶格且行尾不要有多余空格；代码里已检查 <code>(unless (bolp) (insert "\n"))</code> 来避免错位。</li>
+<li>*跨年切换*：到了 2028 年，只需新建 <code>~/image/camera2028/</code> 并按日期存放照片，无需修改任何 Elisp 代码；如需改成固定单个目录，修改 <code>pengshao-image-dir-format</code> 即可。</li>
+<li>*修改抽屉名注意*：如果未来想把抽屉名从 <code>:IMAGE:</code> 改成别的名字（例如 <code>:PHOTOS:=），需要同时修改插入函数里的 =":IMAGE:\n"</code> 和懒加载判断里的 ="IMAGE"=，保持两者一致。</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">&#26085;&#26399;: &lt;2027-01-01/Friday 23:52:56&gt;</p>
+<p class="author">&#20316;&#32773;: pengshao</p>
+<p class="date">Created: 2027-01-01 Fri 23:57</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

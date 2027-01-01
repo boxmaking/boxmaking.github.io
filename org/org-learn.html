@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<!-- 2026-12-27 Sun 21:14 -->
+<!-- 2027-01-01 Fri 23:57 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>我的orgmode入门笔记</title>
@@ -288,7 +288,7 @@
 或者只是在单个文件中设置：
 </p>
 
-<pre class="example" id="orgc24b7cf">
+<pre class="example" id="org2d9c553">
 #+OPTIONS: H:4
 </pre>
 </div>
@@ -299,7 +299,7 @@
 <p>
 目录表通常会直接插入在文档第一个标题之前。
 </p>
-<pre class="example" id="orgb77dbb3">
+<pre class="example" id="org52544de">
 #+OPTIONS: toc:2 (目录中只显示二级标题)
 #+OPTIONS: toc:nil (无目录)
 </pre>
@@ -622,7 +622,7 @@ org-clock-out &#x2013; 添加结束时间</li>
 <li><p>
 效果
 </p>
-<pre class="example" id="org7dbfd93">
+<pre class="example" id="orgb745dee">
 :LOGBOOK:
 CLOCK: [2020-03-12 Fri 22:34]--[2020-03-20 Fri 22:34] =&gt; 192:00
 :END:
@@ -797,7 +797,7 @@ S-上,S-下,来设置优先级</dd>
 可以定义多系列的TODO关键词
 可以使用中文关键词。
 </p>
-<pre class="example" id="org9e2f9cc">
+<pre class="example" id="orgc8371d5">
 #+TYP_TODO: 工作(w!) 学习(s!) 休闲(l!) |
 #+SEQ_TODO: PENDING(p!) TODO(t!) | DONE(d!) ABORT(a@/!)
 </pre></li>
@@ -875,7 +875,7 @@ emacs配置文件中中设置如下的代码就行了
 C-c C-l (org-insert-link)
 </p>
 
-<pre class="example" id="orgb8f0d23">
+<pre class="example" id="orgfd15daf">
 [[链接地址][描述]]  或者 [[链接]]
 </pre>
 </div>
@@ -891,7 +891,7 @@ Org-mode支持内部链接,也就是锚点
 定义锚点 #<a id="org6fa242d"></a>
 </p>
 
-<pre class="example" id="orgef0614a">
+<pre class="example" id="orgb4c2dab">
 [[my-anchor][内部链接]]
 </pre>
 
@@ -919,7 +919,7 @@ Org-mode支持内部链接,也就是锚点
 <li><p>
 使用的是双括考套住的显示方式,前面是url后面是distable
 </p>
-<pre class="example" id="org54bc24a">
+<pre class="example" id="org4bf5752">
 [[file:emacs.help.org][emacs-help.org]]
 </pre>
 
@@ -933,7 +933,7 @@ Org-mode支持内部链接,也就是锚点
 在输入文件url的时候后面加上双冒号::就能够实现文件内部操作
 这个经常出错,抛弃了.
 </p>
-<pre class="example" id="orgf372cdd">
+<pre class="example" id="org4367297">
 [[file:org-tutorial.org::2]] 就能现实这个文件的第2行
 [[file:org-tutorial.org::emacs]] 这样就是搜索其中的emacs
 </pre></li>
@@ -947,7 +947,7 @@ Org-mode支持内部链接,也就是锚点
 <li><p>
 C-c C-l 就能添加链接了
 </p>
-<pre class="example" id="org8f97b3c">
+<pre class="example" id="org0957581">
 链接地址 [[https:www.google.com][google]]
 </pre>
 <p>
@@ -960,7 +960,7 @@ C-c C-l 就能添加链接了
 <div id="outline-container-org7021ded" class="outline-3">
 <h3 id="org7021ded"><span class="section-number-3">9.4.</span> 脚注使用</h3>
 <div class="outline-text-3" id="text-9-4">
-<pre class="example" id="org3e88820">
+<pre class="example" id="org25cf8ee">
 [[链接地址][描述]]  或者 [[链接]]
 </pre>
 <p>
@@ -1085,7 +1085,7 @@ C-c C-c,可以对齐表格
 <div id="outline-container-org3167b60" class="outline-3">
 <h3 id="org3167b60"><span class="section-number-3">13.1.</span> likethis</h3>
 <div class="outline-text-3" id="text-13-1">
-<pre class="example" id="org3f6978f">
+<pre class="example" id="org39d777a">
 #+STARTUP: overview
 #+STARTUP: content
 #+STARTUP: showall
@@ -1162,7 +1162,7 @@ MY PROJECTS    -<b>- mode: org; -</b>-
 <p>
 以 &lt; 开头，然后再以下面一个字母来表示想输入的模板，然后再按一下 TAB 即可。
 </p>
-<pre class="example" id="org3be043e">
+<pre class="example" id="org364f7a7">
 s	#+BEGIN_SRC ... #+END_SRC 
 e	#+BEGIN_EXAMPLE ... #+END_EXAMPLE
 q	#+BEGIN_QUOTE ... #+END_QUOTE 
@@ -1179,7 +1179,7 @@ I	#+INCLUDE: line
 
 </pre>
 
-<pre class="example" id="org9ed840a">
+<pre class="example" id="org1870451">
 #+TITLE:       the title to be shown (default is the buffer name)
 #+AUTHOR:      the author (default taken from user-full-name)
 #+DATE:        a date, an Org timestamp1, or a format string for format-time-string
@@ -1204,7 +1204,7 @@ I	#+INCLUDE: line
 其中#+OPTIONS是复合的选项，包括：
 </p>
 
-<pre class="example" id="org7b6b83e">
+<pre class="example" id="org0a0b6ad">
 
 H:         set the number of headline levels for export
 num:       turn on/off section-numbers
@@ -1239,7 +1239,7 @@ d:         turn on/off inclusion of drawers
 这些元数据可以根据需要设置。建议放在文档的开头部分。如，本文采用的元数据如下：
 </p>
 
-<pre class="example" id="orga140fe9">
+<pre class="example" id="org4ed6a07">
 #+TITLE: org-learn-我的orgmode学习笔记
 #+AUTHOR:pengshao58
 #+EMAIL: pengshao58@gmail.com
@@ -1311,7 +1311,7 @@ md = <span style="color: #805d00;">Redcarpet</span>.new(<span style="color: #965
 </pre>
 
 
-<pre class="example" id="org805913e">
+<pre class="example" id="orgac5423f">
 多行的例子
 使用区块
 </pre></li>
@@ -1360,7 +1360,7 @@ md = <span style="color: #805d00;">Redcarpet</span>.new(<span style="color: #965
 对于导出html以及发布，嵌入html代码就很有用。比如下面的例子适用于格式化为cnblogs的代码块：
 </p>
 
-<div class="HTML" id="org176bd42">
+<div class="HTML" id="orgbf944fb">
 <p>
 &lt;div class="cnblogs_Highlighter"&gt;
 &lt;pre class="brush:cpp"&gt;
@@ -1617,7 +1617,7 @@ Org 中画树形图
 <p>
 用LaTeX的包 synttree。下面是示例：
 </p>
-<pre class="example" id="org2f60dfe">
+<pre class="example" id="org5bb2c6f">
 \documentclass{article}
 \usepackage{synttree}
 \begin{document}
@@ -1643,7 +1643,7 @@ Org 中画树形图
 <div id="postamble" class="status">
 <p class="date">&#26085;&#26399;: &lt;2025-02-11/Tuesday 18:52:11&gt;</p>
 <p class="author">&#20316;&#32773;: pengshao</p>
-<p class="date">Created: 2026-12-27 Sun 21:14</p>
+<p class="date">Created: 2027-01-01 Fri 23:57</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
